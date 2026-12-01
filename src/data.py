@@ -1,4 +1,5 @@
 """Memory-conscious event loading and label construction."""
+import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
@@ -24,6 +25,11 @@ def load_events(split: str, columns=None) -> pd.DataFrame:
         raise ValueError("userId does not survive the str -> int -> str round trip")
     df["userId"] = df["userId"].astype("int64")
     return df
+
+
+def is_real_user(user_ids) -> np.ndarray:
+    """False for the logged-out pseudo-user. Use it for training and for any test-set statistic."""
+    return np.asarray(pd.Index(user_ids).astype(str) != C.LOGGED_OUT_USER)
 
 
 def churn_times(events: pd.DataFrame) -> pd.Series:

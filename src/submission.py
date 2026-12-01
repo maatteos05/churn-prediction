@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from src import config as C
+from src.data import is_real_user
 
 N_ROWS = 2904
 TEMPLATE = "sample_submission.csv"
@@ -15,11 +16,12 @@ def raw_threshold_flags(test_pred, threshold) -> np.ndarray:
     return (np.asarray(test_pred) >= threshold).astype(int)
 
 
-def quantile_flags(test_pred, share) -> np.ndarray:
-    """Secondary mode: flag exactly the top `share` of test users."""
-    p = np.asarray(test_pred)
+def quantile_flags(user_ids, test_pred, share) -> np.ndarray:
+    """Secondary mode: flag exactly the top `share` of real test users (the pseudo-user takes no slot)."""
+    real = is_real_user(user_ids)
+    p = np.where(real, np.asarray(test_pred, dtype=float), -np.inf)
     flags = np.zeros(len(p), dtype=int)
-    flags[np.argsort(-p, kind="stable")[: int(round(share * len(p)))]] = 1
+    flags[np.argsort(-p, kind="stable")[: int(round(share * real.sum()))]] = 1
     return flags
 
 
@@ -30,6 +32,7 @@ def build_submission(user_ids, flags) -> pd.DataFrame:
     if sub["target"].isna().any():
         raise ValueError(f"no prediction for ids {sub.loc[sub['target'].isna(), 'id'].tolist()[:5]}")
     sub["target"] = sub["target"].astype(int)
+    sub.loc[~is_real_user(sub["id"]), "target"] = 0  # logged-out pseudo-user: explicit rule, row kept
     check_format(sub, template)
     return sub
 

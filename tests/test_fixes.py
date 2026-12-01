@@ -3,8 +3,11 @@ import numpy as np
 import pandas as pd
 
 from src import config as C
+from src import submission
+from src.config import load_config
 from src.data import load_events
 from src.features import build_features
+from src.matrix import load_dataset
 
 
 def test_tied_last_page_follows_file_order(project):
@@ -17,3 +20,24 @@ def test_tied_last_page_follows_file_order(project):
     ev = pd.concat([ev.astype({"page": object}), extra.astype({"page": object})], ignore_index=True)
     last = build_features(ev, cutoff, ["profile"])["last_page"]
     assert (last == "Home").all()
+
+
+def test_logged_out_user_is_zero_and_takes_no_quantile_slot(project, monkeypatch):
+    ids = [C.LOGGED_OUT_USER, "11", "12", "13", "14"]
+    pred = np.array([0.99, 0.9, 0.8, 0.2, 0.1])
+    monkeypatch.setattr(submission, "N_ROWS", len(ids))
+    pd.DataFrame({"id": ids[::-1], "target": 0}).to_csv(C.RAW / submission.TEMPLATE, index=False)
+
+    flags = submission.quantile_flags(ids, pred, 0.5)
+    assert flags.tolist() == [0, 1, 1, 0, 0]
+    sub = submission.build_submission(ids, submission.raw_threshold_flags(pred, 0.5))
+    assert sub["id"].tolist() == ids[::-1]  # template order, required row kept
+    assert sub.set_index("id")["target"].to_dict() == {C.LOGGED_OUT_USER: 0, "11": 1, "12": 1, "13": 0, "14": 0}
+
+
+def test_logged_out_user_is_never_trained_on(project):
+    raw = pd.read_parquet(C.RAW / "train.parquet")
+    raw["userId"] = raw["userId"].replace(raw["userId"].iloc[0], C.LOGGED_OUT_USER)
+    raw.to_parquet(C.RAW / "train.parquet")
+    train, test = load_dataset(load_config(C.ROOT / "configs" / "v3_lgbm.yaml"))
+    assert C.LOGGED_OUT_USER not in set(train["userId"])

@@ -15,6 +15,9 @@ CHURN_PAGE = "Cancellation Confirmation"
 HORIZON_DAYS = 10
 TEST_CUTOFF = pd.Timestamp("2018-11-20")
 VALID_CUTOFF = pd.Timestamp("2018-11-10")
+# Logged-out traffic pooled under one id (test only, 15% of test rows). Never train on it or include it
+# in drift or churn-rate statistics. Its submission row is required and is always 0.
+LOGGED_OUT_USER = "1261737"
 CATEGORICALS = ["last_level", "gender", "device_os", "last_page"]  # never `state`
 
 KEY_PAGES = [

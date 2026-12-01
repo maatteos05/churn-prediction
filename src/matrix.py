@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from src import config as C
-from src.data import churn_times, load_events, make_labels
+from src.data import churn_times, is_real_user, load_events, make_labels
 from src.features import build_features
 
 META = ["userId", "cutoff", "weight", "target"]
@@ -57,6 +57,7 @@ def load_dataset(cfg: dict):
     snaps = feature_matrices("train", list(cfg["cutoffs"]), cfg["blocks"], name, labels=True)
     frames = [m.assign(cutoff=pd.Timestamp(c), weight=cfg["cutoffs"][c]) for c, m in snaps.items()]
     train = pd.concat(frames, ignore_index=True)
+    train = train[is_real_user(train["userId"])].reset_index(drop=True)
     day = str(C.TEST_CUTOFF.date())
     test = feature_matrices("test", [day], cfg["blocks"], name, labels=False)[day]
     for col in [c for c in C.CATEGORICALS if c in train]:
