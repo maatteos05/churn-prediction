@@ -60,7 +60,7 @@ def test_e2_schedule_only_trains_on_closed_windows_and_other_users(project, monk
     train, test = load_dataset(cfg)
     calls = []
 
-    def fake_fit(family, X, y, w, groups, seed, params):
+    def fake_fit(family, X, y, w, groups, seed, params, n_bags=1):
         calls.append((set(train.loc[X.index, "cutoff"].dt.strftime("%m-%d")), set(groups)))
         return validation_fitted
 

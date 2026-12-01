@@ -107,7 +107,24 @@ FAMILIES = {"lgbm": fit_lgbm, "xgb": fit_xgb, "catboost": fit_catboost, "logreg"
 NO_EARLY_STOPPING = {"logreg"}
 
 
-def fit_model(family, X, y, w, groups, seed, params) -> Fitted:
+BAG_SEED_STEP = 1000  # far from the fold and split seeds, so no two models share a seed
+
+
+def fit_model(family, X, y, w, groups, seed, params, n_bags=1) -> Fitted:
+    """Average `n_bags` models fit on the same rows with different seeds.
+
+    Each model picks its own inner early-stopping split, and probabilities are averaged with equal
+    weights. The first bag uses `seed`, so n_bags=1 is exactly the unbagged model.
+    """
+    bags = [_fit_one(family, X, y, w, groups, seed + BAG_SEED_STEP * b, params) for b in range(n_bags)]
+    if n_bags == 1:
+        return bags[0]
+    importance = None if bags[0].importance is None else pd.concat([b.importance for b in bags], axis=1).mean(axis=1)
+    return Fitted(lambda Z: np.mean([b.predict(Z) for b in bags], axis=0), importance,
+                  [b.best_iteration for b in bags])
+
+
+def _fit_one(family, X, y, w, groups, seed, params) -> Fitted:
     """Fit on the given rows only. There is deliberately no argument for a scored fold.
 
     Boosting rounds are chosen on an inner split of these rows (no user on both sides),

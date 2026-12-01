@@ -127,6 +127,7 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
         tr, va = np.flatnonzero(closed & (fold != k)), np.flatnonzero(evaluated & (fold == k))
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
+            n_bags=cfg.get("n_bags", 1),
         )
         pred[va] = fitted.predict(X.iloc[va])
         test_pred[f"fold_{k}"] = fitted.predict(test[cols])
@@ -184,7 +185,7 @@ def fit_final(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     churn rate of its own training rows, the same rule that the forward split scores as `prior`."""
     cols, y, w = feature_columns(train), train["target"].to_numpy(), train["weight"].to_numpy()
     fitted = fit_model(cfg["model"], train[cols], y, w, train["userId"].to_numpy(), cfg["seed"],
-                       cfg.get("params") or {})
+                       cfg.get("params") or {}, n_bags=cfg.get("n_bags", 1))
     pred, rate = fitted.predict(test[cols]), float(np.average(y, weights=w))
     flagged = (pred >= rate)[is_real_user(test["userId"])]
     return {
@@ -203,6 +204,7 @@ def stacked_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     for k, (tr, va) in enumerate(cv.split(X, y, groups), 1):
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
+            n_bags=cfg.get("n_bags", 1),
         )
         oof[va], fold_id[va] = fitted.predict(X.iloc[va]), k
         test_pred += fitted.predict(test[cols]) / cfg["n_splits"]
