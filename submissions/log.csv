@@ -1,3 +1,9 @@
 filename,exp_tag,forward_auc,forward_balacc,test_flagged_share,public_lb
 2026-12-01_s2_v3_lgbm_raw.csv,s2_v3_lgbm,0.7555 ± 0.0162,0.6953 ± 0.0164,0.4509,0.68660
-2026-12-01_s3_e5_bag5_raw.csv,s3_e5_bag5,0.7561 ± 0.0177,0.6935 ± 0.0135,0.4502,
+2026-12-01_s3_e5_bag5_raw.csv,s3_e5_bag5,0.7561 ± 0.0177,0.6935 ± 0.0135,0.4502,0.69332
+sweep/2026-12-01_s3_e5_bag5_top35.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.3500,
+sweep/2026-12-01_s3_e5_bag5_top40.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.3999,
+sweep/2026-12-01_s3_e5_bag5_top45.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.4499,
+sweep/2026-12-01_s3_e5_bag5_top50.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.5002,
+sweep/2026-12-01_s3_e5_bag5_top55.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.5501,
+sweep/2026-12-01_s3_e5_bag5_top60.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.6001,
