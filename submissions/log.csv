@@ -7,4 +7,4 @@ sweep/2026-12-01_s3_e5_bag5_top45.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.4499,0.6937
 sweep/2026-12-01_s3_e5_bag5_top50.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.5002,0.67841
 sweep/2026-12-01_s3_e5_bag5_top55.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.5501,0.66975
 sweep/2026-12-01_s3_e5_bag5_top60.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.6001,0.66471
-2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv,s4_lean_bag5_more_cutoffs,0.7598 ± 0.0166,0.6983 ± 0.0169,0.4344,
+2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv,s4_lean_bag5_more_cutoffs,0.7598 ± 0.0166,0.6983 ± 0.0169,0.4344,0.69419
