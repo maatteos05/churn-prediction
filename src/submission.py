@@ -1,4 +1,6 @@
 """Submission building and format checks. Nothing in the pipeline calls this automatically."""
+import shutil
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -50,3 +52,26 @@ def write_submission(sub: pd.DataFrame, path):
     path = Path(path)
     with path.open("x") as f:  # "x" refuses to overwrite
         sub.to_csv(f, index=False)
+
+
+def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict) -> Path:
+    """Save submissions/<date>_<tag>_<mode>.csv, copy it to latest.csv and add a row to log.csv.
+
+    `forward` holds the experiment's forward-split metrics. BalAcc is the one at the training churn rate,
+    because that is the threshold used. The user fills in public_lb, so existing rows are kept as text.
+    """
+    check_format(sub, pd.read_csv(C.RAW / TEMPLATE, dtype={"id": str}))
+    C.SUBMISSIONS.mkdir(parents=True, exist_ok=True)
+    path = C.SUBMISSIONS / f"{date.today().isoformat()}_{tag}_{mode}.csv"
+    write_submission(sub, path)
+    shutil.copyfile(path, C.SUBMISSIONS / "latest.csv")
+    pm = lambda m: f"{forward[f'{m}_mean']:.4f} ± {forward[f'{m}_std']:.4f}"
+    row = pd.DataFrame([{
+        "filename": path.name, "exp_tag": tag, "forward_auc": pm("auc"), "forward_balacc": pm("balacc_prior"),
+        "test_flagged_share": f"{sub.loc[is_real_user(sub['id']), 'target'].mean():.4f}", "public_lb": "",
+    }])
+    log = C.SUBMISSIONS / "log.csv"
+    if log.exists():
+        row = pd.concat([pd.read_csv(log, dtype=str, keep_default_na=False), row], ignore_index=True)
+    row.to_csv(log, index=False)
+    return path

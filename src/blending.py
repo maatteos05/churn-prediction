@@ -9,6 +9,9 @@ Weights are equal: searched weights overfit ~660 positives (decision 4).
 """
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
+
+from src.validation import balacc, best_threshold, fold_scores
 
 
 def oof_percentile(scores, oof) -> np.ndarray:
@@ -35,3 +38,23 @@ def blend(oof: dict, test: dict):
         mapped = [oof_percentile(s.reindex(users), oof[name]) for name, s in split.items()]
         out.append(pd.Series(np.mean(mapped, axis=0), index=users))
     return tuple(out)
+
+
+def percentile_blend_folds(oof: pd.DataFrame, models: list) -> pd.DataFrame:
+    """Forward-fold scores of the percentile blend, for one split seed. Scored as it would be used on
+    test: the percentile mapping and the threshold both come from the other folds only."""
+    rows = []
+    for k in sorted(oof["fold"].unique()):
+        ref, held = oof[oof["fold"] != k], oof[oof["fold"] == k]
+        ref_blend, held_blend = (
+            np.mean([oof_percentile(part[m], ref[m]) for m in models], axis=0) for part in (ref, held))
+        flagged = held_blend >= best_threshold(ref["target"], ref_blend)
+        rows.append({"fold": int(k), "auc": roc_auc_score(held["target"], held_blend),
+                     "balacc_nested": balacc(held["target"], flagged), "flagged_nested": flagged.mean()})
+    return pd.DataFrame(rows)
+
+
+def probability_blend_folds(oof: pd.DataFrame, models: list) -> pd.DataFrame:
+    """Forward-fold scores of the averaged probabilities, for one split seed. `prior` thresholds them
+    at the churn rate of the rows that trained the fold's models."""
+    return fold_scores(oof["target"], oof[models].mean(axis=1), oof["fold"], oof["train_rate"])

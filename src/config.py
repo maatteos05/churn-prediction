@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 EXPERIMENTS = ROOT / "experiments"
+SUBMISSIONS = ROOT / "submissions"
 SCOREBOARD = ROOT / "results" / "scoreboard.csv"
 FEATURE_SETS = ROOT / "configs" / "feature_sets.yaml"
 
