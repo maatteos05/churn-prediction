@@ -1,0 +1,10 @@
+# Named feature sets = ordered lists of blocks from src/features/.
+# For an ablation, keep the set and use drop_blocks / add_blocks in the experiment config.
+v3:
+  - profile
+  - history_rates
+  - plan_switches
+  - event_recency
+  - window_20d
+  - short_windows
+  - trends

@@ -1,0 +1,28 @@
+"""Feature blocks. A feature set is a list of block names (configs/feature_sets.yaml)."""
+import pandas as pd
+
+from src.features import (
+    event_recency, history_rates, plan_switches, profile, short_windows, trends, window_20d,
+)
+from src.features.context import Context
+
+BLOCKS = {
+    "profile": profile.build,
+    "history_rates": history_rates.build,
+    "plan_switches": plan_switches.build,
+    "event_recency": event_recency.build,
+    "window_20d": window_20d.build,
+    "short_windows": short_windows.build,
+    "trends": trends.build,
+}
+
+
+def build_features(events: pd.DataFrame, cutoff, blocks) -> pd.DataFrame:
+    """One row per eligible user, indexed by integer userId."""
+    ctx = Context(events, cutoff)
+    out = pd.concat([BLOCKS[b](ctx) for b in blocks], axis=1)
+    if not out.columns.is_unique:
+        raise ValueError(f"duplicate features: {list(out.columns[out.columns.duplicated()])}")
+    if not out.index.equals(ctx.users):
+        raise ValueError("a block changed the set or order of users")
+    return out

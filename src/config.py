@@ -1,0 +1,54 @@
+"""Paths, competition constants, and config loading."""
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+PROCESSED = ROOT / "data" / "processed"
+EXPERIMENTS = ROOT / "experiments"
+SCOREBOARD = ROOT / "results" / "scoreboard.csv"
+FEATURE_SETS = ROOT / "configs" / "feature_sets.yaml"
+
+CHURN_PAGE = "Cancellation Confirmation"
+HORIZON_DAYS = 10
+TEST_CUTOFF = pd.Timestamp("2018-11-20")
+VALID_CUTOFF = pd.Timestamp("2018-11-10")
+CATEGORICALS = ["last_level", "gender", "device_os", "last_page"]  # never `state`
+
+KEY_PAGES = [
+    "NextSong", "Thumbs Up", "Thumbs Down", "Roll Advert",
+    "Downgrade", "Submit Downgrade", "Upgrade", "Submit Upgrade",
+    "Add to Playlist", "Add Friend", "Help", "Settings", "Error", "Cancel",
+]
+
+REQUIRED_KEYS = {"name", "feature_set", "cutoffs", "model", "seed", "n_splits"}
+OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "notes"}
+
+
+def load_config(path) -> dict:
+    cfg = yaml.safe_load(Path(path).read_text())
+    missing, unknown = REQUIRED_KEYS - set(cfg), set(cfg) - REQUIRED_KEYS - OPTIONAL_KEYS
+    if missing or unknown:
+        raise ValueError(f"{path}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
+    if cfg.get("history_cap_days") is not None:
+        raise NotImplementedError("history_cap_days is reserved for the history-length experiments")
+    # {"2018-11-10": 1.0} -> cutoff: sample weight
+    cfg["cutoffs"] = {str(pd.Timestamp(k).date()): float(v) for k, v in cfg["cutoffs"].items()}
+    cfg["blocks"] = resolve_blocks(cfg["feature_set"], cfg.get("add_blocks"), cfg.get("drop_blocks"))
+    return cfg
+
+
+def resolve_blocks(feature_set, add=None, drop=None) -> list:
+    """Named feature set, plus/minus blocks. Wrong block names raise, so ablations can't silently no-op."""
+    blocks = list(yaml.safe_load(FEATURE_SETS.read_text())[feature_set])
+    for b in drop or []:
+        if b not in blocks:
+            raise ValueError(f"cannot drop '{b}': not in feature set '{feature_set}'")
+        blocks.remove(b)
+    for b in add or []:
+        if b in blocks:
+            raise ValueError(f"cannot add '{b}': already in feature set '{feature_set}'")
+        blocks.append(b)
+    return blocks
