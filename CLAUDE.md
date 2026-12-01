@@ -1,0 +1,96 @@
+# CLAUDE.md — Sparkify Churn (Kaggle)
+
+## Goal
+Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: never tune on the LB.
+
+## Competition facts
+- **Data**: Sparkify-schema event-level streaming logs.
+  - `train.parquet`: 17,499,636 rows, 19 columns, 19,140 users, `2018-10-01 00:00:01` → `2018-11-20 00:00:00`, no empty `userId`.
+  - `test.parquet`: 2,904 users, `2018-10-01 00:00:06` → `2018-11-20 00:00:00`, 0 user overlap with train, 0 pre-cutoff `Cancellation Confirmation`.
+  - Columns: `status, gender, firstName, level, lastName, userId, ts, auth, page, sessionId, location, itemInSession, userAgent, method, length, song, artist, time, registration`.
+- **Label**: 1 if the user triggers `page == 'Cancellation Confirmation'` in `(cutoff, cutoff + 10 days]`.
+  - Test cutoff = `2018-11-20`; hidden label window Nov 20 → Nov 30.
+  - Train uses shifted cutoffs (labels observable until Nov 20): Oct 21, Oct 26, Oct 31, Nov 5, Nov 10.
+- **Train churn rate by snapshot** (survivor drift, trending down): Oct 21 5.29% · Oct 26 4.86% · Oct 31 5.08% · Nov 5 4.76% · Nov 10 4.34% (663 positives / 15,276 eligible). Other snapshots have 735–817 positives.
+- **Metric**: Balanced Accuracy.
+- **Submission**: CSV `id,target`, exactly 2,904 rows, `id` = `userId`, `target` strict integer 0/1, no NaN. Template file is `example_submission.csv` (NOT `sample_submission.csv`). Keep the template's id order.
+
+## Environment
+- MacBook Air, 16 GB RAM. Use **conda base** (has pandas, pyarrow, lightgbm, xgboost, catboost, scikit-learn). `myenv` lacks the packages.
+- Memory: load only needed columns, use categorical dtypes, build features one cutoff at a time, cache every feature matrix. Loading 8 columns of both files peaked at ~3 GB.
+
+## History (V1 → V3)
+| Version | Strategy | Nov-10 OOF AUC | Public LB | Key finding |
+|---|---|---|---|---|
+| V1 | Single Nov-10 cutoff, 15 cumulative counts, stratified 5-fold LGBM | 0.7353 | — | High fold variance (0.7145–0.7511); raw counts inflate ~25% on test (50 vs 40 days of history). |
+| V2 | 5 stacked snapshots, strict 20d window, recency clipped at 20d, added `state`, StratifiedGroupKFold | 0.7312 | — | `state` became #1 feature and overfit repeated users → **permanently removed**. Clipping recency at 20d erased real signal. |
+| V3 | No `state`; scale-invariant full-history rates; 20d/7d/3d/1d windows; `last_page`; event recencies; recency sample weights (0.6 → 1.0) | **0.7636** (verified in notebook output) | **0.68404** | +0.028 AUC. Claimed OOF BalAcc 0.705 (in-sample threshold 0.0462) is **not verified**. 46.8% of test flagged as 1. |
+
+**V3 is the current baseline.**
+
+## Status of "V4" (important)
+- A modular V4 codebase was *designed* in another chat but **never existed on disk**. The only code is `EDA.ipynb` (V3 features + an LGBM/XGB/CatBoost blend cell).
+- The blend cell has **never run successfully**. Known bugs:
+  1. `save_binary_submission` is never defined → `NameError` at the end.
+  2. CatBoost categoricals: `astype(str).fillna('MISSING')` is in the wrong order. `astype(str)` turns NaN into the string `'nan'` first, so `fillna` does nothing. Fill missing values first, then cast to str.
+  3. CatBoost `eval_metric='AUC'` is very slow on CPU (AUC is re-sorted every iteration). Use `Logloss` for early stopping, and one-hot low-cardinality categoricals (`one_hot_max_size`).
+  4. Early stopping uses the same fold that is scored → optimistic OOF. Use an inner user-disjoint split from the training rows.
+  5. Blend weights are grid-searched on the same Nov-10 OOF used to report the score → optimistic. The threshold `best_t` is also picked in-sample.
+  6. Per-fold AUCs are printed over all stacked snapshots, while the comparison metric is Nov-10 only (inconsistent).
+- **Plan**: migrate V3 faithfully first. Then rebuild each planned V4 feature block below as a **separate experiment**, measured on the forward split.
+
+### Planned feature blocks (each one is its own ablation)
+- **A. Profile, cycle & recency**: `gender`, `last_level`, `last_page`, `device_os` (parsed from userAgent), `tenure_days`, `tenure_mod_30` (billing-cycle proximity), `registered_after_oct1`, unclipped `days_since_last_seen`.
+- **B. Scale-invariant history rates & plan switches**: `h_paid_ratio`; events/songs/sessions/listen-hours per day; active-day ratio; songs per active day / per session; thumbs down/up/net per song; ads per song/session/listen-hour; downgrade/friend/help per session; playlist per song; `days_since_level_change`, `last_change_to_free`, `ever_downgraded`, `ever_upgraded`; recency of thumbs down, downgrade, submit downgrade, ad, help.
+- **C. Fixed 20-day window**: events, sessions, active days, listen seconds, paid ratio, 404 errors, unique artists/songs, artist diversity, song repeat ratio, weekend and night (22:00–06:00) ratios, session duration mean/std, gap mean/max; **song-skip proxy** (`skip_rate_20d`: time to next song / track length < 0.50; `full_play_rate_20d`: ≥ 0.85; valid ratios in [0, 2]); counts of the 14 key pages; thumbs down and ads per song.
+- **D. Period trends**: last 0–10d vs previous 10–20d (songs, sessions, thumbs down, ads, ratios and differences) + 3-day counts (NextSong, Thumbs Down, Roll Advert, Downgrade).
+- **E. Last-session & last-20-events anatomy**: last session duration/events/songs/thumbs down/ads/friction, last session vs average duration; composition of the last 20 events + their time span.
+- Key pages: NextSong, Thumbs Up, Thumbs Down, Roll Advert, Downgrade, Submit Downgrade, Upgrade, Submit Upgrade, Add to Playlist, Add Friend, Help, Settings, Error, Cancel.
+- Categoricals: `last_level`, `gender`, `device_os`, `last_page` (never `state`).
+
+### Model starting points
+- LightGBM: lr 0.03, num_leaves 31, min_child_samples 60, colsample 0.7, subsample 0.8, reg_alpha 1.5, reg_lambda 5.
+- XGBoost: lr 0.04, max_depth 5, min_child_weight 30, hist, max_bin 256, enable_categorical, early stopping 50.
+- CatBoost: lr 0.05, depth 6, l2_leaf_reg 6, one_hot_max_size 25, eval_metric Logloss.
+- Logistic regression for diversity: median impute → QuantileTransformer(normal) → one-hot → L2, C = 0.05.
+
+## Stage 0 audit findings (Dec 1)
+- **No label-window leakage** in V3 features: features use `<= cutoff`, labels use `(cutoff, cutoff+10d]`. Earlier churners are excluded; each churner cancels once and has no later events. Registration and gender are constant per user. Train and test use the same feature function.
+- **Logged-out pseudo-user `1261737`** (test only): 653,681 rows (15% of test), 134,438 sessions. Exclude it from training, drift statistics and prevalence estimates. Predict **0** for it via an explicit rule, but keep its required row.
+- **Unstable `last_page`**: the time sort doesn't preserve tie order (254 train / 28 test users have different pages tied for last). Use a stable sort; file order is chronological within each user.
+- **History-length drift**: up to 20 days of history at Oct 21, 40 at Nov 10, 50 in test. Per-day normalization does not fix `ever_*`, `n_level_switches`, `days_since_*` or smoothed ratios. This is drift, not leakage.
+- **Optimistic scoring**: see bugs 4–5 above.
+- **Hypothesis: test churn ≈ 50%** (unconfirmed). After removing `1261737`, test users' 20-day activity sits between Nov-10 stayers and churners. Mixing proportions imply 43–56% churn across sessions, songs, thumbs down, friends added and paid share. Alternative explanation: test users were selected by activity. These features are correlated, so they are not independent evidence.
+
+## Working decisions
+1. **The public LB is a weak sanity check, never a selection tool.** At 4.3% churn, the public BalAcc standard error is ±0.03–0.04. At 50% churn it is ±0.013–0.015. Either way, don't pick models or thresholds from LB scores.
+2. **Primary validation = forward-in-time, user-disjoint split.** Train on snapshots Oct 21/26/31 (label windows end ≤ Nov 10) and evaluate on the Nov-10 snapshot of held-out users only (GroupKFold on userId). Never train on Nov 5 when evaluating Nov 10 (its label window overlaps). This mirrors test: new users, 10 days later. Stacked StratifiedGroupKFold Nov-10 OOF is the secondary metric. Early stopping uses an inner user-disjoint split from the training rows.
+3. **Thresholding.** Balanced Accuracy doesn't depend on the churn rate. Under a pure churn-rate shift, the optimal *score* threshold transfers, but the *share flagged* does not. For calibrated probabilities the BalAcc-optimal threshold is p > the training base rate. → **The raw score threshold is the primary submission mode; the quantile mode is secondary.** If test is ~50% churn, matching the OOF flagged share would flag far too few users. Check that the threshold sits on a broad plateau, not a spike.
+4. **Blending**: with ~650–820 positives per snapshot, searched weights overfit. Default to an equal-weight rank average; accept searched weights only if they win on the forward split.
+5. **Drift checks**: (a) adversarial Nov-10 train vs Nov-20 test; (b) train users at the Nov-20 cutoff vs test users at Nov-20 (no labels needed). AUC > 0.5 in (b) can come from a different churn mix, not only different users, so pair it with a churn-rate estimate. Always exclude `1261737`.
+6. **Estimate the test churn rate from model scores, never with LB probes** (BalAcc is insensitive to the churn rate, so probes reveal nothing). Use BBSE (invert the held-out confusion matrix) and EM prior adjustment (Saerens et al. 2002). Compare against the activity-selection explanation with within-activity-band checks.
+7. **History-length invariance is a priority**, because the raw-threshold mode needs test scores not to drift. Example: a uniform history cap so Oct 21 / Nov 10 / Nov 20 all see the same window. Measure the effect on the forward split and in the drift checks.
+8. **Promotion rule**: a change is kept only if it improves forward-split nested BalAcc and ROC-AUC by more than the fold-to-fold standard deviation. Always report mean ± std.
+9. **Error analysis** focuses on users near the operating threshold, not the most confident errors.
+
+## Repo organization
+- `data/raw/` inputs; `data/processed/` cached feature matrices. The cache key = feature-set name + cutoff schedule + code/config hash.
+- `src/`: reusable code only (config, loading, features, validation, models, blending, submission). `src/features/` has one module per feature block; feature sets are named combinations of blocks defined in config.
+- `configs/`: one config per experiment (feature set, cutoffs, history cap, model, hyperparameters, seed).
+- `experiments/<exp_tag>/`: config used, metrics (forward split + stacked CV, mean ± std), OOF and test predictions, importances, `notes.md`.
+- `results/scoreboard.csv`: one row per experiment, for comparing models (same features) and feature ablations (same model, one block on/off).
+- `notebooks/`: exploration and inspection only; they import from `src/`. `EDA.ipynb` is kept as a legacy copy.
+- `run.py --config configs/<name>.yaml` is the CLI entry point.
+- git: ignore data, caches and large prediction files.
+
+## Roadmap
+1. **Migration**: git + structure; port V3; reproduce the notebook's V3 feature matrices exactly (only tied `last_page` may differ); then apply each fix in its own commit (stable sort, `1261737` rule, filename, CatBoost NaN order, inner early stopping).
+2. **Stage 1, validation upgrades**: forward split as primary scorer; drift checks (a) and (b); test churn-rate estimation (BBSE + EM).
+3. **Stage 2, first real runs**: V3 baseline under the new validation, LGBM first, then the other families. Report: scoreboard (mean ± std), top-20 gain, top drift features for both checks, OOF vs test flagged rates, correlation between models' OOF predictions.
+4. **Next**: feature blocks A–E as ablations; history-length invariance; pruning of drift-heavy / low-gain features.
+5. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
+
+## Rules
+- Plan before large changes and explain why. Stop after each stage, summarize, and wait for approval.
+- Small, reproducible changes; commit after each working step. Never overwrite past results: every experiment gets a unique tag.
+- No final submission until asked. When asked, produce the raw-threshold version (primary) and the quantile version, both passing format asserts (header, 2,904 rows, ids match the template, int 0/1, no NaN).

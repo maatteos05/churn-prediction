@@ -1,0 +1,12 @@
+# data and caches (never commit)
+*.parquet
+data/processed/
+# large prediction files live in experiments/<tag>/*.parquet (covered above)
+*.npy
+*.pkl
+catboost_info/
+# python / OS noise
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
