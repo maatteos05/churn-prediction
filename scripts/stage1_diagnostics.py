@@ -47,9 +47,12 @@ def main(cfg, folder):
         share = (gain / gain.sum()).head(8).round(3)
         print(f"{name}: {res['auc_mean']:.3f} ± {res['auc_std']:.3f} | gain share {share.to_dict()}", flush=True)
 
-    oof = pd.read_parquet(folder / "oof_forward.parquet").set_index("userId")
-    test_pred = pd.read_parquet(folder / "test_forward.parquet").set_index("userId").filter(like="fold_")
-    placebo = pd.read_parquet(folder / "nov20_forward.parquet").set_index("userId")[["pred"]]
+    # one split seed, so that each held-out user appears once and its models match the test columns
+    seed = cfg["split_seeds"][0]
+    read = lambda name: pd.read_parquet(folder / f"{name}_forward.parquet")
+    oof = read("oof").query("split_seed == @seed").set_index("userId")
+    test_pred = read("test").set_index("userId").filter(like=f"seed{seed}_fold_")
+    placebo = read("nov20").query("split_seed == @seed").set_index("userId")[["pred"]]
     targets = {"test": (test, test_pred), "placebo": (nov20, placebo)}
 
     print("\n== Churn-rate estimates (90% bootstrap interval) ==")

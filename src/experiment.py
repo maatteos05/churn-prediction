@@ -9,7 +9,7 @@ import yaml
 
 from src import config as C
 from src.matrix import check_matrix, feature_columns, load_dataset, load_train_at_test_cutoff
-from src.validation import forward_cv, stacked_cv
+from src.validation import fit_final, repeated_forward_cv, stacked_cv
 
 
 def git_state() -> str:
@@ -30,12 +30,19 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
     check_matrix(train)
     check_matrix(test)
     nov20 = load_train_at_test_cutoff(cfg, like=train)
-    schemes = {"forward": forward_cv(train, test, cfg, nov20), "stacked": stacked_cv(train, test, cfg)}
+    schemes = {
+        "forward": repeated_forward_cv(train, test, cfg, nov20),
+        "stacked": stacked_cv(train, test, cfg),
+        "final": fit_final(train, test, cfg),
+    }
 
     metrics = {name: r["metrics"] for name, r in schemes.items()}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
     for name, r in schemes.items():
-        r["oof"].to_parquet(out / f"oof_{name}.parquet")
+        if "oof" in r:
+            r["oof"].to_parquet(out / f"oof_{name}.parquet")
+        if "folds" in r:
+            r["folds"].to_csv(out / f"folds_{name}.csv", index=False)
         r["test"].to_parquet(out / f"test_{name}.parquet")
         if r.get("nov20") is not None:
             r["nov20"].to_parquet(out / f"nov20_{name}.parquet")
@@ -46,6 +53,7 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
         "tag": tag, "created": datetime.now().isoformat(timespec="seconds"), "git_commit": commit,
         "model": cfg["model"], "feature_set": cfg["feature_set"], "blocks": "+".join(cfg["blocks"]),
         "n_features": len(feature_columns(train)), "cutoffs": "+".join(cfg["cutoffs"]), "seed": cfg["seed"],
+        "split_seeds": "+".join(map(str, cfg["split_seeds"])),
         "seconds": round(time.time() - start),
     }
     for name, m in metrics.items():

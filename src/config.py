@@ -26,7 +26,7 @@ KEY_PAGES = [
     "Add to Playlist", "Add Friend", "Help", "Settings", "Error", "Cancel",
 ]
 
-REQUIRED_KEYS = {"name", "feature_set", "cutoffs", "model", "seed", "n_splits"}
+REQUIRED_KEYS = {"name", "feature_set", "cutoffs", "model", "seed", "split_seeds", "n_splits"}
 OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "notes"}
 
 

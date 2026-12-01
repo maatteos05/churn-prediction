@@ -28,11 +28,16 @@ def test_end_to_end(request, model):
     monkeypatch = request.getfixturevalue("monkeypatch")
     monkeypatch.setattr(models, "ROUNDS", 25)
     cfg = load_config(C.ROOT / "configs" / f"v3_{model}.yaml")
-    tag = run_experiment({**cfg, "n_splits": 3}, "smoke")
+    tag = run_experiment({**cfg, "n_splits": 3, "split_seeds": [1, 2]}, "smoke")
     out = C.EXPERIMENTS / tag
     for name in ["config.yaml", "metrics.json", "notes.md", "oof_stacked.parquet", "test_stacked.parquet",
-                 "oof_forward.parquet", "test_forward.parquet", "nov20_forward.parquet"]:
+                 "oof_forward.parquet", "test_forward.parquet", "nov20_forward.parquet",
+                 "folds_forward.csv", "test_final.parquet"]:
         assert (out / name).exists()
+    folds = pd.read_csv(out / "folds_forward.csv")
+    assert sorted(zip(folds["split_seed"], folds["fold"])) == [(s, k) for s in (1, 2) for k in (1, 2, 3)]
+    forward = pd.read_parquet(out / "oof_forward.parquet")
+    assert not forward.duplicated(["split_seed", "userId"]).any() and forward["train_rate"].between(0, 1).all()
     oof = pd.read_parquet(out / "oof_stacked.parquet")
     assert oof["pred"].between(0, 1).all()
     assert (oof.groupby("userId")["fold"].nunique() == 1).all()  # a user never spans folds

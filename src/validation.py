@@ -9,7 +9,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
 
 from src import config as C
-from src.data import all_users
+from src.data import all_users, is_real_user
 from src.matrix import feature_columns
 from src.models import fit_model
 
@@ -35,23 +35,37 @@ def balacc(y, flagged) -> float:
     return float((flagged[y].mean() + (~flagged[~y]).mean()) / 2)
 
 
-def score_folds(y, p, fold) -> dict:
-    """Per-fold mean and std. Each fold's threshold is chosen on the other folds only (nested)."""
-    y, p, fold = np.asarray(y), np.asarray(p), np.asarray(fold)
-    aucs, baccs, flagged = [], [], []
+def fold_scores(y, p, fold, train_rate=None) -> pd.DataFrame:
+    """One row per fold.
+
+    nested: threshold chosen on the other folds. prior: threshold = churn rate of the rows that
+    trained the fold's model (`train_rate`), so it uses no validation labels.
+    """
+    y, p, fold, rows = np.asarray(y), np.asarray(p), np.asarray(fold), []
     for k in np.unique(fold):
         held = fold == k
-        t = best_threshold(y[~held], p[~held])
-        aucs.append(roc_auc_score(y[held], p[held]))
-        baccs.append(balacc(y[held], p[held] >= t))
-        flagged.append((p[held] >= t).mean())
-    return {
-        "auc_mean": np.mean(aucs), "auc_std": np.std(aucs, ddof=1), "auc_pooled": roc_auc_score(y, p),
-        "ap_pooled": average_precision_score(y, p),
-        "balacc_nested_mean": np.mean(baccs), "balacc_nested_std": np.std(baccs, ddof=1),
-        "flagged_mean": np.mean(flagged), "threshold_pooled": best_threshold(y, p),
-        "n": int(len(y)), "n_pos": int(y.sum()),
-    }
+        flagged = p[held] >= best_threshold(y[~held], p[~held])
+        row = {"fold": int(k), "auc": roc_auc_score(y[held], p[held]),
+               "balacc_nested": balacc(y[held], flagged), "flagged_nested": flagged.mean()}
+        if train_rate is not None:
+            flagged = p[held] >= np.asarray(train_rate)[held]
+            row.update(balacc_prior=balacc(y[held], flagged), flagged_prior=flagged.mean())
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summarize(folds: pd.DataFrame) -> dict:
+    """Mean and std over folds (and split seeds, if there are several)."""
+    out = {}
+    for col in folds.columns.difference(["fold", "split_seed"], sort=False):
+        out[f"{col}_mean"], out[f"{col}_std"] = float(folds[col].mean()), float(folds[col].std(ddof=1))
+    return out
+
+
+def pooled_scores(y, p) -> dict:
+    """In-sample summaries. `threshold_pooled` and the plateau are descriptive, not validated."""
+    return {"auc_pooled": roc_auc_score(y, p), "ap_pooled": average_precision_score(y, p),
+            "threshold_pooled": best_threshold(y, p), **plateau(y, p)}
 
 
 def plateau(y, p, tolerance=0.005) -> dict:
@@ -80,17 +94,18 @@ def user_folds(users, n_splits, seed) -> pd.Series:
     return folds
 
 
-def forward_rows(train: pd.DataFrame):
+def forward_rows(train: pd.DataFrame, valid_cutoff=C.VALID_CUTOFF):
     """Masks (can train, is evaluated). A snapshot can train only if its label window has closed
-    by the Nov-10 cutoff, which rules out Nov 5 and Nov 10."""
-    closed = train["cutoff"] + pd.Timedelta(days=C.HORIZON_DAYS) <= C.VALID_CUTOFF
-    evaluated = train["cutoff"] == C.VALID_CUTOFF
+    by the evaluation cutoff. For Nov 10, that rules out Nov 5 and Nov 10."""
+    closed = train["cutoff"] + pd.Timedelta(days=C.HORIZON_DAYS) <= valid_cutoff
+    evaluated = train["cutoff"] == valid_cutoff
     if not closed.any() or not evaluated.any():
-        raise ValueError("the forward split needs the Nov-10 snapshot and at least one cutoff <= Oct 31")
+        raise ValueError("the forward split needs its evaluation snapshot and a training cutoff at least 10 days earlier")
     return closed.to_numpy(), evaluated.to_numpy()
 
 
-def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.DataFrame = None) -> dict:
+def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.DataFrame = None,
+               valid_cutoff=C.VALID_CUTOFF) -> dict:
     """Train on closed snapshots of the other folds' users, score the held-out users at Nov 10.
 
     All users are split, including those who churned before Nov 10. Every training positive is one of
@@ -102,12 +117,12 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
     cols, y = feature_columns(train), train["target"].to_numpy()
     X, w, groups = train[cols], train["weight"].to_numpy(), train["userId"].to_numpy()
     fold = train["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
-    closed, evaluated = forward_rows(train)
+    closed, evaluated = forward_rows(train, valid_cutoff)
     if nov20 is not None:
         nov20_fold = nov20["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
         nov20_pred = np.full(len(nov20), np.nan)
     pred, test_pred = np.full(len(train), np.nan), test[["userId"]].copy()
-    gains, iters, prior_bacc = [], [], []
+    rate, gains, iters = np.full(len(train), np.nan), [], []
     for k in range(1, cfg["n_splits"] + 1):
         tr, va = np.flatnonzero(closed & (fold != k)), np.flatnonzero(evaluated & (fold == k))
         fitted = fit_model(
@@ -118,23 +133,64 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
         if nov20 is not None:
             held = nov20_fold == k
             nov20_pred[held] = fitted.predict(nov20.loc[held, cols])
-        # no fitted threshold: for calibrated scores, the training base rate is BalAcc-optimal
-        prior_bacc.append(balacc(y[va], pred[va] >= np.average(y[tr], weights=w[tr])))
+        # for calibrated scores, the training churn rate is the BalAcc-optimal threshold
+        rate[va] = np.average(y[tr], weights=w[tr])
         iters.append(fitted.best_iteration)
         if fitted.importance is not None:
             gains.append(fitted.importance)
-    ye, pe = y[evaluated], pred[evaluated]
+    ye, pe, fe, re = y[evaluated], pred[evaluated], fold[evaluated], rate[evaluated]
+    folds = fold_scores(ye, pe, fe, re)
     return {
         "metrics": {
-            **score_folds(ye, pe, fold[evaluated]), **plateau(ye, pe),
-            "balacc_prior_mean": np.mean(prior_bacc), "balacc_prior_std": np.std(prior_bacc, ddof=1),
+            **summarize(folds), **pooled_scores(ye, pe), "n": len(ye), "n_pos": int(ye.sum()),
             "best_iterations": iters,
         },
-        "oof": train.loc[evaluated, ["userId", "cutoff", "target"]].assign(fold=fold[evaluated], pred=pe),
+        "folds": folds,
+        "oof": train.loc[evaluated, ["userId", "cutoff", "target"]].assign(
+            fold=fe, train_rate=re, pred=pe),
         # one column per fold model: the OOF rows of fold k and test column fold_k share a model
         "test": test_pred.assign(pred=test_pred.filter(like="fold_").mean(axis=1)),
         "nov20": None if nov20 is None else nov20[["userId"]].assign(fold=nov20_fold, pred=nov20_pred),
         "importance": pd.concat(gains, axis=1).mean(axis=1).sort_values(ascending=False) if gains else None,
+    }
+
+
+def repeated_forward_cv(train, test, cfg, nov20=None, valid_cutoff=C.VALID_CUTOFF) -> dict:
+    """forward_cv once per split seed. Means and stds cover every seed x fold; pooled scores are
+    averaged over seeds."""
+    runs = {s: forward_cv(train, test, {**cfg, "seed": s}, nov20, valid_cutoff) for s in cfg["split_seeds"]}
+    stack = lambda key: pd.concat([r[key].assign(split_seed=s) for s, r in runs.items()], ignore_index=True)
+    folds, first = stack("folds"), next(iter(runs.values()))
+    test_pred = pd.concat([test[["userId"]]] + [
+        r["test"].filter(like="fold_").add_prefix(f"seed{s}_") for s, r in runs.items()], axis=1)
+    pooled = [k for k in first["metrics"] if k.endswith("_pooled") or k.startswith("plateau_")]
+    return {
+        "metrics": {
+            **summarize(folds),
+            **{k: float(np.mean([r["metrics"][k] for r in runs.values()])) for k in pooled},
+            "n": first["metrics"]["n"], "n_pos": first["metrics"]["n_pos"],
+            "best_iterations": [r["metrics"]["best_iterations"] for r in runs.values()],
+        },
+        "folds": folds, "oof": stack("oof"),
+        "test": test_pred.assign(pred=test_pred.filter(like="_fold_").mean(axis=1)),
+        "nov20": None if nov20 is None else stack("nov20"),
+        "importance": None if first["importance"] is None else pd.concat(
+            [r["importance"] for r in runs.values()], axis=1).mean(axis=1).sort_values(ascending=False),
+    }
+
+
+def fit_final(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
+    """One model refit on every snapshot and user, as used for submissions. Its threshold is the
+    churn rate of its own training rows, the same rule that the forward split scores as `prior`."""
+    cols, y, w = feature_columns(train), train["target"].to_numpy(), train["weight"].to_numpy()
+    fitted = fit_model(cfg["model"], train[cols], y, w, train["userId"].to_numpy(), cfg["seed"],
+                       cfg.get("params") or {})
+    pred, rate = fitted.predict(test[cols]), float(np.average(y, weights=w))
+    flagged = (pred >= rate)[is_real_user(test["userId"])]
+    return {
+        "metrics": {"train_rate": rate, "test_flagged_prior": float(flagged.mean()),
+                    "best_iteration": fitted.best_iteration},
+        "test": test[["userId"]].assign(pred=pred), "importance": fitted.importance,
     }
 
 
@@ -155,7 +211,9 @@ def stacked_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
             gains.append(fitted.importance)
     nov10 = (train["cutoff"] == C.VALID_CUTOFF).to_numpy()
     return {
-        "metrics": {**score_folds(y[nov10], oof[nov10], fold_id[nov10]), "best_iterations": iters},
+        "metrics": {**summarize(fold_scores(y[nov10], oof[nov10], fold_id[nov10])),
+                    **pooled_scores(y[nov10], oof[nov10]), "n": int(nov10.sum()),
+                    "n_pos": int(y[nov10].sum()), "best_iterations": iters},
         "oof": train[["userId", "cutoff", "target"]].assign(fold=fold_id, pred=oof),
         "test": test[["userId"]].assign(pred=test_pred),
         "importance": pd.concat(gains, axis=1).mean(axis=1).sort_values(ascending=False) if gains else None,
