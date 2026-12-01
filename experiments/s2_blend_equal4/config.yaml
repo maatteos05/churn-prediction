@@ -1,0 +1,8 @@
+name: s2_blend_equal4
+members:
+- s2_v3_lgbm
+- s2_v3_xgb
+- s2_v3_catboost
+- s2_v3_logreg
+weights: equal
+git_commit: 8db4637
