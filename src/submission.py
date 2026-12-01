@@ -55,7 +55,8 @@ def write_submission(sub: pd.DataFrame, path):
 
 
 def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict) -> Path:
-    """Save submissions/<date>_<tag>_<mode>.csv, copy it to latest.csv and add a row to log.csv.
+    """Save submissions/<date>_<tag>_<mode>.csv, copy it to latest.csv and
+    submission.csv (the filename Kaggle requires), and add a row to log.csv.
 
     `forward` holds the experiment's forward-split metrics. BalAcc is the one at the training churn rate,
     because that is the threshold used. The user fills in public_lb, so existing rows are kept as text.
@@ -64,7 +65,8 @@ def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict) -> 
     C.SUBMISSIONS.mkdir(parents=True, exist_ok=True)
     path = C.SUBMISSIONS / f"{date.today().isoformat()}_{tag}_{mode}.csv"
     write_submission(sub, path)
-    shutil.copyfile(path, C.SUBMISSIONS / "latest.csv")
+    for copy in ("latest.csv", "submission.csv"):  # overwritten each time
+        shutil.copyfile(path, C.SUBMISSIONS / copy)
     pm = lambda m: f"{forward[f'{m}_mean']:.4f} ± {forward[f'{m}_std']:.4f}"
     row = pd.DataFrame([{
         "filename": path.name, "exp_tag": tag, "forward_auc": pm("auc"), "forward_balacc": pm("balacc_prior"),

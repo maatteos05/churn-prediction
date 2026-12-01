@@ -74,4 +74,5 @@ def test_submission_log_keeps_lb_scores_and_never_overwrites(project, monkeypatc
     rows.assign(public_lb="0.68400").to_csv(log, index=False)  # as the user would type it
     second = submission.record_submission(sub, "exp2", "raw", forward)
     assert pd.read_csv(log, dtype=str, keep_default_na=False)["public_lb"].tolist() == ["0.68400", ""]
-    assert (C.SUBMISSIONS / "latest.csv").read_bytes() == second.read_bytes()
+    for copy in ("latest.csv", "submission.csv"):
+        assert (C.SUBMISSIONS / copy).read_bytes() == second.read_bytes()
