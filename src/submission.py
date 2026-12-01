@@ -8,7 +8,7 @@ from src import config as C
 from src.data import is_real_user
 
 N_ROWS = 2904
-TEMPLATE = "sample_submission.csv"
+TEMPLATE = "example_submission.csv"
 
 
 def raw_threshold_flags(test_pred, threshold) -> np.ndarray:

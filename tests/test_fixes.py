@@ -41,3 +41,11 @@ def test_logged_out_user_is_never_trained_on(project):
     raw.to_parquet(C.RAW / "train.parquet")
     train, test = load_dataset(load_config(C.ROOT / "configs" / "v3_lgbm.yaml"))
     assert C.LOGGED_OUT_USER not in set(train["userId"])
+
+
+def test_real_template_gives_a_valid_submission():
+    """Uses the committed template, so a wrong filename or format fails here."""
+    ids = pd.read_csv(C.RAW / submission.TEMPLATE, dtype={"id": str})["id"]
+    sub = submission.build_submission(ids[::-1], np.ones(len(ids), dtype=int))
+    assert sub["id"].tolist() == ids.tolist()
+    assert sub["target"].sum() == submission.N_ROWS - 1  # all but the pseudo-user
