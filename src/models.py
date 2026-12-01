@@ -53,7 +53,8 @@ def fit_xgb(X, y, w, seed, params, valid=None, rounds=None):
 def catboost_frame(X):
     X = X.copy()
     for col in _cats(X):
-        X[col] = X[col].astype(str).fillna("MISSING")
+        # fill first: astype(str) would turn NaN into the string "nan"
+        X[col] = X[col].astype(object).where(X[col].notna(), "MISSING").astype(str)
     return X
 
 

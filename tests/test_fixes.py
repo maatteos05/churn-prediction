@@ -8,6 +8,7 @@ from src.config import load_config
 from src.data import load_events
 from src.features import build_features
 from src.matrix import load_dataset
+from src.models import catboost_frame
 
 
 def test_tied_last_page_follows_file_order(project):
@@ -49,3 +50,12 @@ def test_real_template_gives_a_valid_submission():
     sub = submission.build_submission(ids[::-1], np.ones(len(ids), dtype=int))
     assert sub["id"].tolist() == ids.tolist()
     assert sub["target"].sum() == submission.N_ROWS - 1  # all but the pseudo-user
+
+
+def test_catboost_missing_categories_become_an_explicit_level():
+    X = pd.DataFrame({"c": pd.Categorical(["a", None, "b"]), "x": [1.0, np.nan, 2.0]})
+    out = catboost_frame(X)
+    assert out["c"].tolist() == ["a", "MISSING", "b"]
+    assert all(type(v) is str for v in out["c"])
+    assert np.isnan(out["x"].iloc[1])  # numeric NaN is left for CatBoost
+    assert X["c"].isna().sum() == 1  # the input is not modified
