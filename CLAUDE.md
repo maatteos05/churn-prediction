@@ -26,7 +26,7 @@ Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: 
 | V2 | 5 stacked snapshots, strict 20d window, recency clipped at 20d, added `state`, StratifiedGroupKFold | 0.7312 | — | `state` became #1 feature and overfit repeated users → **permanently removed**. Clipping recency at 20d erased real signal. |
 | V3 | No `state`; scale-invariant full-history rates; 20d/7d/3d/1d windows; `last_page`; event recencies; recency sample weights (0.6 → 1.0) | **0.7636** (verified in notebook output) | **0.68404** | +0.028 AUC. Claimed OOF BalAcc 0.705 (in-sample threshold 0.0462) is **not verified**. 46.8% of test flagged as 1. |
 
-**V3 is the current baseline.**
+**V3 LightGBM (`s2_v3_lgbm`, rerun as `s3_ref_lgbm`) is the current baseline.** The user decided to keep it after Stage 3.
 
 ## Status of "V4" (important)
 - A modular V4 codebase was *designed* in another chat but **never existed on disk**. The only code is `EDA.ipynb` (V3 features + an LGBM/XGB/CatBoost blend cell).
@@ -81,6 +81,26 @@ Candidate features were only explored on October data (events up to Nov 10, labe
 - **Public LB**: 0.68660 for `s2_v3_lgbm` (previous file 0.68404; they agree on 96.3% of users). One LB score can't show that the forward split is reliable.
 - **Off limits**: outside copies of this dataset (they could contain the hidden labels), and choosing models or thresholds from LB scores.
 
+## Stage 3 results (Dec 1)
+Mean paired changes ± std over 15 folds (not independent). E1–E4 are compared with `s3_ref_lgbm`, E5 with E4. BalAcc uses the training-churn-rate threshold. V3 reference (AUC / BalAcc): 0.7555 / 0.6953 at Nov 10, 0.7327 / 0.6710 at Oct 31.
+
+| Experiment | Nov-10 AUC | Nov-10 BalAcc | Oct-31 AUC | Oct-31 BalAcc | Verdict |
+|---|---|---|---|---|---|
+| E1 `s3_e1_exposure` | +0.0017 ± 0.0046 | +0.0011 ± 0.0096 | −0.0051 ± 0.0148 | −0.0094 ± 0.0214 | Failed |
+| E2 `s3_e2_more_cutoffs` | +0.0023 ± 0.0035 | +0.0011 ± 0.0131 | +0.0114 ± 0.0082 | +0.0080 ± 0.0113 | Failed narrowly |
+| E3 `s3_e3_skips` | −0.0012 ± 0.0055 | −0.0016 ± 0.0092 | −0.0008 ± 0.0086 | −0.0014 ± 0.0128 | Failed |
+| E4 `s3_e4_lean` | +0.0007 ± 0.0031 | −0.0002 ± 0.0109 | −0.0002 ± 0.0072 | −0.0027 ± 0.0107 | Passed safety rule |
+| E5 `s3_e5_bag5` | −0.0000 ± 0.0015 | −0.0015 ± 0.0071 | +0.0047 ± 0.0087 | +0.0028 ± 0.0106 | Passed safety rule |
+| E4 + E5 vs V3, original seeds | +0.0006 ± 0.0026 | −0.0018 ± 0.0080 | +0.0045 ± 0.0074 | +0.0001 ± 0.0115 | Passed safety rule |
+| E4 + E5 vs V3, new seeds (`s3_check_winner` vs `s3_check_ref`) | +0.0026 ± 0.0038 | +0.0020 ± 0.0105 | +0.0106 ± 0.0136 | +0.0096 ± 0.0134 | Passed safety rule, **sign check failed** |
+
+- **Decision: keep V3 and its current submission.** Lean + 5-seed bagging was not adopted. Its Nov-10 BalAcc change flipped sign on the new seeds, and the rule fixed in advance (any of the 4 changes flips, in either direction → not recommended) applies. The flip was in its favour, and every change was smaller than its std, so it isn't shown to be better or worse than V3. The new seeds reuse the same users and labels: not independent confirmation.
+- **E1**: its features ranked top 3 by gain without improving predictions. High gain doesn't prove added value. V3's counts may already carry this signal (untested).
+- **E2**: failed only the Nov-10 AUC noise check. Oct-31 AUC improved in 14/15 folds, the strongest Stage 3 result. It added 54% more unique churners to Nov-10 training. It still counts as a fail. Reopening it needs a new plan with its rule fixed in advance, and would be weaker evidence because it was picked after seeing its results. It hasn't been tested together with E4 + E5.
+- **E3**: the skip proxy is clean (99.2% of songs up to Oct 11 have a valid ratio), but all four mean changes were negative.
+- **E4**: close to the Oct-31 BalAcc limit (−0.003). **Drift didn't improve**: adversarial AUC 0.908 → 0.913 (Nov-10 train vs test), 0.605 → 0.607 (Nov-20 train vs test). It's simpler, not more robust to drift.
+- **E5**: all changes within noise. Passing the safety rule is not evidence of a gain. Its effect on the stability of test flags wasn't measured.
+
 ## Working decisions
 1. **The public LB is a weak sanity check, never a selection tool.** At 4.3% churn, the public BalAcc standard error is ±0.03–0.04. At 50% churn it is ±0.013–0.015. Either way, don't pick models or thresholds from LB scores.
 2. **Primary validation = forward-in-time, user-disjoint split.** Train on snapshots Oct 21/26/31 (label windows end ≤ Nov 10) and evaluate on the Nov-10 snapshot of held-out users only (GroupKFold on userId). Never train on Nov 5 when evaluating Nov 10 (its label window overlaps). This mirrors test: new users, 10 days later. Stacked StratifiedGroupKFold Nov-10 OOF is the secondary metric. Early stopping uses an inner user-disjoint split from the training rows.
@@ -107,7 +127,7 @@ Candidate features were only explored on October data (events up to Nov 10, labe
 1. **Migration**: git + structure; port V3; reproduce the notebook's V3 feature matrices exactly (only tied `last_page` may differ); then apply each fix in its own commit (stable sort, `1261737` rule, filename, CatBoost NaN order, inner early stopping).
 2. **Stage 1, validation upgrades**: forward split as primary scorer; drift checks (a) and (b); test churn-rate estimation (BBSE + EM).
 3. **Stage 2, first real runs**: V3 baseline under the new validation, LGBM first, then the other families. Report: scoreboard (mean ± std), top-20 gain, top drift features for both checks, OOF vs test flagged rates, correlation between models' OOF predictions.
-4. **Stage 3 (fixed list, in order; no variants or retries)**: E1 `exposure_risk` block → E2 add the Oct 11 and Oct 16 cutoffs (weight 0.6) → E3 `listening` block (skips) → E4 remove `short_windows`, `trends`, `event_recency` and `plan_switches` together (safety rule) → E5 average 5 model seeds (safety rule). Then check the winning setup against the Stage 3 reference once, on split seeds 342/442/542, and stop. A history cap is considered only if E4 fails. Other ideas need a new plan.
+4. **Stage 3 (done; V3 kept, see Stage 3 results). Fixed list, in order; no variants or retries**: E1 `exposure_risk` block → E2 add the Oct 11 and Oct 16 cutoffs (weight 0.6) → E3 `listening` block (skips) → E4 remove `short_windows`, `trends`, `event_recency` and `plan_switches` together (safety rule) → E5 average 5 model seeds (safety rule). Then check the winning setup against the Stage 3 reference once, on split seeds 342/442/542, and stop. A history cap is considered only if E4 fails. Other ideas need a new plan.
 5. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
 
 ## Rules
