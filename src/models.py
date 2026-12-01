@@ -7,8 +7,10 @@ from typing import Callable, Optional
 
 import numpy as np
 import pandas as pd
+from sklearn.model_selection import StratifiedGroupKFold
 
 ROUNDS, PATIENCE = 3000, 75
+INNER_SPLITS = 5  # 1/5 of the training users choose the number of rounds
 
 
 @dataclass
@@ -102,5 +104,19 @@ def fit_logreg(X, y, w, seed, params, valid=None, rounds=None):
 FAMILIES = {"lgbm": fit_lgbm, "xgb": fit_xgb, "catboost": fit_catboost, "logreg": fit_logreg}
 
 
-def fit_model(family, X, y, w, groups, seed, params, valid=None) -> Fitted:
-    return FAMILIES[family](X, y, w, seed, params, valid=valid)
+NO_EARLY_STOPPING = {"logreg"}
+
+
+def fit_model(family, X, y, w, groups, seed, params) -> Fitted:
+    """Fit on the given rows only. There is deliberately no argument for a scored fold.
+
+    Boosting rounds are chosen on an inner split of these rows (no user on both sides),
+    then the model is refit on all of them with that number of rounds.
+    """
+    fit = FAMILIES[family]
+    if family in NO_EARLY_STOPPING:
+        return fit(X, y, w, seed, params)
+    inner = StratifiedGroupKFold(INNER_SPLITS, shuffle=True, random_state=seed)
+    tr, va = next(inner.split(X, y, groups))
+    probe = fit(X.iloc[tr], y[tr], w[tr], seed, params, valid=(X.iloc[va], y[va]))
+    return fit(X, y, w, seed, params, rounds=probe.best_iteration)

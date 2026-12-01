@@ -62,7 +62,6 @@ def stacked_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     for k, (tr, va) in enumerate(cv.split(X, y, groups), 1):
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
-            valid=(X.iloc[va], y[va]),
         )
         oof[va], fold_id[va] = fitted.predict(X.iloc[va]), k
         test_pred += fitted.predict(test[cols]) / cfg["n_splits"]

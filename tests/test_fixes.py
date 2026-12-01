@@ -1,9 +1,12 @@
 """One regression test per migration fix."""
+import inspect
+
 import numpy as np
 import pandas as pd
+import pytest
 
 from src import config as C
-from src import submission
+from src import models, submission
 from src.config import load_config
 from src.data import load_events
 from src.features import build_features
@@ -59,3 +62,25 @@ def test_catboost_missing_categories_become_an_explicit_level():
     assert all(type(v) is str for v in out["c"])
     assert np.isnan(out["x"].iloc[1])  # numeric NaN is left for CatBoost
     assert X["c"].isna().sum() == 1  # the input is not modified
+
+
+@pytest.mark.parametrize("family", ["lgbm", "xgb", "catboost"])
+def test_rounds_come_from_a_user_disjoint_inner_split(monkeypatch, family):
+    calls = []
+
+    def fake_fit(X, y, w, seed, params, valid=None, rounds=None):
+        calls.append((X, valid, rounds))
+        return models.Fitted(lambda Z: np.zeros(len(Z)), None, 17 if valid else rounds)
+
+    monkeypatch.setitem(models.FAMILIES, family, fake_fit)
+    groups = np.repeat(np.arange(100), 5)  # 5 snapshots per user
+    X, y = pd.DataFrame({"x": np.arange(500.0)}), (groups % 10 == 0).astype(int)
+    fitted = models.fit_model(family, X, y, np.ones(500), groups, 0, {})
+
+    (probe_X, valid, _), (final_X, final_valid, rounds) = calls
+    fit_rows, stop_rows = set(probe_X.index), set(valid[0].index)
+    assert not set(groups[list(fit_rows)]) & set(groups[list(stop_rows)])  # no shared users
+    assert fit_rows | stop_rows == set(X.index)
+    assert len(final_X) == len(X) and final_valid is None and rounds == 17
+    assert fitted.best_iteration == 17
+    assert "valid" not in inspect.signature(models.fit_model).parameters
