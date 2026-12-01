@@ -87,3 +87,19 @@ def test_e2_schedule_only_trains_on_closed_windows_and_other_users(project, monk
         assert cutoffs == trained
         assert not users & set(oof.loc[oof["fold"] == k, "userId"])
     assert (oof["cutoff"] == valid).all()
+
+
+def test_s1_daily_schedule_keeps_v3_weights_and_only_trains_on_closed_windows():
+    base, s1 = (load_config(C.ROOT / "configs" / f"{n}.yaml") for n in ("s4_lean_bag5_more_cutoffs", "s5_daily_cutoffs"))
+    assert {k for k in s1 if s1[k] != base[k]} == {"name", "cutoffs", "notes"}
+    days = [str(d.date()) for d in pd.date_range("2018-10-07", "2018-11-10")]
+    assert list(s1["cutoffs"]) == days and len(days) == 35
+    for d, weight in s1["cutoffs"].items():
+        late = max(0, (pd.Timestamp(d) - pd.Timestamp("2018-10-21")).days)
+        assert weight == pytest.approx(0.6 + 0.02 * late)
+    assert {d: s1["cutoffs"][d] for d in base["cutoffs"]} == base["cutoffs"]  # includes V3's five cutoffs
+    frame = pd.DataFrame({"cutoff": pd.to_datetime(days)})
+    for valid, last in ((C.VALID_CUTOFF, "2018-10-31"), (C.SECOND_CUTOFF, "2018-10-21")):
+        closed, evaluated = validation.forward_rows(frame, valid)
+        assert [d for d, c in zip(days, closed) if c] == [d for d in days if d <= last]
+        assert [d for d, e in zip(days, evaluated) if e] == [str(valid.date())]
