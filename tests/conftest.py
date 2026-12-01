@@ -1,9 +1,15 @@
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
+
+# keep pytest's temp folders inside the repo (the end-to-end tests' subprocesses inherit this)
+TMP = Path(__file__).resolve().parents[1] / ".tmp"
+TMP.mkdir(exist_ok=True)
+os.environ["PYTEST_DEBUG_TEMPROOT"] = os.environ["TMPDIR"] = str(TMP)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src import config as C

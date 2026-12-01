@@ -10,3 +10,5 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+# local logs and temp files (kept inside the repo)
+.tmp/

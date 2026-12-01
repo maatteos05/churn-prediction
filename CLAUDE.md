@@ -101,6 +101,7 @@ One LightGBM run on V3 features, one split seed. Test statistics exclude `126173
 5. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
 
 ## Rules
+- **Work only inside this repo.** Don't read, create, modify or delete anything outside it, and don't install, upgrade or remove packages in conda base, without asking first. Logs and temp files go in `.tmp/` (git-ignored); set `TMPDIR` to it when running code.
 - Plan before large changes and explain why. Stop after each stage, summarize, and wait for approval.
 - Small, reproducible changes; commit after each working step. Never overwrite past results: every experiment gets a unique tag.
 - No final submission until asked. When asked, produce the raw-threshold version (primary) and the quantile version, both passing format asserts (header, 2,904 rows, ids match the template, int 0/1, no NaN).
