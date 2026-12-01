@@ -2,6 +2,10 @@
 
     python scripts/check_v3_parity.py reference   # run the notebook function once, cache results
     python scripts/check_v3_parity.py compare     # rebuild with src/ and compare every value
+
+The notebook breaks last-timestamp ties arbitrarily; src/ uses a stable sort. So last_page and
+last_level may differ, but only for users with several events at their last timestamp.
+(At commit 5cff346, before the stable sort, every value matched.)
 """
 import ast
 import json
@@ -55,6 +59,17 @@ def reference():
         print(f"{path.name}: {out.shape} in {time.time() - t:.0f}s", flush=True)
 
 
+TIE_COLUMNS = {"last_page", "last_level"}  # both are read from the user's last row
+
+
+def tied_users(events, cutoff) -> set:
+    """Users with more than one event at their last timestamp before the cutoff."""
+    obs = events.loc[events["time"] <= pd.Timestamp(cutoff), ["userId", "time"]]
+    at_last = obs["time"] == obs.groupby("userId")["time"].transform("max")
+    counts = obs.loc[at_last].groupby("userId").size()
+    return set(counts.index[counts > 1].astype(str))
+
+
 def compare():
     blocks, events, loaded, failed = resolve_blocks("v3"), None, None, False
     for split, cutoff in JOBS:
@@ -69,21 +84,23 @@ def compare():
         only_ref, only_new = ref.index.difference(new.index), new.index.difference(ref.index)
         cols_ok = set(ref.columns) == set(new.columns)
         common = ref.index.intersection(new.index)
-        diffs = {}
+        diffs, explained, tied = {}, {}, tied_users(events, cutoff)
         for col in ref.columns.intersection(new.columns):
             a, b = ref.loc[common, col], new.loc[common, col]
             if pd.api.types.is_numeric_dtype(a):
                 same = np.isclose(a.astype(float), b.astype(float), rtol=1e-9, atol=1e-9, equal_nan=True)
             else:
                 same = ((a == b) | (a.isna() & b.isna())).to_numpy()
-            if not same.all():
-                diffs[col] = int((~same).sum())
+            changed = set(common[~same])
+            if changed:
+                ok = col in TIE_COLUMNS and changed <= tied
+                (explained if ok else diffs)[col] = len(changed)
         order_ok = list(ref.loc[common].index) == list(new.loc[common].index)
         print(f"{split} {cutoff}: {new.shape} in {took:.0f}s | same columns: {cols_ok} | same row order: {order_ok} | "
               f"users only in reference: {list(only_ref)[:5]}, only in new: {list(only_new)[:5]} | "
-              f"differing values: {diffs or 'none'}", flush=True)
+              f"changed by tied last events: {explained or 'none'} | UNEXPLAINED: {diffs or 'none'}", flush=True)
         failed |= bool(diffs) or not cols_ok or not order_ok or len(only_ref) > 0 or len(only_new) > 0
-    print("EXACT MATCH" if not failed else "DIFFERENCES FOUND (see above)")
+    print("MATCH (except tied last events, if listed)" if not failed else "DIFFERENCES FOUND (see above)")
 
 
 if __name__ == "__main__":

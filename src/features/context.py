@@ -40,7 +40,7 @@ class Context:
     def last_state(self) -> pd.DataFrame:
         return (
             self.obs[["userId", "time", "level", "page"]]
-            .sort_values("time")
+            .sort_values("time", kind="stable")  # ties keep file order, which is chronological per user
             .drop_duplicates("userId", keep="last")
             .set_index("userId")
         )
