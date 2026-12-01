@@ -62,15 +62,24 @@ Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: 
 - **Optimistic scoring**: see bugs 4–5 above.
 - **Hypothesis: test churn ≈ 50%** (unconfirmed). After removing `1261737`, test users' 20-day activity sits between Nov-10 stayers and churners. Mixing proportions imply 43–56% churn across sessions, songs, thumbs down, friends added and paid share. Alternative explanation: test users were selected by activity. These features are correlated, so they are not independent evidence.
 
+## Stage 1 findings (Dec 1)
+One LightGBM run on V3 features, one split seed. Test statistics exclude `1261737`.
+- **Forward split**: AUC 0.757 ± 0.020, nested BalAcc 0.687 ± 0.007. Stacked CV: 0.762 ± 0.012 and 0.698 ± 0.010. Split **all** train users, including churned ones: every forward training positive has churned by Nov 10, so always keeping them would inflate the training churn rate.
+- **Threshold**: thresholding at the training churn rate gives BalAcc 0.6925 ± 0.012, as good as the tuned threshold within noise. Pooled BalAcc stays within 0.005 of its best when flagging 26–35% of users.
+- **Drift (adversarial AUC)**: Nov-10 train vs test 0.908. Nov-10 train vs other train users at Nov 20: 0.899, so most of that drift also appears between train dates (dates and history length change together). Nov-20 train vs test 0.605. Top drifting features: `full_span_vs_obs_ratio`, `days_since_last_seen`, `tenure_days`.
+- **Test churn ≈ 30–50%** (not confirmed, no exact figure). BBSE 39%, EM 40%, but BBSE moves from 30% to 51% with the threshold, so pure label shift doesn't hold exactly. The placebo (held-out train users at Nov 20) gives about 0–1%, so date drift doesn't explain the high estimate. Activity bands alone don't explain it either; other kinds of selection are possible.
+- **Use the raw threshold**: at the forward threshold, 28.8% of Nov-10 users, 27.2% of the placebo and 43.2% of test are flagged. Matching the OOF flagged share would flag far too few test users.
+- **Never train several model families in one process**: LightGBM and XGBoost load different `libomp` copies and deadlock. Use one `run.py` call per family.
+
 ## Working decisions
 1. **The public LB is a weak sanity check, never a selection tool.** At 4.3% churn, the public BalAcc standard error is ±0.03–0.04. At 50% churn it is ±0.013–0.015. Either way, don't pick models or thresholds from LB scores.
 2. **Primary validation = forward-in-time, user-disjoint split.** Train on snapshots Oct 21/26/31 (label windows end ≤ Nov 10) and evaluate on the Nov-10 snapshot of held-out users only (GroupKFold on userId). Never train on Nov 5 when evaluating Nov 10 (its label window overlaps). This mirrors test: new users, 10 days later. Stacked StratifiedGroupKFold Nov-10 OOF is the secondary metric. Early stopping uses an inner user-disjoint split from the training rows.
 3. **Thresholding.** Balanced Accuracy doesn't depend on the churn rate. Under a pure churn-rate shift, the optimal *score* threshold transfers, but the *share flagged* does not. For calibrated probabilities the BalAcc-optimal threshold is p > the training base rate. → **The raw score threshold is the primary submission mode; the quantile mode is secondary.** If test is ~50% churn, matching the OOF flagged share would flag far too few users. Check that the threshold sits on a broad plateau, not a spike.
-4. **Blending**: with ~650–820 positives per snapshot, searched weights overfit. Default to an equal-weight rank average; accept searched weights only if they win on the forward split.
+4. **Blending**: equal weights only (searched weights overfit ~650–820 positives per snapshot). Map each model's scores onto its own OOF score distribution (empirical CDF: the percentile of each score within that model's OOF scores), average the percentiles, and apply the threshold chosen on the OOF blend. OOF and test scores go through the same fixed mapping, so the raw threshold carries over. **Never rank test scores among themselves**: at a different churn rate their ranks shift. The OOF scores must come from models comparable to the ones scoring test.
 5. **Drift checks**: (a) adversarial Nov-10 train vs Nov-20 test; (b) train users at the Nov-20 cutoff vs test users at Nov-20 (no labels needed). AUC > 0.5 in (b) can come from a different churn mix, not only different users, so pair it with a churn-rate estimate. Always exclude `1261737`.
 6. **Estimate the test churn rate from model scores, never with LB probes** (BalAcc is insensitive to the churn rate, so probes reveal nothing). Use BBSE (invert the held-out confusion matrix) and EM prior adjustment (Saerens et al. 2002). Compare against the activity-selection explanation with within-activity-band checks.
 7. **History-length invariance is a priority**, because the raw-threshold mode needs test scores not to drift. Example: a uniform history cap so Oct 21 / Nov 10 / Nov 20 all see the same window. Measure the effect on the forward split and in the drift checks.
-8. **Promotion rule**: a change is kept only if it improves forward-split nested BalAcc and ROC-AUC by more than the fold-to-fold standard deviation. Always report mean ± std.
+8. **Promotion rule**: compare **paired per-fold differences** on the forward split, over several split seeds (3 seeds × 5 folds). Same seed = same folds. A change is kept only if its mean paired difference is larger than the standard deviation of the paired differences, on both BalAcc and ROC-AUC. Folds from different seeds reuse the same users, so never treat them as independent. Always report mean ± std.
 9. **Error analysis** focuses on users near the operating threshold, not the most confident errors.
 
 ## Repo organization
@@ -79,6 +88,7 @@ Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: 
 - `configs/`: one config per experiment (feature set, cutoffs, history cap, model, hyperparameters, seed).
 - `experiments/<exp_tag>/`: config used, metrics (forward split + stacked CV, mean ± std), OOF and test predictions, importances, `notes.md`.
 - `results/scoreboard.csv`: one row per experiment, for comparing models (same features) and feature ablations (same model, one block on/off).
+- `submissions/`: every submission, named `<date>_<exp_tag>_<mode>.csv` (never overwritten) and copied to `submissions/latest.csv`. `submissions/log.csv` has one row per file: filename, exp_tag, forward AUC and BalAcc (mean ± std), test flagged share, and `public_lb`, which the user fills in.
 - `notebooks/`: exploration and inspection only; they import from `src/`. `EDA.ipynb` is kept as a legacy copy.
 - `run.py --config configs/<name>.yaml` is the CLI entry point.
 - git: ignore data, caches and large prediction files.
