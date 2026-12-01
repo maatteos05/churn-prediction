@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.features import (
-    event_recency, exposure_risk, history_rates, plan_switches, profile, short_windows, trends, window_20d,
+    event_recency, exposure_risk, history_rates, listening, plan_switches, profile, short_windows, trends, window_20d,
 )
 from src.features.context import Context
 
@@ -15,6 +15,7 @@ BLOCKS = {
     "short_windows": short_windows.build,
     "trends": trends.build,
     "exposure_risk": exposure_risk.build,
+    "listening": listening.build,
 }
 
 
