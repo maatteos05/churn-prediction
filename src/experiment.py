@@ -9,7 +9,7 @@ import yaml
 
 from src import config as C
 from src.matrix import check_matrix, feature_columns, load_dataset
-from src.validation import stacked_cv
+from src.validation import forward_cv, stacked_cv
 
 
 def git_state() -> str:
@@ -29,7 +29,7 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
     train, test = load_dataset(cfg)
     check_matrix(train)
     check_matrix(test)
-    schemes = {"stacked": stacked_cv(train, test, cfg)}
+    schemes = {"forward": forward_cv(train, test, cfg), "stacked": stacked_cv(train, test, cfg)}
 
     metrics = {name: r["metrics"] for name, r in schemes.items()}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))

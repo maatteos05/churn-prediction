@@ -27,6 +27,13 @@ def load_events(split: str, columns=None) -> pd.DataFrame:
     return df
 
 
+def all_users(split: str) -> np.ndarray:
+    """Every real userId in a split (strings, sorted), without loading the events."""
+    ids = pq.read_table(C.RAW / f"{split}.parquet", columns=["userId"], read_dictionary=["userId"])
+    ids = np.array(sorted(ids["userId"].unique().to_pylist()))
+    return ids[is_real_user(ids)]
+
+
 def is_real_user(user_ids) -> np.ndarray:
     """False for the logged-out pseudo-user. Use it for training and for any test-set statistic."""
     return np.asarray(pd.Index(user_ids).astype(str) != C.LOGGED_OUT_USER)

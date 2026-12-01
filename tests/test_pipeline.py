@@ -30,7 +30,8 @@ def test_end_to_end(request, model):
     cfg = load_config(C.ROOT / "configs" / f"v3_{model}.yaml")
     tag = run_experiment({**cfg, "n_splits": 3}, "smoke")
     out = C.EXPERIMENTS / tag
-    for name in ["config.yaml", "metrics.json", "notes.md", "oof_stacked.parquet", "test_stacked.parquet"]:
+    for name in ["config.yaml", "metrics.json", "notes.md", "oof_stacked.parquet", "test_stacked.parquet",
+                 "oof_forward.parquet", "test_forward.parquet"]:
         assert (out / name).exists()
     oof = pd.read_parquet(out / "oof_stacked.parquet")
     assert oof["pred"].between(0, 1).all()
