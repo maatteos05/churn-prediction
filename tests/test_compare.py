@@ -49,3 +49,32 @@ def test_oct31_split_only_trains_on_closed_windows(project):
     closed, evaluated = validation.forward_rows(train, C.SECOND_CUTOFF)
     assert set(train.loc[closed, "cutoff"].dt.strftime("%m-%d")) == {"10-21"}
     assert set(train.loc[evaluated, "cutoff"].dt.strftime("%m-%d")) == {"10-31"}
+
+
+@pytest.mark.parametrize("valid, trained", [
+    (C.VALID_CUTOFF, {"10-11", "10-16", "10-21", "10-26", "10-31"}),
+    (C.SECOND_CUTOFF, {"10-11", "10-16", "10-21"}),
+])
+def test_e2_schedule_only_trains_on_closed_windows_and_other_users(project, monkeypatch, valid, trained):
+    cfg = {**load_config(C.ROOT / "configs" / "s3_e2_more_cutoffs.yaml"), "n_splits": 3}
+    train, test = load_dataset(cfg)
+    calls = []
+
+    def fake_fit(family, X, y, w, groups, seed, params):
+        calls.append((set(train.loc[X.index, "cutoff"].dt.strftime("%m-%d")), set(groups)))
+        return validation_fitted
+
+    class validation_fitted:
+        importance, best_iteration = None, 1
+
+        @staticmethod
+        def predict(Z):
+            return np.linspace(0, 1, len(Z))
+
+    monkeypatch.setattr(validation, "fit_model", fake_fit)
+    oof = validation.forward_cv(train, test, cfg, valid_cutoff=valid)["oof"]
+    assert len(calls) == 3
+    for k, (cutoffs, users) in enumerate(calls, 1):
+        assert cutoffs == trained
+        assert not users & set(oof.loc[oof["fold"] == k, "userId"])
+    assert (oof["cutoff"] == valid).all()
