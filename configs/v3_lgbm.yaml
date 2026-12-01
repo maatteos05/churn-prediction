@@ -1,0 +1,9 @@
+name: v3_lgbm
+feature_set: v3
+# cutoff: sample weight (V3 recency weights)
+cutoffs: {"2018-10-21": 0.6, "2018-10-26": 0.7, "2018-10-31": 0.8, "2018-11-05": 0.9, "2018-11-10": 1.0}
+model: lgbm
+params: {learning_rate: 0.02, num_leaves: 31, min_child_samples: 60, colsample_bytree: 0.7, subsample: 0.8, reg_alpha: 1.0, reg_lambda: 5.0}
+seed: 42
+n_splits: 5
+notes: "V3 features with the notebook's V3 LightGBM parameters."

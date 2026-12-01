@@ -1,0 +1,66 @@
+"""Run one experiment and record it in experiments/<tag>/ and results/scoreboard.csv."""
+import json
+import subprocess
+import time
+from datetime import datetime
+
+import pandas as pd
+import yaml
+
+from src import config as C
+from src.matrix import check_matrix, feature_columns, load_dataset
+from src.validation import stacked_cv
+
+
+def git_state() -> str:
+    run = lambda *a: subprocess.run(["git", *a], cwd=C.ROOT, capture_output=True, text=True).stdout.strip()
+    # experiments/ and results/ are outputs of the runs themselves, so they don't count as code changes
+    dirty = run("status", "--porcelain", "--", "src", "configs", "run.py")
+    return run("rev-parse", "--short", "HEAD") + ("-dirty" if dirty else "")
+
+
+def run_experiment(cfg: dict, tag: str = None) -> str:
+    tag = tag or f"{cfg['name']}_{datetime.now():%Y%m%d-%H%M%S}"
+    out = C.EXPERIMENTS / tag
+    out.mkdir(parents=True, exist_ok=False)  # never overwrite a past result
+    start, commit = time.time(), git_state()
+    (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "git_commit": commit}, sort_keys=False))
+
+    train, test = load_dataset(cfg)
+    check_matrix(train)
+    check_matrix(test)
+    schemes = {"stacked": stacked_cv(train, test, cfg)}
+
+    metrics = {name: r["metrics"] for name, r in schemes.items()}
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
+    for name, r in schemes.items():
+        r["oof"].to_parquet(out / f"oof_{name}.parquet")
+        r["test"].to_parquet(out / f"test_{name}.parquet")
+        if r["importance"] is not None:
+            r["importance"].rename("importance").to_csv(out / f"importance_{name}.csv", index_label="feature")
+
+    row = {
+        "tag": tag, "created": datetime.now().isoformat(timespec="seconds"), "git_commit": commit,
+        "model": cfg["model"], "feature_set": cfg["feature_set"], "blocks": "+".join(cfg["blocks"]),
+        "n_features": len(feature_columns(train)), "cutoffs": "+".join(cfg["cutoffs"]), "seed": cfg["seed"],
+        "seconds": round(time.time() - start),
+    }
+    for name, m in metrics.items():
+        row.update({f"{name}_{k}": v for k, v in m.items() if not isinstance(v, list)})
+    (out / "notes.md").write_text(f"# {tag}\n\n{cfg.get('notes') or 'No notes in the config.'}\n")
+    append_row(row)
+    return tag
+
+
+def append_row(row: dict):
+    """Append one row. New metric columns are added on the right; old rows keep their values."""
+    C.SCOREBOARD.parent.mkdir(parents=True, exist_ok=True)
+    new = pd.DataFrame([row])
+    if C.SCOREBOARD.exists():
+        old = pd.read_csv(C.SCOREBOARD, dtype=str)
+        if row["tag"] in set(old["tag"]):
+            raise ValueError(f"tag already in the scoreboard: {row['tag']}")
+        new = pd.concat([old, new.astype(str)], ignore_index=True)
+    tmp = C.SCOREBOARD.with_suffix(".tmp")
+    new.to_csv(tmp, index=False)
+    tmp.rename(C.SCOREBOARD)

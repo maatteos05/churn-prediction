@@ -1,0 +1,76 @@
+"""Build, cache and stack feature matrices."""
+import hashlib
+import json
+
+import numpy as np
+import pandas as pd
+
+from src import config as C
+from src.data import churn_times, load_events, make_labels
+from src.features import build_features
+
+META = ["userId", "cutoff", "weight", "target"]
+
+
+def _cache_key(split, blocks) -> str:
+    """Hash of everything that can change a matrix: feature code, loading code, constants, blocks, raw file."""
+    h = hashlib.sha256()
+    code = sorted((C.ROOT / "src" / "features").glob("*.py"))
+    for path in code + [C.ROOT / "src" / "data.py", C.ROOT / "src" / "config.py", C.ROOT / "src" / "matrix.py"]:
+        h.update(path.name.encode() + path.read_bytes())
+    raw = (C.RAW / f"{split}.parquet").stat()
+    h.update(json.dumps([split, list(blocks), raw.st_size, raw.st_mtime_ns]).encode())
+    return h.hexdigest()[:12]
+
+
+def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -> dict:
+    """{cutoff: matrix}. One cached file per cutoff, so any schedule can reuse them.
+
+    Raw events are loaded once, and only if at least one cutoff is missing from the cache.
+    """
+    C.PROCESSED.mkdir(parents=True, exist_ok=True)
+    key, events, churn, out = _cache_key(split, blocks), None, None, {}
+    for cutoff in cutoffs:
+        tag = "labeled" if labels else "unlabeled"
+        path = C.PROCESSED / f"{set_name}__{split}__{cutoff}__{tag}__{key}.parquet"
+        if not path.exists():
+            if events is None:
+                events = load_events(split)
+                churn = churn_times(events)
+            m = build_features(events, cutoff, blocks)
+            if labels:
+                end = pd.Timestamp(cutoff) + pd.Timedelta(days=C.HORIZON_DAYS)
+                if end > C.TEST_CUTOFF:
+                    raise ValueError(f"labels for {cutoff} are not fully observed (window ends {end})")
+                m["target"] = make_labels(churn, m.index, cutoff)
+            m.index = m.index.astype(str)
+            tmp = path.with_suffix(".tmp")
+            m.reset_index(names="userId").to_parquet(tmp)
+            tmp.rename(path)
+        out[cutoff] = pd.read_parquet(path)
+    return out
+
+
+def load_dataset(cfg: dict):
+    """Stacked train snapshots and the Nov-20 test matrix, with shared category levels."""
+    name = cfg["feature_set"]
+    snaps = feature_matrices("train", list(cfg["cutoffs"]), cfg["blocks"], name, labels=True)
+    frames = [m.assign(cutoff=pd.Timestamp(c), weight=cfg["cutoffs"][c]) for c, m in snaps.items()]
+    train = pd.concat(frames, ignore_index=True)
+    day = str(C.TEST_CUTOFF.date())
+    test = feature_matrices("test", [day], cfg["blocks"], name, labels=False)[day]
+    for col in [c for c in C.CATEGORICALS if c in train]:
+        levels = sorted(set(train[col].dropna()) | set(test[col].dropna()))
+        train[col] = pd.Categorical(train[col], categories=levels)
+        test[col] = pd.Categorical(test[col], categories=levels)
+    return train, test
+
+
+def feature_columns(df: pd.DataFrame) -> list:
+    return [c for c in df.columns if c not in META]
+
+
+def check_matrix(df: pd.DataFrame):
+    num = df[feature_columns(df)].select_dtypes("number")
+    if np.isinf(num.to_numpy(dtype=float)).any():
+        raise ValueError("infinite feature values")

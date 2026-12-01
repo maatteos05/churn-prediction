@@ -1,0 +1,105 @@
+"""Model families behind one interface.
+
+fit_model(...) -> Fitted(predict, importance, best_iteration)
+"""
+from dataclasses import dataclass
+from typing import Callable, Optional
+
+import numpy as np
+import pandas as pd
+
+ROUNDS, PATIENCE = 3000, 75
+
+
+@dataclass
+class Fitted:
+    predict: Callable
+    importance: Optional[pd.Series]
+    best_iteration: Optional[int]
+
+
+def _cats(X):
+    return list(X.select_dtypes("category").columns)
+
+
+def fit_lgbm(X, y, w, seed, params, valid=None, rounds=None):
+    import lightgbm as lgb
+    model = lgb.LGBMClassifier(
+        **{"subsample_freq": 1, "verbose": -1, "n_jobs": -1, **params},
+        n_estimators=rounds or ROUNDS, random_state=seed,
+    )
+    kw = {}
+    if valid:
+        kw = dict(eval_set=[valid], eval_metric="auc",
+                  callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
+    model.fit(X, y, sample_weight=w, **kw)
+    gain = pd.Series(model.booster_.feature_importance("gain"), index=X.columns)
+    return Fitted(lambda Z: model.predict_proba(Z)[:, 1], gain, model.best_iteration_ if valid else rounds)
+
+
+def fit_xgb(X, y, w, seed, params, valid=None, rounds=None):
+    import xgboost as xgb
+    model = xgb.XGBClassifier(
+        **{"tree_method": "hist", "enable_categorical": True, "eval_metric": "auc", "n_jobs": -1, **params},
+        n_estimators=rounds or ROUNDS, random_state=seed,
+        early_stopping_rounds=PATIENCE if valid else None,
+    )
+    model.fit(X, y, sample_weight=w, eval_set=[valid] if valid else None, verbose=False)
+    gain = pd.Series(model.get_booster().get_score(importance_type="total_gain"))
+    return Fitted(lambda Z: model.predict_proba(Z)[:, 1], gain.reindex(X.columns).fillna(0),
+                  model.best_iteration + 1 if valid else rounds)
+
+
+def catboost_frame(X):
+    X = X.copy()
+    for col in _cats(X):
+        X[col] = X[col].astype(str).fillna("MISSING")
+    return X
+
+
+def fit_catboost(X, y, w, seed, params, valid=None, rounds=None):
+    from catboost import CatBoostClassifier
+    cats = _cats(X)
+    model = CatBoostClassifier(
+        **{"eval_metric": "Logloss", "verbose": 0, "allow_writing_files": False, **params},
+        iterations=rounds or ROUNDS, random_seed=seed,
+    )
+    kw = {}
+    if valid:
+        kw = dict(eval_set=(catboost_frame(valid[0]), valid[1]), early_stopping_rounds=PATIENCE)
+    model.fit(catboost_frame(X), y, cat_features=cats, sample_weight=w, **kw)
+    gain = pd.Series(model.get_feature_importance(), index=X.columns)
+    return Fitted(lambda Z: model.predict_proba(catboost_frame(Z))[:, 1], gain,
+                  model.get_best_iteration() + 1 if valid else rounds)
+
+
+def fit_logreg(X, y, w, seed, params, valid=None, rounds=None):
+    """No early stopping, so `valid` and `rounds` are ignored."""
+    from sklearn.compose import ColumnTransformer
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import OneHotEncoder, QuantileTransformer
+    cats = _cats(X)
+    nums = [c for c in X if c not in cats]
+    # sklearn cannot mix NaN with strings in a category, so make missing values explicit
+    prep = lambda Z: Z.assign(**{c: Z[c].astype(object).where(Z[c].notna(), "MISSING") for c in cats})
+    model = make_pipeline(
+        ColumnTransformer([
+            ("num", make_pipeline(
+                SimpleImputer(strategy="median", keep_empty_features=True),
+                QuantileTransformer(output_distribution="normal", n_quantiles=min(1000, len(X)), random_state=seed),
+            ), nums),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), cats),
+        ]),
+        LogisticRegression(max_iter=2000, **params),
+    )
+    model.fit(prep(X), y, logisticregression__sample_weight=w)
+    return Fitted(lambda Z: model.predict_proba(prep(Z))[:, 1], None, None)
+
+
+FAMILIES = {"lgbm": fit_lgbm, "xgb": fit_xgb, "catboost": fit_catboost, "logreg": fit_logreg}
+
+
+def fit_model(family, X, y, w, groups, seed, params, valid=None) -> Fitted:
+    return FAMILIES[family](X, y, w, seed, params, valid=valid)
