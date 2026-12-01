@@ -3,7 +3,7 @@
     python scripts/compare_experiments.py --new s3_e1_exposure --base s3_ref_lgbm --rule promote
 
 Reads both experiments' per-fold scores at Nov 10 and Oct 31. Writes
-experiments/<new>/verdict_vs_<base>.json and refuses to overwrite it.
+experiments/<new>/verdict_vs_<base>_<rule>.json and refuses to overwrite it (older files have no rule suffix).
 
 Several tags can be given when the same setup was run on different split seeds. Their folds are pooled,
 and the verdict (named after all the base tags) is saved with the last --new tag.
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     new, base = load(args.new), load(args.base)
     new_name, base_name = "+".join(args.new), "+".join(args.base)
     res = two_date_check(new, base, args.rule)
-    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}.json").open("x") as f:
+    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}_{args.rule}.json").open("x") as f:
         json.dump({"new": new_name, "base": base_name, **res}, f, indent=2)
 
     print(f"{new_name} vs {base_name} ({args.rule} rule)")
