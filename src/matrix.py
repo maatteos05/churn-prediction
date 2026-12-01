@@ -7,16 +7,17 @@ import pandas as pd
 
 from src import config as C
 from src.data import churn_times, is_real_user, load_events, make_labels
+from src.exposure import window_exposure
 from src.features import build_features
 
-META = ["userId", "cutoff", "weight", "target"]
+META = ["userId", "cutoff", "weight", "target", "exposure"]  # never features; exposure uses the label window
 
 
 def _cache_key(split, blocks) -> str:
     """Hash of everything that can change a matrix: feature code, loading code, constants, blocks, raw file."""
     h = hashlib.sha256()
     code = sorted((C.ROOT / "src" / "features").glob("*.py"))
-    for path in code + [C.ROOT / "src" / "data.py", C.ROOT / "src" / "config.py", C.ROOT / "src" / "matrix.py"]:
+    for path in code + [C.ROOT / "src" / "exposure.py", C.ROOT / "src" / "data.py", C.ROOT / "src" / "config.py", C.ROOT / "src" / "matrix.py"]:
         h.update(path.name.encode() + path.read_bytes())
     raw = (C.RAW / f"{split}.parquet").stat()
     h.update(json.dumps([split, list(blocks), raw.st_size, raw.st_mtime_ns]).encode())
@@ -43,6 +44,7 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -
                 if end > C.TEST_CUTOFF:
                     raise ValueError(f"labels for {cutoff} are not fully observed (window ends {end})")
                 m["target"] = make_labels(churn, m.index, cutoff)
+                m["exposure"] = window_exposure(events, m.index, cutoff)
             m.index = m.index.astype(str)
             tmp = path.with_suffix(".tmp")
             m.reset_index(names="userId").to_parquet(tmp)

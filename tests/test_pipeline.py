@@ -13,7 +13,7 @@ from src.experiment import run_experiment
 from src.validation import balacc, best_threshold
 
 
-@pytest.mark.parametrize("model", ["lgbm", "xgb", "catboost", "logreg"])
+@pytest.mark.parametrize("model", ["lgbm", "lgbm_two_stage", "xgb", "catboost", "logreg"])
 def test_end_to_end(request, model):
     """One process per family: LightGBM and XGBoost load different libomp copies on this Mac and
     deadlock when both train in the same process. The timeout turns any new hang into a failure."""
@@ -27,7 +27,8 @@ def test_end_to_end(request, model):
     request.getfixturevalue("project")
     monkeypatch = request.getfixturevalue("monkeypatch")
     monkeypatch.setattr(models, "ROUNDS", 25)
-    cfg = load_config(C.ROOT / "configs" / f"v3_{model}.yaml")
+    name = "s5_two_stage" if model == "lgbm_two_stage" else f"v3_{model}"
+    cfg = load_config(C.ROOT / "configs" / f"{name}.yaml")
     tag = run_experiment({**cfg, "n_splits": 3, "split_seeds": [1, 2]}, "smoke")
     out = C.EXPERIMENTS / tag
     for name in ["config.yaml", "metrics.json", "notes.md", "oof_stacked.parquet", "test_stacked.parquet",

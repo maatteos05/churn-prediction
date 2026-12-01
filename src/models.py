@@ -9,6 +9,8 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
+from src.exposure import MIN_RATE
+
 ROUNDS, PATIENCE = 3000, 75
 INNER_SPLITS = 5  # 1/5 of the training users choose the number of rounds
 
@@ -106,17 +108,42 @@ FAMILIES = {"lgbm": fit_lgbm, "xgb": fit_xgb, "catboost": fit_catboost, "logreg"
 
 NO_EARLY_STOPPING = {"logreg"}
 
+TWO_STAGE = "lgbm_two_stage"  # average of the direct LightGBM and fit_two_stage
+FORECAST_ROUNDS, MULTIPLIER_ROUNDS = 300, 150  # fixed before S2, from the Oct-21 prototype
+
+
+def fit_two_stage(X, y, w, exposure, seed, params) -> Callable:
+    """P(churn) = 1 - exp(-forecast * multiplier).
+
+    forecast: expected exposure over the next 10 days. multiplier: churn per unit of actual exposure,
+    learned with a fixed log(exposure) offset. Exposure is only needed for training.
+    """
+    import lightgbm as lgb
+    y, w, exposure = np.asarray(y), np.asarray(w), np.asarray(exposure, dtype=float)
+    poisson = lambda rounds, **kw: lgb.LGBMRegressor(
+        **{"subsample_freq": 1, "verbose": -1, "n_jobs": -1, **params},
+        objective="poisson", n_estimators=rounds, random_state=seed, **kw,
+    )
+    forecast = poisson(FORECAST_ROUNDS).fit(X, exposure, sample_weight=w)
+    floored = np.where((y == 1) & (exposure <= 0), MIN_RATE, exposure)
+    keep = floored > 0  # users without any exposure say nothing about the risk per visit
+    multiplier = poisson(MULTIPLIER_ROUNDS, boost_from_average=False).fit(
+        X[keep], y[keep], sample_weight=w[keep], init_score=np.log(floored[keep]))
+    # the raw score leaves out the offset, so exp(raw score) is the multiplier
+    return lambda Z: 1 - np.exp(-forecast.predict(Z) * np.exp(multiplier.predict(Z, raw_score=True)))
+
 
 BAG_SEED_STEP = 1000  # far from the fold and split seeds, so no two models share a seed
 
 
-def fit_model(family, X, y, w, groups, seed, params, n_bags=1) -> Fitted:
+def fit_model(family, X, y, w, groups, seed, params, n_bags=1, exposure=None) -> Fitted:
     """Average `n_bags` models fit on the same rows with different seeds.
 
     Each model picks its own inner early-stopping split, and probabilities are averaged with equal
     weights. The first bag uses `seed`, so n_bags=1 is exactly the unbagged model.
+    `exposure` (training rows only) is used by the two-stage family and ignored by the others.
     """
-    bags = [_fit_one(family, X, y, w, groups, seed + BAG_SEED_STEP * b, params) for b in range(n_bags)]
+    bags = [_fit_one(family, X, y, w, groups, seed + BAG_SEED_STEP * b, params, exposure) for b in range(n_bags)]
     if n_bags == 1:
         return bags[0]
     importance = None if bags[0].importance is None else pd.concat([b.importance for b in bags], axis=1).mean(axis=1)
@@ -124,12 +151,19 @@ def fit_model(family, X, y, w, groups, seed, params, n_bags=1) -> Fitted:
                   [b.best_iteration for b in bags])
 
 
-def _fit_one(family, X, y, w, groups, seed, params) -> Fitted:
+def _fit_one(family, X, y, w, groups, seed, params, exposure=None) -> Fitted:
     """Fit on the given rows only. There is deliberately no argument for a scored fold.
 
     Boosting rounds are chosen on an inner split of these rows (no user on both sides),
     then the model is refit on all of them with that number of rounds.
     """
+    if family == TWO_STAGE:
+        if exposure is None:
+            raise ValueError("the two-stage model needs the training rows' exposure")
+        direct = _fit_one("lgbm", X, y, w, groups, seed, params)  # exactly the plain LightGBM model
+        staged = fit_two_stage(X, y, w, exposure, seed, params)
+        # importance and best_iteration describe the direct half
+        return Fitted(lambda Z: (direct.predict(Z) + staged(Z)) / 2, direct.importance, direct.best_iteration)
     fit = FAMILIES[family]
     if family in NO_EARLY_STOPPING:
         return fit(X, y, w, seed, params)

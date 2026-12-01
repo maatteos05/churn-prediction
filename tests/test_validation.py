@@ -14,7 +14,7 @@ def test_forward_cv_is_forward_in_time_and_user_disjoint(project, monkeypatch):
     train, test = load_dataset(cfg)
     trained, scored = [], []
 
-    def fake_fit(family, X, y, w, groups, seed, params, n_bags=1):
+    def fake_fit(family, X, y, w, groups, seed, params, n_bags=1, exposure=None):
         trained.append(train.loc[X.index])
 
         def predict(Z):

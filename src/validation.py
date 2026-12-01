@@ -116,6 +116,7 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
     """
     cols, y = feature_columns(train), train["target"].to_numpy()
     X, w, groups = train[cols], train["weight"].to_numpy(), train["userId"].to_numpy()
+    exposure = train["exposure"].to_numpy()
     fold = train["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
     closed, evaluated = forward_rows(train, valid_cutoff)
     if nov20 is not None:
@@ -127,7 +128,7 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
         tr, va = np.flatnonzero(closed & (fold != k)), np.flatnonzero(evaluated & (fold == k))
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
-            n_bags=cfg.get("n_bags", 1),
+            n_bags=cfg.get("n_bags", 1), exposure=exposure[tr],
         )
         pred[va] = fitted.predict(X.iloc[va])
         test_pred[f"fold_{k}"] = fitted.predict(test[cols])
@@ -185,7 +186,8 @@ def fit_final(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     churn rate of its own training rows, the same rule that the forward split scores as `prior`."""
     cols, y, w = feature_columns(train), train["target"].to_numpy(), train["weight"].to_numpy()
     fitted = fit_model(cfg["model"], train[cols], y, w, train["userId"].to_numpy(), cfg["seed"],
-                       cfg.get("params") or {}, n_bags=cfg.get("n_bags", 1))
+                       cfg.get("params") or {}, n_bags=cfg.get("n_bags", 1),
+                       exposure=train["exposure"].to_numpy())
     pred, rate = fitted.predict(test[cols]), float(np.average(y, weights=w))
     flagged = (pred >= rate)[is_real_user(test["userId"])]
     return {
@@ -198,13 +200,14 @@ def fit_final(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
 def stacked_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     cols, y = feature_columns(train), train["target"].to_numpy()
     X, w, groups = train[cols], train["weight"].to_numpy(), train["userId"].to_numpy()
+    exposure = train["exposure"].to_numpy()
     cv = StratifiedGroupKFold(cfg["n_splits"], shuffle=True, random_state=cfg["seed"])
     oof, fold_id = np.full(len(train), np.nan), np.full(len(train), -1)
     test_pred, gains, iters = np.zeros(len(test)), [], []
     for k, (tr, va) in enumerate(cv.split(X, y, groups), 1):
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
-            n_bags=cfg.get("n_bags", 1),
+            n_bags=cfg.get("n_bags", 1), exposure=exposure[tr],
         )
         oof[va], fold_id[va] = fitted.predict(X.iloc[va]), k
         test_pred += fitted.predict(test[cols]) / cfg["n_splits"]
