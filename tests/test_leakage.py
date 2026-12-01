@@ -7,11 +7,12 @@ from src.data import churn_times, load_events, make_labels
 from src.features import BLOCKS, build_features
 
 CUTOFF = pd.Timestamp("2018-11-05")
+ALL_BLOCKS = resolve_blocks("v3", add=[b for b in BLOCKS if b not in resolve_blocks("v3")])
 
 
 def test_future_events_never_change_features(project):
     ev = load_events("train")
-    expected = build_features(ev[ev["time"] <= CUTOFF], CUTOFF, resolve_blocks("v3"))
+    expected = build_features(ev[ev["time"] <= CUTOFF], CUTOFF, ALL_BLOCKS)
     future = ev["time"] > CUTOFF
     assert future.any()
     corrupted = ev.copy()
@@ -19,7 +20,7 @@ def test_future_events_never_change_features(project):
     corrupted.loc[future, "length"] = 1e9
     corrupted.loc[future, "status"] = 404
     for variant in (ev, corrupted):
-        pd.testing.assert_frame_equal(build_features(variant, CUTOFF, resolve_blocks("v3")), expected)
+        pd.testing.assert_frame_equal(build_features(variant, CUTOFF, ALL_BLOCKS), expected)
 
 
 def test_earlier_churners_excluded_and_later_churners_kept(project):
@@ -46,9 +47,9 @@ def test_unobserved_label_window_is_refused(project):
 @pytest.mark.parametrize("block", sorted(BLOCKS))
 def test_each_block_is_independent(project, block):
     """Dropping a block must not change any other feature, so ablations are clean."""
-    ev, blocks = load_events("train"), resolve_blocks("v3")
-    full = build_features(ev, CUTOFF, blocks)
-    rest = build_features(ev, CUTOFF, resolve_blocks("v3", drop=[block]))
+    ev = load_events("train")
+    full = build_features(ev, CUTOFF, ALL_BLOCKS)
+    rest = build_features(ev, CUTOFF, [b for b in ALL_BLOCKS if b != block])
     pd.testing.assert_frame_equal(rest, full[rest.columns])
     assert len(full.columns) > len(rest.columns)
 
