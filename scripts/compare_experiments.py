@@ -4,6 +4,9 @@
 
 Reads both experiments' per-fold scores at Nov 10 and Oct 31. Writes
 experiments/<new>/verdict_vs_<base>.json and refuses to overwrite it.
+
+Several tags can be given when the same setup was run on different split seeds. Their folds are pooled,
+and the verdict (named after all the base tags) is saved with the last --new tag.
 """
 import argparse
 import json
@@ -20,22 +23,24 @@ from src.compare import two_date_check
 FILES = {"nov10": "folds_forward.csv", "oct31": "folds_forward_oct31.csv"}
 
 
-def load(tag):
-    return {date: pd.read_csv(C.EXPERIMENTS / tag / name) for date, name in FILES.items()}
+def load(tags):
+    return {date: pd.concat([pd.read_csv(C.EXPERIMENTS / t / name) for t in tags], ignore_index=True)
+            for date, name in FILES.items()}
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--new", required=True)
-    ap.add_argument("--base", required=True)
-    ap.add_argument("--rule", required=True, choices=["promote", "safety"])
+    ap.add_argument("--new", required=True, nargs="+")
+    ap.add_argument("--base", required=True, nargs="+")
+    ap.add_argument("--rule", required=True, choices=["promote", "safety", "robust"])
     args = ap.parse_args()
     new, base = load(args.new), load(args.base)
+    new_name, base_name = "+".join(args.new), "+".join(args.base)
     res = two_date_check(new, base, args.rule)
-    with (C.EXPERIMENTS / args.new / f"verdict_vs_{args.base}.json").open("x") as f:
-        json.dump({"new": args.new, "base": args.base, **res}, f, indent=2)
+    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}.json").open("x") as f:
+        json.dump({"new": new_name, "base": base_name, **res}, f, indent=2)
 
-    print(f"{args.new} vs {args.base} ({args.rule} rule)")
+    print(f"{new_name} vs {base_name} ({args.rule} rule)")
     for date in FILES:
         for metric, col in (("auc", "auc"), ("balacc", "balacc_prior")):
             d, a, b = res["differences"][date][metric], new[date][col], base[date][col]

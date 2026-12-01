@@ -30,9 +30,11 @@ def two_date_check(new: dict, base: dict, rule: str) -> dict:
              and Oct 31 needs both mean gains > 0.
     safety:  at both dates, mean AUC change >= -0.001 and mean BalAcc change >= -0.003. Only for
              robustness changes named in advance.
+    robust:  all four mean changes >= 0. User's rule, set after Stage 3, for robustness changes
+             (bagging, more training data), never for new features.
     BalAcc always uses the training-churn-rate threshold.
     """
-    if rule not in ("promote", "safety"):
+    if rule not in ("promote", "safety", "robust"):
         raise ValueError(rule)
     diffs = {d: {"auc": paired(new[d], base[d], "auc"), "balacc": paired(new[d], base[d], "balacc_prior")}
              for d in ("nov10", "oct31")}
@@ -44,6 +46,8 @@ def two_date_check(new: dict, base: dict, rule: str) -> dict:
             "oct31_auc_gain": gain("oct31", "auc") > 0,
             "oct31_balacc_gain": gain("oct31", "balacc") > 0,
         }
+    elif rule == "robust":
+        checks = {f"{d}_{m}_not_negative": gain(d, m) >= 0 for d in diffs for m in ("auc", "balacc")}
     else:
         checks = {f"{d}_{m}_safe": gain(d, m) >= limit for d in diffs
                   for m, limit in (("auc", SAFETY_AUC), ("balacc", SAFETY_BALACC))}

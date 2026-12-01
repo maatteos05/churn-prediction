@@ -44,6 +44,15 @@ def test_safety_rule_uses_its_margins_at_both_dates():
         verdict(ok, ok, "other")
 
 
+def test_robust_rule_needs_all_four_means_at_or_above_zero():
+    noisy = shifted(0.001, 0.001, noise=0.02)
+    assert verdict(BASE, BASE, "robust")  # exactly zero is enough
+    assert verdict(noisy, noisy, "robust")  # gains don't have to beat the noise
+    for bad in (shifted(-0.0001, 0.01), shifted(0.01, -0.0001)):
+        assert not verdict(bad, noisy, "robust")
+        assert not verdict(noisy, bad, "robust")
+
+
 def test_oct31_split_only_trains_on_closed_windows(project):
     train, _ = load_dataset(load_config(C.ROOT / "configs" / "v3_lgbm.yaml"))
     closed, evaluated = validation.forward_rows(train, C.SECOND_CUTOFF)
