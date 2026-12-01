@@ -90,16 +90,22 @@ def forward_rows(train: pd.DataFrame):
     return closed.to_numpy(), evaluated.to_numpy()
 
 
-def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
+def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.DataFrame = None) -> dict:
     """Train on closed snapshots of the other folds' users, score the held-out users at Nov 10.
 
     All users are split, including those who churned before Nov 10. Every training positive is one of
     them, so always training on them would inflate the training churn rate and shift the threshold.
+
+    `nov20` (train users at the Nov-20 cutoff, unlabeled) is scored by each user's held-out model. It is
+    the placebo for the churn-rate estimates: same dates and history length as test, ordinary users.
     """
     cols, y = feature_columns(train), train["target"].to_numpy()
     X, w, groups = train[cols], train["weight"].to_numpy(), train["userId"].to_numpy()
     fold = train["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
     closed, evaluated = forward_rows(train)
+    if nov20 is not None:
+        nov20_fold = nov20["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
+        nov20_pred = np.full(len(nov20), np.nan)
     pred, test_pred = np.full(len(train), np.nan), test[["userId"]].copy()
     gains, iters, prior_bacc = [], [], []
     for k in range(1, cfg["n_splits"] + 1):
@@ -109,6 +115,9 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
         )
         pred[va] = fitted.predict(X.iloc[va])
         test_pred[f"fold_{k}"] = fitted.predict(test[cols])
+        if nov20 is not None:
+            held = nov20_fold == k
+            nov20_pred[held] = fitted.predict(nov20.loc[held, cols])
         # no fitted threshold: for calibrated scores, the training base rate is BalAcc-optimal
         prior_bacc.append(balacc(y[va], pred[va] >= np.average(y[tr], weights=w[tr])))
         iters.append(fitted.best_iteration)
@@ -124,6 +133,7 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
         "oof": train.loc[evaluated, ["userId", "cutoff", "target"]].assign(fold=fold[evaluated], pred=pe),
         # one column per fold model: the OOF rows of fold k and test column fold_k share a model
         "test": test_pred.assign(pred=test_pred.filter(like="fold_").mean(axis=1)),
+        "nov20": None if nov20 is None else nov20[["userId"]].assign(fold=nov20_fold, pred=nov20_pred),
         "importance": pd.concat(gains, axis=1).mean(axis=1).sort_values(ascending=False) if gains else None,
     }
 

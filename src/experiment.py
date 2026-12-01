@@ -8,7 +8,7 @@ import pandas as pd
 import yaml
 
 from src import config as C
-from src.matrix import check_matrix, feature_columns, load_dataset
+from src.matrix import check_matrix, feature_columns, load_dataset, load_train_at_test_cutoff
 from src.validation import forward_cv, stacked_cv
 
 
@@ -29,13 +29,16 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
     train, test = load_dataset(cfg)
     check_matrix(train)
     check_matrix(test)
-    schemes = {"forward": forward_cv(train, test, cfg), "stacked": stacked_cv(train, test, cfg)}
+    nov20 = load_train_at_test_cutoff(cfg, like=train)
+    schemes = {"forward": forward_cv(train, test, cfg, nov20), "stacked": stacked_cv(train, test, cfg)}
 
     metrics = {name: r["metrics"] for name, r in schemes.items()}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
     for name, r in schemes.items():
         r["oof"].to_parquet(out / f"oof_{name}.parquet")
         r["test"].to_parquet(out / f"test_{name}.parquet")
+        if r.get("nov20") is not None:
+            r["nov20"].to_parquet(out / f"nov20_{name}.parquet")
         if r["importance"] is not None:
             r["importance"].rename("importance").to_csv(out / f"importance_{name}.csv", index_label="feature")
 

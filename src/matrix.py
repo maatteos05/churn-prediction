@@ -67,6 +67,19 @@ def load_dataset(cfg: dict):
     return train, test
 
 
+def load_train_at_test_cutoff(cfg: dict, like: pd.DataFrame) -> pd.DataFrame:
+    """Unlabeled train users at the Nov-20 cutoff, with the category levels of `like`.
+
+    Same dates and history length as test. Never train on it: its labels are unknown.
+    """
+    day = str(C.TEST_CUTOFF.date())
+    out = feature_matrices("train", [day], cfg["blocks"], cfg["feature_set"], labels=False)[day]
+    out = out[is_real_user(out["userId"])].reset_index(drop=True)
+    for col in like.select_dtypes("category"):
+        out[col] = pd.Categorical(out[col], categories=like[col].cat.categories)
+    return out
+
+
 def feature_columns(df: pd.DataFrame) -> list:
     return [c for c in df.columns if c not in META]
 
