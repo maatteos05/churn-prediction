@@ -15,5 +15,36 @@ def paired(new: pd.DataFrame, base: pd.DataFrame, metric: str, base_metric: str 
 
 
 def promoted(new: pd.DataFrame, base: pd.DataFrame, balacc_metric: str) -> bool:
-    """Decision 8: the change must beat the noise on both AUC and BalAcc."""
+    """Stage 2 rule, kept so that Stage 2 can be reproduced: beat the noise on both AUC and BalAcc."""
     return all(paired(new, base, m)["beats_noise"] for m in ("auc", balacc_metric))
+
+
+# Decision 8. Margins and dates were fixed before any Stage 3 run.
+SAFETY_AUC, SAFETY_BALACC = -0.001, -0.003
+
+
+def two_date_check(new: dict, base: dict, rule: str) -> dict:
+    """Apply decision 8. `new` and `base` are {"nov10": folds, "oct31": folds}.
+
+    promote: Nov 10 needs an AUC gain above the std of the differences and a BalAcc gain > 0,
+             and Oct 31 needs both mean gains > 0.
+    safety:  at both dates, mean AUC change >= -0.001 and mean BalAcc change >= -0.003. Only for
+             robustness changes named in advance.
+    BalAcc always uses the training-churn-rate threshold.
+    """
+    if rule not in ("promote", "safety"):
+        raise ValueError(rule)
+    diffs = {d: {"auc": paired(new[d], base[d], "auc"), "balacc": paired(new[d], base[d], "balacc_prior")}
+             for d in ("nov10", "oct31")}
+    gain = lambda d, m: diffs[d][m]["mean_diff"]
+    if rule == "promote":
+        checks = {
+            "nov10_auc_beats_noise": diffs["nov10"]["auc"]["beats_noise"],
+            "nov10_balacc_gain": gain("nov10", "balacc") > 0,
+            "oct31_auc_gain": gain("oct31", "auc") > 0,
+            "oct31_balacc_gain": gain("oct31", "balacc") > 0,
+        }
+    else:
+        checks = {f"{d}_{m}_safe": gain(d, m) >= limit for d in diffs
+                  for m, limit in (("auc", SAFETY_AUC), ("balacc", SAFETY_BALACC))}
+    return {"rule": rule, "passed": all(checks.values()), "checks": checks, "differences": diffs}

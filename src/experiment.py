@@ -32,6 +32,7 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
     nov20 = load_train_at_test_cutoff(cfg, like=train)
     schemes = {
         "forward": repeated_forward_cv(train, test, cfg, nov20),
+        "forward_oct31": repeated_forward_cv(train, test, cfg, valid_cutoff=C.SECOND_CUTOFF),
         "stacked": stacked_cv(train, test, cfg),
         "final": fit_final(train, test, cfg),
     }

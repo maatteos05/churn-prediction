@@ -32,7 +32,8 @@ def test_end_to_end(request, model):
     out = C.EXPERIMENTS / tag
     for name in ["config.yaml", "metrics.json", "notes.md", "oof_stacked.parquet", "test_stacked.parquet",
                  "oof_forward.parquet", "test_forward.parquet", "nov20_forward.parquet",
-                 "folds_forward.csv", "test_final.parquet"]:
+                 "folds_forward.csv", "test_final.parquet",
+                 "folds_forward_oct31.csv", "oof_forward_oct31.parquet"]:
         assert (out / name).exists()
     folds = pd.read_csv(out / "folds_forward.csv")
     assert sorted(zip(folds["split_seed"], folds["fold"])) == [(s, k) for s in (1, 2) for k in (1, 2, 3)]
