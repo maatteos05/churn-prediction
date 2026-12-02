@@ -178,6 +178,14 @@ AUC change vs lean (folds better out of 15), with drift at Nov 20:
 - **Rule 3 (LB, user's version)**: if it passes rule 1, submit it once (raw threshold) and report how many test users differ from the combination's file.
   - If its 4 mean changes on **all evaluated users** are also ≥ 0, it helps under both hypotheses: **adopt it unless its LB is more than 0.005 below 0.69419**.
   - If it passes only on churners + active stayers: **adopt it only if its LB beats 0.69419 by more than 0.005**.
+- **Result: failed rule 1, so it isn't submitted and the combination stays the final choice.** Mean changes over 30 folds:
+
+  | | Nov-10 AUC | Nov-10 BalAcc | Oct-31 AUC | Oct-31 BalAcc |
+  |---|---|---|---|---|
+  | Churners + active stayers | +0.0049 ± 0.0046 (25/30) | +0.0003 ± 0.0091 (13/30) | **−0.0003** ± 0.0035 (12/30) | +0.0035 ± 0.0094 (19/30) |
+  | All users | −0.0025 ± 0.0044 (8/30) | −0.0051 ± 0.0091 (9/30) | −0.0079 ± 0.0036 (1/30) | −0.0013 ± 0.0093 (15/30) |
+
+  On churners + active stayers, the combination scores 0.7213 / 0.6669 (Nov 10) and 0.7156 / 0.6543 (Oct 31). The final refit's threshold rises from 0.0501 to 0.0634, and the share of real test users flagged falls from 43.4% to 40.0%. The miss is small (−0.0003, far below its std), but on all users it's clearly worse (Oct-31 AUC lower in 29 of 30 folds). So it doesn't help whichever way test was built. Runtime 17 min.
 
 ## Working decisions
 1. **LB policy (user, Dec 1; replaces "never a selection tool")**: the top public LB score is 0.72 and submissions are unlimited. Test users differ from train users, and the public LB is our only labelled signal about them. Use it **only for low-dimensional choices: the threshold, and choosing between 2–3 finalists. Never for feature selection.** It's noisy: the public BalAcc standard error is about ±0.013–0.015 at 50% churn and ±0.03–0.04 at 4.3%. The best of several LB scores is biased upwards, so for the threshold prefer a broad plateau over a single peak. Files scored on the same users share much of this noise, so their differences are less noisy than each score, but differences on few users still are.

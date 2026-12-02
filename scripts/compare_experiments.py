@@ -41,7 +41,7 @@ if __name__ == "__main__":
     new, base = load(args.new, files), load(args.base, files)
     new_name, base_name = "+".join(args.new), "+".join(args.base)
     res = two_date_check(new, base, args.rule)
-    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}_{args.rule}" + ("_active" if args.eval == "active" else "") + ".json").open("x") as f:
+    with (C.EXPERIMENTS / args.new[-1] / (f"verdict_vs_{base_name}_{args.rule}" + ("_active" if args.eval == "active" else "") + ".json")).open("x") as f:
         json.dump({"new": new_name, "base": base_name, "eval": args.eval, **res}, f, indent=2)
 
     print(f"{new_name} vs {base_name} ({args.rule} rule, evaluated on {args.eval})")

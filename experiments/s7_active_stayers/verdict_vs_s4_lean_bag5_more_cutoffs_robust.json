@@ -1,0 +1,47 @@
+{
+  "new": "s7_active_stayers",
+  "base": "s4_lean_bag5_more_cutoffs",
+  "eval": "all",
+  "rule": "robust",
+  "passed": false,
+  "checks": {
+    "nov10_auc_not_negative": false,
+    "nov10_balacc_not_negative": false,
+    "oct31_auc_not_negative": false,
+    "oct31_balacc_not_negative": false
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": -0.0024532888143518135,
+        "std_diff": 0.004437449122378884,
+        "folds_better": 8,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": -0.005099096745365794,
+        "std_diff": 0.009061767640188435,
+        "folds_better": 9,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": -0.007949087621149153,
+        "std_diff": 0.0036014072939995704,
+        "folds_better": 1,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": -0.001275745091631275,
+        "std_diff": 0.009334765775879751,
+        "folds_better": 15,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}
