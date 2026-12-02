@@ -128,6 +128,42 @@ Baseline: `s4_lean_bag5_more_cutoffs` (the combination). Goal: better ranking. G
 
 **Schedule**: report by Fri, Dec 4; experiments end Sat, Dec 5; final choice Sun, Dec 6. If S2 isn't tested and running by Friday noon, drop S2 and S3.
 
+## Feature and data audit (Dec 2; screened on Oct-21 labels only)
+**Decision (user): no new feature experiment.** F1 (time of day) was proposed as the only optional test and declined. The finalists stay the combination and S2.
+
+**Raw columns that add nothing**:
+- `status` and `method` are fixed by `page`: 404 appears only on `Error`, and 307 only on submit-type pages.
+- `auth` is only `Logged In`, or `Cancelled` on the cancellation event itself.
+- Logged-out periods exist only in test, pooled under `1261737`, so a model can't learn from them.
+- `ts` is the same as `time`.
+
+**Screen setup**: LightGBM with the lean set plus one group, 150 rounds. Trained on daily cutoffs Oct 7–11 (labels close by Oct 21), scored on held-out users at Oct 21; 3 seeds × 5 folds. A placebo (G7 shuffled within each snapshot) shows the noise. Drift is |AUC − 0.5| between train and test users at Nov 20. Training histories are at most 11 days long, so long-history ideas get a weak test.
+
+AUC change vs lean (folds better out of 15), with drift at Nov 20:
+
+| Group | AUC change | Drift |
+|---|---|---|
+| **Placebo** | **−0.0009 ± 0.0031 (6)** | — |
+| G1 taste (popularity, niche, top artist, repeats, new artists) | −0.0019 ± 0.0048 (6) | up to 0.097 |
+| G2 session items (`itemInSession`) | +0.0012 ± 0.0038 (8) | 0.02–0.04 |
+| G3 Logout/Home/About/Save Settings per session | +0.0009 ± 0.0038 (9) | 0.02–0.04 |
+| G4 location (region + out-of-fold state rate) | −0.0036 ± 0.0058 (4) | 0.036 |
+| G5 user agent (browser, OS version, mobile) | −0.0028 ± 0.0043 (4) | 0.012 |
+| G6 billing and plan timing | +0.0005 ± 0.0036 (7) | 0.01–0.02 |
+| G7 own baseline (activity z-scores, recent vs own thumbs/ads, gap ratio) | +0.0000 ± 0.0037 (6) | 0.03–0.06 |
+| G8 time of day (night, weekend, hour entropy) | +0.0013 ± 0.0033 (10) | 0.01–0.09 |
+| All 31 features together | **−0.0080 ± 0.0075 (1)** | — |
+| Partial label windows, Poisson (Oct 12–20 cutoffs) | −0.0107 ± 0.0138 (2) | — |
+| Same Poisson model, full windows only | −0.0112 ± 0.0084 (1) | — |
+
+- **No group stands out from the placebo**, and adding all of them hurts. The strongest single features mostly measure activity: hour entropy (AUC 0.663), song repeats (0.656) and top-artist share (0.650) drift like activity features (0.08–0.10). Song popularity carries no signal (0.50).
+- **No billing cycle**: up to Oct 21, cancellations are spread evenly over tenure mod 30 (paid p = 0.37, free p = 0.63). Paid users cancel heavily right after an upgrade (201 of 717 on the same day), but that's recency, not a monthly bill.
+- **Using the data differently**:
+  - Daily cutoffs (S1): about 0.
+  - Partial windows: the Poisson objective already loses 0.011 against the 0/1 model, and partial windows only recover about 0.0005. Not used, including for Nov 11–19 snapshots in the final model.
+  - Test users' own earlier snapshots: not usable, because they all survive to Nov 20, so every label would be 0 (survivorship bias).
+  - Nov-20 train users: their labels are unknown.
+
 ## Working decisions
 1. **LB policy (user, Dec 1; replaces "never a selection tool")**: the top public LB score is 0.72 and submissions are unlimited. Test users differ from train users, and the public LB is our only labelled signal about them. Use it **only for low-dimensional choices: the threshold, and choosing between 2–3 finalists. Never for feature selection.** It's noisy: the public BalAcc standard error is about ±0.013–0.015 at 50% churn and ±0.03–0.04 at 4.3%. The best of several LB scores is biased upwards, so for the threshold prefer a broad plateau over a single peak. Files scored on the same users share much of this noise, so their differences are less noisy than each score, but differences on few users still are.
 2. **Primary validation = forward-in-time, user-disjoint split.** Train on snapshots Oct 21/26/31 (label windows end ≤ Nov 10) and evaluate on the Nov-10 snapshot of held-out users only (GroupKFold on userId). Never train on Nov 5 when evaluating Nov 10 (its label window overlaps). This mirrors test: new users, 10 days later. Stacked StratifiedGroupKFold Nov-10 OOF is the secondary metric. Early stopping uses an inner user-disjoint split from the training rows.
@@ -156,7 +192,7 @@ Baseline: `s4_lean_bag5_more_cutoffs` (the combination). Goal: better ranking. G
 3. **Stage 2, first real runs**: V3 baseline under the new validation, LGBM first, then the other families. Report: scoreboard (mean ± std), top-20 gain, top drift features for both checks, OOF vs test flagged rates, correlation between models' OOF predictions.
 4. **Stage 3 (done; V3 kept, see Stage 3 results). Fixed list, in order; no variants or retries**: E1 `exposure_risk` block → E2 add the Oct 11 and Oct 16 cutoffs (weight 0.6) → E3 `listening` block (skips) → E4 remove `short_windows`, `trends`, `event_recency` and `plan_switches` together (safety rule) → E5 average 5 model seeds (safety rule). Then check the winning setup against the Stage 3 reference once, on split seeds 342/442/542, and stop. A history cap is considered only if E4 fails. Other ideas need a new plan.
 5. **After Stage 3 (experiment done, combination adopted)**: one fixed experiment (lean + bagging + E2's cutoffs, see the Stage 3 results), then the submissions, then stop.
-6. **Stage 4 (experiments done)**: S0 safe (not the direct model), S1 passed, S2 passed (best), S3 dropped. Finalists: the combination and S2. Next: S2's LB score, then the final choice under the LB rule.
+6. **Stage 4 (experiments done)**: S0 safe (not the direct model), S1 passed, S2 passed (best), S3 dropped. Finalists: the combination and S2. Next: S2's LB score, then the final choice under the LB rule. The feature and data audit (Dec 2) found nothing worth testing, so no further experiments are planned.
 7. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
 
 ## Rules
