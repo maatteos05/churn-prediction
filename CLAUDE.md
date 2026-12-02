@@ -28,6 +28,36 @@ Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: 
 
 **V3 LightGBM (`s2_v3_lgbm`, rerun as `s3_ref_lgbm`) is the baseline.** It stays the comparison base for offline experiments. **The combination (`s4_lean_bag5_more_cutoffs`) is the current best submission**: public LB 0.69419, vs 0.69332 for lean + bagging (`s3_e5_bag5`) and 0.68660 for V3. Its +0.00087 over lean + bagging comes from 102 different users, so it's within noise.
 
+## Final status (Dec 2): experiments are finished
+**Final submission: the combination `s4_lean_bag5_more_cutoffs`** (lean V3 features + Oct 11/16 cutoffs + 5-seed bagging, raw threshold). **Hedge: S2 `s5_two_stage`.** `submissions/submission.csv` and `latest.csv` hold the combination's file (SHA-256 `6fda26a0…0156`). On Dec 2, a refit with the current code reproduced its test predictions and file exactly.
+
+Mean forward scores over 6 split seeds × 5 folds (AUC / BalAcc at the training-churn-rate threshold):
+
+| Submission | Nov 10 | Oct 31 | Test flagged | Public LB |
+|---|---|---|---|---|
+| **Combination (final)** | 0.7598 / 0.6983 | 0.7469 / 0.6804 | 43.4% | **0.69419** |
+| S2, two-stage + direct (hedge) | 0.7619 / 0.7006 | 0.7505 / 0.6811 | 44.2% | 0.68749 |
+| Lean + 5 bags (`s3_e5_bag5`) | 0.7563 / 0.6945 | 0.7363 / 0.6713 | 45.0% | 0.69332 |
+| V3 (`s2_v3_lgbm`) | 0.7546 / 0.6943 | 0.7287 / 0.6665 | 45.1% | 0.68660 |
+
+S2 was the best offline, but the agreed LB rule picked the combination: it beat S2 by 0.0067, more than the 0.005 margin. The two files differ on only 103 users, so that gap is close to noise. On churners + active stayers (the test-selection hypothesis), the combination scores 0.7213 / 0.6669 at Nov 10.
+
+**What didn't work, and why** (details in the sections below):
+- **E1 exposure features**: Oct 31 got worse (BalAcc −0.0094), even though the features ranked top 3 by gain.
+- **E3 song skips**: all four changes were negative.
+- **Lean + bagging (E4 + E5)**: Nov-10 BalAcc changed sign on new seeds, so it wasn't adopted under the first rule. It was accepted later under the user's robustness rule.
+- **E2 extra cutoffs**: narrowly failed at first (noise check), then gained inside the combination.
+- **S0 more regularized**: safe, but not the direct model (Nov-10 BalAcc −0.0001).
+- **S1 daily cutoffs**: passed, but BalAcc was about 0 (+0.0003 on average).
+- **S2**: passed offline, but lost on the LB (see above).
+- **S3 (S1 + S2)**: dropped by the user (+0.0003 from S1, an estimated 12–16 h run).
+- **Threshold sweep (35–60%)**: a plateau within noise at 35–45% that peaks at 45% (where the raw threshold lands), so the raw threshold stays.
+- **Feature audit** (8 groups, unused raw columns, partial label windows): nothing beat a shuffled placebo, and adding everything hurt.
+- **Prototypes**: test-like reweighting and a GRU sequence model lost.
+- **s7 active stayers**: failed rule 1 (Oct-31 AUC −0.0003 on churners + active stayers) and was worse on all users.
+
+**Gap to the top public score (0.72)**: not closed. Under the test-selection hypothesis (supported, not proven), our forward scores overstate performance on test (about 0.667 vs 0.698 BalAcc at Nov 10), and test churn is about 20–25%.
+
 ## Status of "V4" (important)
 - A modular V4 codebase was *designed* in another chat but **never existed on disk**. The only code is `EDA.ipynb` (V3 features + an LGBM/XGB/CatBoost blend cell).
 - The blend cell has **never run successfully**. Known bugs:
@@ -215,7 +245,7 @@ AUC change vs lean (folds better out of 15), with drift at Nov 20:
 3. **Stage 2, first real runs**: V3 baseline under the new validation, LGBM first, then the other families. Report: scoreboard (mean ± std), top-20 gain, top drift features for both checks, OOF vs test flagged rates, correlation between models' OOF predictions.
 4. **Stage 3 (done; V3 kept, see Stage 3 results). Fixed list, in order; no variants or retries**: E1 `exposure_risk` block → E2 add the Oct 11 and Oct 16 cutoffs (weight 0.6) → E3 `listening` block (skips) → E4 remove `short_windows`, `trends`, `event_recency` and `plan_switches` together (safety rule) → E5 average 5 model seeds (safety rule). Then check the winning setup against the Stage 3 reference once, on split seeds 342/442/542, and stop. A history cap is considered only if E4 fails. Other ideas need a new plan.
 5. **After Stage 3 (experiment done, combination adopted)**: one fixed experiment (lean + bagging + E2's cutoffs, see the Stage 3 results), then the submissions, then stop.
-6. **Stage 4 (experiments done)**: S0 safe (not the direct model), S1 passed, S2 passed (best), S3 dropped. Finalists: the combination and S2. S2's LB score (0.68749) is in; the LB rule picked the combination as the final choice. The feature and data audit (Dec 2) found nothing worth testing, so no further experiments are planned.
+6. **Done (Dec 2)**: experiments finished; see Final status. Stage 4 (experiments done): S0 safe (not the direct model), S1 passed, S2 passed (best), S3 dropped. Finalists: the combination and S2. S2's LB score (0.68749) is in; the LB rule picked the combination as the final choice. The feature and data audit (Dec 2) found nothing worth testing, so no further experiments are planned.
 7. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
 
 ## Rules
