@@ -132,3 +132,10 @@ def test_final_model_averages_the_unchanged_direct_model_with_the_two_stage_bags
     assert np.array_equal(models.fit_model("lgbm", *args, n_bags=2, exposure=exposure * 5).predict(X), direct.predict(X))
     with pytest.raises(ValueError, match="exposure"):
         models.fit_model(models.TWO_STAGE, *args)
+
+
+def test_s3_is_s2_with_s1s_cutoffs():
+    s1, s2, s3 = (load_config(C.ROOT / "configs" / f"{n}.yaml")
+                  for n in ("s5_daily_cutoffs", "s5_two_stage", "s5_daily_two_stage"))
+    assert s3["cutoffs"] == s1["cutoffs"] and s3["model"] == s2["model"] == models.TWO_STAGE
+    assert {k for k in s3 if s3[k] != s2[k]} == {"name", "cutoffs", "notes"}
