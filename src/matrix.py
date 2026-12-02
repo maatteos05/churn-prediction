@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 
 from src import config as C
-from src.data import churn_times, is_real_user, load_events, make_labels
+from src.data import active_in_window, churn_times, is_real_user, load_events, make_labels
 from src.exposure import window_exposure
 from src.features import build_features
 
-META = ["userId", "cutoff", "weight", "target", "exposure"]  # never features; exposure uses the label window
+META = ["userId", "cutoff", "weight", "target", "exposure", "active_in_window"]  # never features; they use the label window
 
 
 def _cache_key(split, blocks) -> str:
@@ -45,6 +45,7 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -
                     raise ValueError(f"labels for {cutoff} are not fully observed (window ends {end})")
                 m["target"] = make_labels(churn, m.index, cutoff)
                 m["exposure"] = window_exposure(events, m.index, cutoff)
+                m["active_in_window"] = active_in_window(events, m.index, cutoff)
             m.index = m.index.astype(str)
             tmp = path.with_suffix(".tmp")
             m.reset_index(names="userId").to_parquet(tmp)

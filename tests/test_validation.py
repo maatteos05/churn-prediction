@@ -43,6 +43,12 @@ def test_forward_cv_is_forward_in_time_and_user_disjoint(project, monkeypatch):
     assert positives and all(sum(i in tr.index for tr in trained) == 2 for i in positives)
 
 
+def test_default_stayers_keeps_every_row(project):
+    cfg = load_config(C.ROOT / "configs" / "v3_lgbm.yaml")
+    train, _ = load_dataset(cfg)
+    assert cfg.get("stayers", "all") == "all" and validation.trainable(train, cfg).all()
+
+
 def test_folds_do_not_depend_on_the_schedule(project):
     users = all_users("train")
     a = validation.user_folds(users, 5, 42)

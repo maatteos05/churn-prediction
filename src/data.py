@@ -44,6 +44,17 @@ def churn_times(events: pd.DataFrame) -> pd.Series:
     return events.loc[events["page"] == C.CHURN_PAGE].groupby("userId")["time"].min()
 
 
+def active_in_window(events: pd.DataFrame, user_ids, cutoff) -> pd.Series:
+    """True if the user has any event in (cutoff, cutoff + 10 days], the label window. Churners always do.
+
+    It looks into the future like the label, so it is never a feature (see matrix.META).
+    """
+    cutoff = pd.Timestamp(cutoff)
+    end = cutoff + pd.Timedelta(days=C.HORIZON_DAYS)
+    inside = events.loc[(events["time"] > cutoff) & (events["time"] <= end), "userId"].unique()
+    return pd.Series(pd.Index(user_ids).isin(inside), index=user_ids)
+
+
 def make_labels(churn: pd.Series, user_ids, cutoff) -> pd.Series:
     """1 if the user cancels in (cutoff, cutoff + 10 days]."""
     cutoff = pd.Timestamp(cutoff)

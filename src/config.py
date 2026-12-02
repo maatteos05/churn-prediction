@@ -29,7 +29,8 @@ KEY_PAGES = [
 ]
 
 REQUIRED_KEYS = {"name", "feature_set", "cutoffs", "model", "seed", "split_seeds", "n_splits"}
-OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "n_bags", "notes"}
+OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "n_bags", "stayers", "notes"}
+STAYERS = ("all", "active")  # active: train only on churners + stayers with an event in their label window
 
 
 def load_config(path) -> dict:
@@ -37,6 +38,8 @@ def load_config(path) -> dict:
     missing, unknown = REQUIRED_KEYS - set(cfg), set(cfg) - REQUIRED_KEYS - OPTIONAL_KEYS
     if missing or unknown:
         raise ValueError(f"{path}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
+    if cfg.get("stayers", "all") not in STAYERS:
+        raise ValueError(f"{path}: stayers must be one of {STAYERS}")
     if cfg.get("history_cap_days") is not None:
         raise NotImplementedError("history_cap_days is reserved for the history-length experiments")
     # {"2018-11-10": 1.0} -> cutoff: sample weight

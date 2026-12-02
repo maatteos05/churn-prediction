@@ -94,6 +94,14 @@ def user_folds(users, n_splits, seed) -> pd.Series:
     return folds
 
 
+def trainable(train: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """Rows that may train a model. With `stayers: active`, only churners and stayers with an event in
+    their label window (test may contain only such stayers). Evaluated rows are never filtered."""
+    if cfg.get("stayers", "all") == "all":
+        return np.ones(len(train), dtype=bool)
+    return ((train["target"] == 1) | train["active_in_window"]).to_numpy()
+
+
 def forward_rows(train: pd.DataFrame, valid_cutoff=C.VALID_CUTOFF):
     """Masks (can train, is evaluated). A snapshot can train only if its label window has closed
     by the evaluation cutoff. For Nov 10, that rules out Nov 5 and Nov 10."""
@@ -119,13 +127,14 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
     exposure = train["exposure"].to_numpy()
     fold = train["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
     closed, evaluated = forward_rows(train, valid_cutoff)
+    keep = trainable(train, cfg)
     if nov20 is not None:
         nov20_fold = nov20["userId"].map(user_folds(all_users("train"), cfg["n_splits"], cfg["seed"])).to_numpy()
         nov20_pred = np.full(len(nov20), np.nan)
     pred, test_pred = np.full(len(train), np.nan), test[["userId"]].copy()
     rate, gains, iters = np.full(len(train), np.nan), [], []
     for k in range(1, cfg["n_splits"] + 1):
-        tr, va = np.flatnonzero(closed & (fold != k)), np.flatnonzero(evaluated & (fold == k))
+        tr, va = np.flatnonzero(closed & (fold != k) & keep), np.flatnonzero(evaluated & (fold == k))
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
             n_bags=cfg.get("n_bags", 1), exposure=exposure[tr],
@@ -157,6 +166,14 @@ def forward_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, nov20: pd.Dat
     }
 
 
+def subset_fold_scores(oof: pd.DataFrame, rows) -> pd.DataFrame:
+    """Fold scores of saved forward OOF predictions on a subset of the evaluated rows, per split seed,
+    with each fold's own training churn rate as the threshold."""
+    oof = oof[np.asarray(rows, dtype=bool)]
+    return pd.concat([fold_scores(g["target"], g["pred"], g["fold"], g["train_rate"]).assign(split_seed=s)
+                      for s, g in oof.groupby("split_seed", sort=False)], ignore_index=True)
+
+
 def repeated_forward_cv(train, test, cfg, nov20=None, valid_cutoff=C.VALID_CUTOFF) -> dict:
     """forward_cv once per split seed. Means and stds cover every seed x fold; pooled scores are
     averaged over seeds."""
@@ -184,10 +201,11 @@ def repeated_forward_cv(train, test, cfg, nov20=None, valid_cutoff=C.VALID_CUTOF
 def fit_final(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     """One model refit on every snapshot and user, as used for submissions. Its threshold is the
     churn rate of its own training rows, the same rule that the forward split scores as `prior`."""
-    cols, y, w = feature_columns(train), train["target"].to_numpy(), train["weight"].to_numpy()
-    fitted = fit_model(cfg["model"], train[cols], y, w, train["userId"].to_numpy(), cfg["seed"],
+    rows = train[trainable(train, cfg)]
+    cols, y, w = feature_columns(rows), rows["target"].to_numpy(), rows["weight"].to_numpy()
+    fitted = fit_model(cfg["model"], rows[cols], y, w, rows["userId"].to_numpy(), cfg["seed"],
                        cfg.get("params") or {}, n_bags=cfg.get("n_bags", 1),
-                       exposure=train["exposure"].to_numpy())
+                       exposure=rows["exposure"].to_numpy())
     pred, rate = fitted.predict(test[cols]), float(np.average(y, weights=w))
     flagged = (pred >= rate)[is_real_user(test["userId"])]
     return {
@@ -204,7 +222,9 @@ def stacked_cv(train: pd.DataFrame, test: pd.DataFrame, cfg: dict) -> dict:
     cv = StratifiedGroupKFold(cfg["n_splits"], shuffle=True, random_state=cfg["seed"])
     oof, fold_id = np.full(len(train), np.nan), np.full(len(train), -1)
     test_pred, gains, iters = np.zeros(len(test)), [], []
+    keep = trainable(train, cfg)
     for k, (tr, va) in enumerate(cv.split(X, y, groups), 1):
+        tr = tr[keep[tr]]
         fitted = fit_model(
             cfg["model"], X.iloc[tr], y[tr], w[tr], groups[tr], cfg["seed"] + k, cfg.get("params") or {},
             n_bags=cfg.get("n_bags", 1), exposure=exposure[tr],

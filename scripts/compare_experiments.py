@@ -21,11 +21,12 @@ from src import config as C
 from src.compare import two_date_check
 
 FILES = {"nov10": "folds_forward.csv", "oct31": "folds_forward_oct31.csv"}
+ACTIVE = {"nov10": "folds_forward_active.csv", "oct31": "folds_forward_oct31_active.csv"}  # scripts/rescore_active.py
 
 
-def load(tags):
+def load(tags, files=FILES):
     return {date: pd.concat([pd.read_csv(C.EXPERIMENTS / t / name) for t in tags], ignore_index=True)
-            for date, name in FILES.items()}
+            for date, name in files.items()}
 
 
 if __name__ == "__main__":
@@ -33,14 +34,17 @@ if __name__ == "__main__":
     ap.add_argument("--new", required=True, nargs="+")
     ap.add_argument("--base", required=True, nargs="+")
     ap.add_argument("--rule", required=True, choices=["promote", "safety", "robust"])
+    ap.add_argument("--eval", default="all", choices=["all", "active"],
+                    help="active: churners + stayers with an event in their label window")
     args = ap.parse_args()
-    new, base = load(args.new), load(args.base)
+    files = ACTIVE if args.eval == "active" else FILES
+    new, base = load(args.new, files), load(args.base, files)
     new_name, base_name = "+".join(args.new), "+".join(args.base)
     res = two_date_check(new, base, args.rule)
-    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}_{args.rule}.json").open("x") as f:
-        json.dump({"new": new_name, "base": base_name, **res}, f, indent=2)
+    with (C.EXPERIMENTS / args.new[-1] / f"verdict_vs_{base_name}_{args.rule}" + ("_active" if args.eval == "active" else "") + ".json").open("x") as f:
+        json.dump({"new": new_name, "base": base_name, "eval": args.eval, **res}, f, indent=2)
 
-    print(f"{new_name} vs {base_name} ({args.rule} rule)")
+    print(f"{new_name} vs {base_name} ({args.rule} rule, evaluated on {args.eval})")
     for date in FILES:
         for metric, col in (("auc", "auc"), ("balacc", "balacc_prior")):
             d, a, b = res["differences"][date][metric], new[date][col], base[date][col]
