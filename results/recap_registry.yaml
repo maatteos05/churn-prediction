@@ -199,7 +199,9 @@ versions:
   # --- round 32: rhythm4 (streaks, listening pace; laptop screen vs s37_c9_rhythm2b) ---
   - {tag: s46_r2b_rhythm4, tier: screen, idea: "colsample 0.9 + rhythm2b + rhythm4 (streaks, pace)", base: s37_c9_rhythm2b, verdict: "screen failed (1/4; Oct-31 BalAcc -0.0044)"}
   # --- round 33: train only on recently active users (laptop screen; vs s37_c9_rhythm2b) ---
-  - {tag: s47_r2b_active20d, tier: screen, idea: "colsample 0.9 + rhythm2b, training rows with >= 1 session in the last 20 days", base: s37_c9_rhythm2b}
+  - {tag: s47_r2b_active20d, tier: screen, idea: "colsample 0.9 + rhythm2b, training rows with >= 1 session in the last 20 days", base: s37_c9_rhythm2b, verdict: "screen failed by the rule (Oct-31 changes exactly 0: the filter removes nobody at Oct 11-21, where all history is < 20 days); Nov-10 AUC +0.0010 (9/15), best screen Nov-10 AUC 0.7661 -> full tier for information"}
+  # --- round 34: full tier of the activity filter (information only) ---
+  - {tag: s48_full_r2b_active20d, tier: full, idea: "rhythm2b full tier trained on users with >= 1 session in the last 20 days", base: s40_full_c9_rhythm2b}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

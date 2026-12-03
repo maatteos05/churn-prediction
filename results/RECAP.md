@@ -231,7 +231,8 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 153 | `s45_r2b_extra_trees` | screen | colsample 0.9 + rhythm2b + extra_trees | 0.7630 / 0.7004 | 0.7516 / 0.6838 | -0.0022 (2/15); -0.0056 (5/15); +0.0006 (7/15); -0.0023 (7/15) | s37_c9_rhythm2b | 45.5% |  |  | screen failed (1/4; Nov-10 AUC -0.0022) |
 | 154 | `s45_xgb_d3_r2b` | screen | XGBoost depth 3 on the rhythm2b features | 0.7630 / 0.7044 | 0.7484 / 0.6815 | -0.0021 (6/15); -0.0015 (8/15); -0.0026 (4/15); -0.0046 (3/15) | s37_c9_rhythm2b | 46.5% |  |  | screen failed (0/4) |
 | 155 | `s46_r2b_rhythm4` | screen | colsample 0.9 + rhythm2b + rhythm4 (streaks, pace) | 0.7651 / 0.7057 | 0.7513 / 0.6818 | -0.0000 (9/15); -0.0002 (7/15); +0.0003 (5/15); -0.0044 (3/15) | s37_c9_rhythm2b | 45.4% |  |  | screen failed (1/4; Oct-31 BalAcc -0.0044) |
-| 156 | `s47_r2b_active20d` | screen | colsample 0.9 + rhythm2b, training rows with >= 1 session in the last 20 days | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 156 | `s47_r2b_active20d` | screen | colsample 0.9 + rhythm2b, training rows with >= 1 session in the last 20 days | 0.7661 / 0.7071 | 0.7510 / 0.6861 | +0.0010 (9/15); +0.0011 (9/15); +0.0000 (0/15); +0.0000 (0/15) | s37_c9_rhythm2b | 44.1% |  |  | screen failed by the rule (Oct-31 changes exactly 0: the filter removes nobody at Oct 11-21, where all history is < 20 days); Nov-10 AUC +0.0010 (9/15), best screen Nov-10 AUC 0.7661 -> full tier for information |
+| 157 | `s48_full_r2b_active20d` | full | rhythm2b full tier trained on users with >= 1 session in the last 20 days | running / not run | | | s40_full_c9_rhythm2b | |  |  | pending |
 
 ## Notes
 
