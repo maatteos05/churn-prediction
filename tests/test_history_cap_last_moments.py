@@ -1,0 +1,103 @@
+"""History cap (decision 7) and the last_moments block."""
+import numpy as np
+import pandas as pd
+import pytest
+import yaml
+
+from src import config as C
+from src.config import load_config, resolve_blocks
+from src.data import load_events
+from src.features import BLOCKS, build_features
+
+CUTOFF = pd.Timestamp("2018-11-05")
+ALL_BLOCKS = resolve_blocks("v3", add=[b for b in BLOCKS if b not in resolve_blocks("v3")])
+
+
+def events(rows, cutoff=CUTOFF):
+    """rows: (userId, days before the cutoff, page, sessionId)"""
+    df = pd.DataFrame(rows, columns=["userId", "ago", "page", "sessionId"])
+    df["time"] = cutoff - pd.to_timedelta(df.pop("ago"), unit="D")
+    for col, value in [("gender", "M"), ("userAgent", "x"), ("length", 1.0), ("level", "free"),
+                       ("artist", "a"), ("status", 200)]:
+        df[col] = value
+    df["registration"] = pd.Timestamp("2018-09-01")
+    return df
+
+
+def test_no_cap_and_a_huge_cap_give_identical_features(project):
+    ev = load_events("train")
+    pd.testing.assert_frame_equal(build_features(ev, CUTOFF, ALL_BLOCKS, cap_days=10_000),
+                                  build_features(ev, CUTOFF, ALL_BLOCKS))
+
+
+def test_cap_ignores_activity_before_the_window_but_keeps_every_user(project):
+    ev = load_events("train")
+    cap = 10
+    before = ev["time"] <= CUTOFF - pd.Timedelta(days=cap)
+    corrupted = ev.copy()
+    old = before & (ev["page"] != C.CHURN_PAGE)  # eligibility still uses the full history
+    corrupted["page"] = corrupted["page"].astype(object)
+    corrupted.loc[old, "page"] = "Thumbs Down"
+    corrupted.loc[old, "length"] = 1e9
+    expected = build_features(ev, CUTOFF, ALL_BLOCKS, cap_days=cap)
+    pd.testing.assert_frame_equal(build_features(corrupted, CUTOFF, ALL_BLOCKS, cap_days=cap), expected,
+                                  check_categorical=False)
+    assert expected.index.equals(build_features(ev, CUTOFF, ["profile"]).index)
+
+
+def test_user_silent_in_the_capped_window_keeps_a_row_with_static_features():
+    ev = events([(1, 25, "NextSong", 1), (2, 3, "NextSong", 2)])
+    out = build_features(ev, CUTOFF, ["profile", "history_rates", "window_20d", "last_moments"], cap_days=20)
+    assert out.index.tolist() == [1, 2]
+    assert out.loc[1, "gender"] == "M" and out.loc[1, "tenure_days"] == pytest.approx((CUTOFF - pd.Timestamp("2018-09-01")).days)
+    assert np.isnan(out.loc[1, "days_since_last_seen"]) and np.isnan(out.loc[1, "last_sess_events"])
+    assert out.loc[1, "events_20d"] == 0
+    assert out.loc[2, "days_since_last_seen"] == pytest.approx(3)
+
+
+def test_last_moments_match_a_hand_computed_example():
+    ev = events([
+        (1, 5.0, "NextSong", 1),
+        (1, 4.0, "Thumbs Down", 1),  # older session
+        (1, 2.0, "NextSong", 2),  # last session: 2 days ago, 60 minutes long
+        (1, 2.0 - 30 / 1440, "Roll Advert", 2),
+        (1, 2.0 - 45 / 1440, "Settings", 2),
+        (1, 2.0 - 60 / 1440, "NextSong", 2),
+        (2, 1.0, "NextSong", 3),
+    ])
+    out = build_features(ev, CUTOFF, ["last_moments"])
+    u = out.loc[1]
+    assert u["last_sess_events"] == 4 and u["last_sess_songs"] == 2
+    assert u["last_sess_min"] == pytest.approx(60)
+    assert u["last_sess_ads"] == 1 and u["last_sess_thumbs_down"] == 0
+    assert u["last_sess_friction"] == 2 and u["last_sess_friction_share"] == pytest.approx(0.5)
+    assert u["last_sess_vs_avg_min"] == pytest.approx(60 / ((24 * 60 + 60) / 2 + 1))
+    assert u["last20_share_nextsong"] == pytest.approx(3 / 6)
+    assert u["last20_span_hr"] == pytest.approx((5.0 - (2.0 - 60 / 1440)) * 24)
+    # last 3 events: Roll Advert, Settings, NextSong
+    assert (u["last3_roll_advert"], u["last3_settings"], u["last3_thumbs_down"]) == (1, 1, 0)
+    assert u["last3_triggers"] == 2
+    assert out.loc[2, "last_sess_events"] == 1 and out.loc[2, "last_sess_min"] == 0
+
+
+def test_last_events_ties_follow_file_order():
+    ev = events([(1, 1.0, "NextSong", 1), (1, 1.0, "Thumbs Down", 1), (1, 1.0, "Downgrade", 1)])
+    out = build_features(ev.iloc[::-1].reset_index(drop=True), CUTOFF, ["last_moments"])
+    assert out.loc[1, "last3_triggers"] == 2  # same timestamps: order inside the block doesn't matter
+
+
+@pytest.mark.parametrize("cap", [0, -5, 2.5, True, "30"])
+def test_bad_history_cap_is_refused(tmp_path, cap):
+    cfg = yaml.safe_load((C.ROOT / "configs" / "s4_lean_bag5_more_cutoffs.yaml").read_text())
+    path = tmp_path / "c.yaml"
+    path.write_text(yaml.safe_dump({**cfg, "history_cap_days": cap}))
+    with pytest.raises(ValueError, match="history_cap_days"):
+        load_config(path)
+
+
+def test_history_cap_is_part_of_the_cache_name(project):
+    from src.matrix import feature_matrices
+    feature_matrices("train", ["2018-10-21"], ["profile"], "t", labels=True)
+    feature_matrices("train", ["2018-10-21"], ["profile"], "t", labels=True, cap_days=15)
+    names = sorted(p.name for p in C.PROCESSED.glob("*.parquet"))
+    assert len(names) == 2 and sum("__cap15__" in n for n in names) == 1

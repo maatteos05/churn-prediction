@@ -12,29 +12,41 @@ from src import config as C
 
 
 class Context:
-    def __init__(self, events: pd.DataFrame, cutoff):
+    """`cap_days` (history cap): activity features only see events in (cutoff - cap_days, cutoff], so
+    every snapshot with at least that much history, and test, has the same history length. Eligibility
+    (no cancellation by the cutoff) and constant attributes (gender, registration, userAgent) still use
+    the full history, so no user loses their row. Users with no event in the capped window get NaN for
+    activity-based features."""
+
+    def __init__(self, events: pd.DataFrame, cutoff, cap_days=None):
         self.cutoff = pd.Timestamp(cutoff)
         obs = events.loc[events["time"] <= self.cutoff]
         churned = obs.loc[obs["page"] == C.CHURN_PAGE, "userId"].unique()
         if len(churned):
             obs = obs.loc[~obs["userId"].isin(churned)]
+        self.full = obs
+        self.cap_days = cap_days
+        if cap_days is not None:
+            obs = obs.loc[obs["time"] > self.cutoff - pd.Timedelta(days=cap_days)]
         self.obs = obs
         self._windows = {}
         self._pages = {}
 
     @cached_property
+    def users(self) -> pd.Index:
+        return pd.Index(np.sort(self.full["userId"].unique()), name="userId")
+
+    @cached_property
     def base(self) -> pd.DataFrame:
-        base = self.obs.groupby("userId").agg(
-            gender=("gender", "first"), registration=("registration", "first"),
-            userAgent=("userAgent", "first"), first_seen=("time", "min"), last_seen=("time", "max"),
+        static = self.full.groupby("userId").agg(
+            gender=("gender", "first"), registration=("registration", "first"), userAgent=("userAgent", "first"),
+        )
+        activity = self.obs.groupby("userId").agg(
+            first_seen=("time", "min"), last_seen=("time", "max"),
             events=("page", "size"), sessions=("sessionId", "nunique"), listen_sec=("length", "sum"),
         )
-        base["active_days"] = self.obs["time"].dt.floor("D").groupby(self.obs["userId"]).nunique()
-        return base
-
-    @property
-    def users(self) -> pd.Index:
-        return self.base.index
+        activity["active_days"] = self.obs["time"].dt.floor("D").groupby(self.obs["userId"]).nunique()
+        return static.join(activity).reindex(self.users)
 
     @cached_property
     def last_state(self) -> pd.DataFrame:
@@ -43,6 +55,7 @@ class Context:
             .sort_values("time", kind="stable")  # ties keep file order, which is chronological per user
             .drop_duplicates("userId", keep="last")
             .set_index("userId")
+            .reindex(self.users)
         )
 
     def days_since(self, times: pd.Series) -> pd.Series:

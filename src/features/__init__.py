@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.features import (
-    event_recency, exposure_risk, history_rates, listening, plan_switches, profile, short_windows, trends, window_20d,
+    event_recency, exposure_risk, history_rates, last_moments, listening, plan_switches, profile, short_windows, trends, window_20d,
 )
 from src.features.context import Context
 
@@ -16,12 +16,13 @@ BLOCKS = {
     "trends": trends.build,
     "exposure_risk": exposure_risk.build,
     "listening": listening.build,
+    "last_moments": last_moments.build,
 }
 
 
-def build_features(events: pd.DataFrame, cutoff, blocks) -> pd.DataFrame:
-    """One row per eligible user, indexed by integer userId."""
-    ctx = Context(events, cutoff)
+def build_features(events: pd.DataFrame, cutoff, blocks, cap_days=None) -> pd.DataFrame:
+    """One row per eligible user, indexed by integer userId. `cap_days`: history cap (see Context)."""
+    ctx = Context(events, cutoff, cap_days)
     out = pd.concat([BLOCKS[b](ctx) for b in blocks], axis=1)
     if not out.columns.is_unique:
         raise ValueError(f"duplicate features: {list(out.columns[out.columns.duplicated()])}")

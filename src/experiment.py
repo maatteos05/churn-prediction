@@ -53,7 +53,7 @@ def run_experiment(cfg: dict, tag: str = None) -> str:
     row = {
         "tag": tag, "created": datetime.now().isoformat(timespec="seconds"), "git_commit": commit,
         "model": cfg["model"], "feature_set": cfg["feature_set"], "blocks": "+".join(cfg["blocks"]),
-        "n_features": len(feature_columns(train)), "cutoffs": "+".join(cfg["cutoffs"]), "seed": cfg["seed"],
+        "n_features": len(feature_columns(train)), "cutoffs": "+".join(cfg["cutoffs"]), "history_cap_days": cfg.get("history_cap_days"), "seed": cfg["seed"],
         "split_seeds": "+".join(map(str, cfg["split_seeds"])), "n_bags": cfg.get("n_bags", 1),
         "seconds": round(time.time() - start),
     }

@@ -40,8 +40,9 @@ def load_config(path) -> dict:
         raise ValueError(f"{path}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
     if cfg.get("stayers", "all") not in STAYERS:
         raise ValueError(f"{path}: stayers must be one of {STAYERS}")
-    if cfg.get("history_cap_days") is not None:
-        raise NotImplementedError("history_cap_days is reserved for the history-length experiments")
+    cap = cfg.get("history_cap_days")
+    if cap is not None and (not isinstance(cap, int) or isinstance(cap, bool) or cap < 1):
+        raise ValueError(f"{path}: history_cap_days must be a positive integer (days)")
     # {"2018-11-10": 1.0} -> cutoff: sample weight
     cfg["cutoffs"] = {str(pd.Timestamp(k).date()): float(v) for k, v in cfg["cutoffs"].items()}
     cfg["blocks"] = resolve_blocks(cfg["feature_set"], cfg.get("add_blocks"), cfg.get("drop_blocks"))

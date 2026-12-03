@@ -24,7 +24,7 @@ def _cache_key(split, blocks) -> str:
     return h.hexdigest()[:12]
 
 
-def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -> dict:
+def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool, cap_days=None) -> dict:
     """{cutoff: matrix}. One cached file per cutoff, so any schedule can reuse them.
 
     Raw events are loaded once, and only if at least one cutoff is missing from the cache.
@@ -32,13 +32,13 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -
     C.PROCESSED.mkdir(parents=True, exist_ok=True)
     key, events, churn, out = _cache_key(split, blocks), None, None, {}
     for cutoff in cutoffs:
-        tag = "labeled" if labels else "unlabeled"
+        tag = ("labeled" if labels else "unlabeled") + ("" if cap_days is None else f"__cap{cap_days}")
         path = C.PROCESSED / f"{set_name}__{split}__{cutoff}__{tag}__{key}.parquet"
         if not path.exists():
             if events is None:
                 events = load_events(split)
                 churn = churn_times(events)
-            m = build_features(events, cutoff, blocks)
+            m = build_features(events, cutoff, blocks, cap_days)
             if labels:
                 end = pd.Timestamp(cutoff) + pd.Timedelta(days=C.HORIZON_DAYS)
                 if end > C.TEST_CUTOFF:
@@ -57,12 +57,13 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool) -
 def load_dataset(cfg: dict):
     """Stacked train snapshots and the Nov-20 test matrix, with shared category levels."""
     name = cfg["feature_set"]
-    snaps = feature_matrices("train", list(cfg["cutoffs"]), cfg["blocks"], name, labels=True)
+    cap = cfg.get("history_cap_days")
+    snaps = feature_matrices("train", list(cfg["cutoffs"]), cfg["blocks"], name, labels=True, cap_days=cap)
     frames = [m.assign(cutoff=pd.Timestamp(c), weight=cfg["cutoffs"][c]) for c, m in snaps.items()]
     train = pd.concat(frames, ignore_index=True)
     train = train[is_real_user(train["userId"])].reset_index(drop=True)
     day = str(C.TEST_CUTOFF.date())
-    test = feature_matrices("test", [day], cfg["blocks"], name, labels=False)[day]
+    test = feature_matrices("test", [day], cfg["blocks"], name, labels=False, cap_days=cap)[day]
     for col in [c for c in C.CATEGORICALS if c in train]:
         levels = sorted(set(train[col].dropna()) | set(test[col].dropna()))
         train[col] = pd.Categorical(train[col], categories=levels)
@@ -76,7 +77,8 @@ def load_train_at_test_cutoff(cfg: dict, like: pd.DataFrame) -> pd.DataFrame:
     Same dates and history length as test. Never train on it: its labels are unknown.
     """
     day = str(C.TEST_CUTOFF.date())
-    out = feature_matrices("train", [day], cfg["blocks"], cfg["feature_set"], labels=False)[day]
+    out = feature_matrices("train", [day], cfg["blocks"], cfg["feature_set"], labels=False,
+                           cap_days=cfg.get("history_cap_days"))[day]
     out = out[is_real_user(out["userId"])].reset_index(drop=True)
     for col in like.select_dtypes("category"):
         out[col] = pd.Categorical(out[col], categories=like[col].cat.categories)
