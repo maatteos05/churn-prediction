@@ -131,7 +131,7 @@ versions:
   - {tag: s28_r2_lr01, tier: screen, idea: "Shallow + rhythm + rhythm2, lr 0.01", base: s20_sh_rhythm2}
   # --- round 13 (full tier, rhythm2 + Oct 6) ---
   # --- round 17: hyperparameter tuning around shallow + rhythm + rhythm2 (cluster screens; vs s20_sh_rhythm2) ---
-  - {tag: s29_r2_col05, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.5", base: s20_sh_rhythm2}
+  - {tag: s29_r2_col05, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.5", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
   - {tag: s29_r2_col09, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.9", base: s20_sh_rhythm2}
   - {tag: s29_r2_lambda20, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_lambda=20.0", base: s20_sh_rhythm2}
   - {tag: s29_r2_alpha0, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_alpha=0.0", base: s20_sh_rhythm2}

@@ -163,7 +163,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 103 | `s28_r2_leaves10` | screen | Shallow + rhythm + rhythm2, 10 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
-| 106 | `s29_r2_col05` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.5 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 106 | `s29_r2_col05` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.5 | 0.7631 / 0.7012 | 0.7506 / 0.6838 | -0.0012 (4/15); -0.0017 (6/15); -0.0004 (5/15); -0.0014 (7/15) | s20_sh_rhythm2 | 44.7% | [versions/s29_r2_col05_raw.csv](../submissions/versions/s29_r2_col05_raw.csv) |  | screen failed (0/4) |
 | 107 | `s29_r2_col09` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.9 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 108 | `s29_r2_lambda20` | screen | Shallow + rhythm + rhythm2, reg_lambda=20.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 109 | `s29_r2_alpha0` | screen | Shallow + rhythm + rhythm2, reg_alpha=0.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
