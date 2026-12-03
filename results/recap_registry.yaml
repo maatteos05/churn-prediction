@@ -37,22 +37,22 @@ versions:
   - {tag: s12_blend_shallow_xgb, tier: screen, idea: "Equal blend of the 7-leaf LightGBM + XGBoost screens", base: s9_screen_ref, verdict: "screen PASSED (4/4) but no better than 7-leaf LightGBM alone"}
   - {tag: s12_blend_lgb_xgb, tier: screen, idea: "Equal blend of LightGBM + XGBoost screens (KKBox winner's final ensemble)", base: s9_screen_ref, verdict: "screen PASSED (3/4) but no better than XGBoost alone"}
   # --- hyperparameter search 1 (cluster screens; vs s9_screen_ref) ---
-  - {tag: s13_hp01, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.55, subsample=0.7, reg_lambda=1.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp02, tier: screen, idea: "LightGBM num_leaves=3, min_child_samples=30, learning_rate=0.03, colsample_bytree=0.7, subsample=0.9, reg_lambda=15.0, reg_alpha=1.0", base: s9_screen_ref}
+  - {tag: s13_hp01, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.55, subsample=0.7, reg_lambda=1.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp02, tier: screen, idea: "LightGBM num_leaves=3, min_child_samples=30, learning_rate=0.03, colsample_bytree=0.7, subsample=0.9, reg_lambda=15.0, reg_alpha=1.0", base: s9_screen_ref, verdict: "screen failed (2/4 up)"}
   - {tag: s13_hp03, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.7, subsample=0.8, reg_lambda=40.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp04, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.01, colsample_bytree=0.55, subsample=0.9, reg_lambda=15.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp05, tier: screen, idea: "LightGBM num_leaves=11, min_child_samples=150, learning_rate=0.03, colsample_bytree=0.4, subsample=0.7, reg_lambda=40.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp06, tier: screen, idea: "LightGBM num_leaves=7, min_child_samples=30, learning_rate=0.01, colsample_bytree=0.55, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s9_screen_ref}
+  - {tag: s13_hp04, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.01, colsample_bytree=0.55, subsample=0.9, reg_lambda=15.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp05, tier: screen, idea: "LightGBM num_leaves=11, min_child_samples=150, learning_rate=0.03, colsample_bytree=0.4, subsample=0.7, reg_lambda=40.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp06, tier: screen, idea: "LightGBM num_leaves=7, min_child_samples=30, learning_rate=0.01, colsample_bytree=0.55, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
   - {tag: s13_hp07, tier: screen, idea: "LightGBM num_leaves=3, min_child_samples=30, learning_rate=0.01, colsample_bytree=0.7, subsample=0.8, reg_lambda=15.0, reg_alpha=0.0", base: s9_screen_ref}
   - {tag: s13_hp08, tier: screen, idea: "LightGBM num_leaves=11, min_child_samples=300, learning_rate=0.02, colsample_bytree=0.55, subsample=0.9, reg_lambda=40.0, reg_alpha=3.0", base: s9_screen_ref}
-  - {tag: s13_hp09, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=150, learning_rate=0.03, colsample_bytree=0.7, subsample=0.9, reg_lambda=15.0, reg_alpha=3.0", base: s9_screen_ref}
+  - {tag: s13_hp09, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=150, learning_rate=0.03, colsample_bytree=0.7, subsample=0.9, reg_lambda=15.0, reg_alpha=3.0", base: s9_screen_ref, verdict: "screen passed"}
   - {tag: s13_hp10, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=300, learning_rate=0.01, colsample_bytree=0.7, subsample=0.9, reg_lambda=40.0, reg_alpha=1.0", base: s9_screen_ref}
-  - {tag: s13_hp11, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=60, learning_rate=0.02, colsample_bytree=0.55, subsample=0.9, reg_lambda=40.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp12, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.7, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s9_screen_ref}
+  - {tag: s13_hp11, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=60, learning_rate=0.02, colsample_bytree=0.55, subsample=0.9, reg_lambda=40.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp12, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.7, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
   - {tag: s13_hp13, tier: screen, idea: "LightGBM num_leaves=11, min_child_samples=150, learning_rate=0.02, colsample_bytree=0.55, subsample=0.9, reg_lambda=5.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp14, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=60, learning_rate=0.01, colsample_bytree=0.7, subsample=0.8, reg_lambda=1.0, reg_alpha=0.0", base: s9_screen_ref}
-  - {tag: s13_hp15, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=300, learning_rate=0.02, colsample_bytree=0.85, subsample=0.7, reg_lambda=1.0, reg_alpha=3.0", base: s9_screen_ref}
-  - {tag: s13_hp16, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=30, learning_rate=0.01, colsample_bytree=0.7, subsample=0.8, reg_lambda=15.0, reg_alpha=0.0", base: s9_screen_ref}
+  - {tag: s13_hp14, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=60, learning_rate=0.01, colsample_bytree=0.7, subsample=0.8, reg_lambda=1.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp15, tier: screen, idea: "LightGBM num_leaves=5, min_child_samples=300, learning_rate=0.02, colsample_bytree=0.85, subsample=0.7, reg_lambda=1.0, reg_alpha=3.0", base: s9_screen_ref, verdict: "screen passed"}
+  - {tag: s13_hp16, tier: screen, idea: "LightGBM num_leaves=15, min_child_samples=30, learning_rate=0.01, colsample_bytree=0.7, subsample=0.8, reg_lambda=15.0, reg_alpha=0.0", base: s9_screen_ref, verdict: "screen passed"}
   - {tag: s13_xgb_d2, tier: screen, idea: "XGBoost max_depth=2", base: s9_screen_ref}
   - {tag: s13_xgb_d3, tier: screen, idea: "XGBoost max_depth=3", base: s9_screen_ref}
   - {tag: s13_xgb_d4, tier: screen, idea: "XGBoost max_depth=4", base: s9_screen_ref}
@@ -62,6 +62,13 @@ versions:
   - {tag: s14_weights_steep, tier: screen, idea: "Steeper snapshot weights: 0.3 (Oct 11) to 1.0 (Nov 10).", base: s9_screen_ref}
   - {tag: s14_linear_tree, tier: screen, idea: "LightGBM linear trees (a linear model in each leaf), 7 leaves.", base: s9_screen_ref}
   - {tag: s14_path_smooth, tier: screen, idea: "LightGBM path_smooth 20 (leaf values shrunk toward their parent).", base: s9_screen_ref}
+  # --- round 5: passers on top of shallow trees (screens; vs s10_shallow) ---
+  - {tag: s15_sh_rhythm, tier: screen, idea: "Shallow (7 leaves) + rhythm block", base: s10_shallow}
+  - {tag: s15_sh_decayed, tier: screen, idea: "Shallow + decayed counts", base: s10_shallow}
+  - {tag: s15_sh_drop_drift, tier: screen, idea: "Shallow without full_span_vs_obs_ratio and tenure_days", base: s10_shallow}
+  - {tag: s15_sh_extra_trees, tier: screen, idea: "Shallow + extra_trees", base: s10_shallow}
+  - {tag: s15_sh_combo, tier: screen, idea: "Shallow + rhythm + decayed + drop drift + extra_trees", base: s10_shallow}
+  - {tag: s15_sh_oct6, tier: screen, idea: "Shallow + Oct 6 snapshot", base: s10_shallow}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
