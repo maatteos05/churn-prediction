@@ -158,7 +158,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 98 | `s26_full_lin_rhythm2_oct6` | full | Linear trees + rhythm + rhythm2 + Oct 6 | running / not run | | | s19_full_lin_rhythm_oct6 | |  |  | cancelled (cluster load cap; low priority) |
 | 99 | `s26_full_hp13_rhythm2_oct6` | full | 11 leaves + rhythm + rhythm2 + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 100 | `s27_blend_shallow_rhythm` | full | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7638 / 0.7023 | 0.7510 / 0.6836 | -0.0005 (6/30); -0.0020 (14/30); -0.0012 (3/30); -0.0004 (15/30) | s24_full_sh_rhythm2 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 | public LB 0.70412 (2nd best); 24 users differ from s18 -> safest hedge |
-| 101 | `s28_r2_self_trend` | screen | Shallow + rhythm + rhythm2 + self_trend | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 101 | `s28_r2_self_trend` | screen | Shallow + rhythm + rhythm2 + self_trend | 0.7634 / 0.7026 | 0.7478 / 0.6827 | -0.0008 (6/15); -0.0003 (5/15); -0.0031 (5/15); -0.0026 (5/15) | s20_sh_rhythm2 | 44.7% | [versions/s28_r2_self_trend_raw.csv](../submissions/versions/s28_r2_self_trend_raw.csv) |  | screen failed (0/4: page-mix trends add noise) |
 | 102 | `s28_r2_leaves5` | screen | Shallow + rhythm + rhythm2, 5 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 103 | `s28_r2_leaves10` | screen | Shallow + rhythm + rhythm2, 10 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
