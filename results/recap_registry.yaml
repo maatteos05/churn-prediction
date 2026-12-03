@@ -172,6 +172,9 @@ versions:
   - {tag: s35_r2_col100, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 1.0", base: s29_r2_col09}
   # --- round 23: blend of the two best LB models ---
   - {tag: s36_blend_col09_s18, tier: full, idea: "Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm", base: s31_full_r2_col09, verdict: "offline slightly below s31 alone (Nov-10 AUC 0.7643 vs 0.7648); LB untested"}
+  # --- round 24: on top of colsample 0.9 (laptop screens; vs s29_r2_col09) ---
+  - {tag: s37_c9_rhythm2b, tier: screen, idea: "colsample 0.9 + rhythm2b (last 5 sessions / 14 days trends)", base: s29_r2_col09}
+  - {tag: s37_c9_bynode08, tier: screen, idea: "colsample 0.9 + feature_fraction_bynode 0.8", base: s29_r2_col09}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

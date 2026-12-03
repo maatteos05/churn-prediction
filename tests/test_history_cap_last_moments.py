@@ -212,3 +212,14 @@ def test_rhythm3_matches_a_hand_computed_example():
     assert u["hour_regularity"] == pytest.approx(1.0)  # every session starts at the same clock time
     assert u["last_start_hour_dev"] == pytest.approx(0.0, abs=1e-9)
     assert np.isnan(out.loc[2, "absence_gap_pct"]) and np.isnan(out.loc[2, "hour_regularity"])
+
+
+def test_rhythm2b_matches_a_hand_computed_example():
+    # user 1: 7 one-event sessions, days ago 30, 25, 20, 15, 10, 5, 1 -> gaps 120 h x5, then 96 h
+    rows = [(1, d, "NextSong", i) for i, d in enumerate([30.0, 25.0, 20.0, 15.0, 10.0, 5.0, 1.0], 1)] + [(2, 1.0, "Home", 9)]
+    out = build_features(events(rows), CUTOFF, ["rhythm2b"])
+    u = out.loc[1]
+    assert u["gap_last5_vs_mean"] == pytest.approx(((120 * 4 + 96) / 5) / ((120 * 5 + 96) / 6 + 1))
+    assert u["songs_last5_vs_mean"] == pytest.approx(1 / 2)
+    assert u["active_days_14d_vs_usual"] == pytest.approx((3 / 14) / (7 / 30 + 0.05))  # 10, 5, 1 days ago
+    assert np.isnan(out.loc[2, "gap_last5_vs_mean"])
