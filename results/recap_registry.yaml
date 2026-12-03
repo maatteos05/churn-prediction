@@ -142,7 +142,7 @@ versions:
   - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2, verdict: "screen failed (1/4); public LB 0.69650 -> dropped"}
   - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2, verdict: "screen failed (0/4); public LB 0.69603 -> dropped"}
   # --- round 19: full tier of the col09 LB leader ---
-  - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2, verdict: "full: PASSED robust vs final; vs s24_full_sh_rhythm2 essentially equal (Nov-10 AUC +0.0005, others -0.0002..-0.0007); best Nov-10 AUC of all full-tier models (0.7648)"}
+  - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2, verdict: "full: PASSED robust vs final; best Nov-10 AUC (0.7648); BEST PUBLIC LB 0.70904 (user, Dec 3) -> leading final candidate"}
   # --- round 19: random search of 16 settings around shallow + rhythm + rhythm2 (screens; vs s20_sh_rhythm2) ---
   - {tag: s32_rs01, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=30, learning_rate=0.01, colsample=0.9, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s20_sh_rhythm2, verdict: "screen failed"}
   - {tag: s32_rs02, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=60, learning_rate=0.02, colsample=1.0, subsample=1.0, reg_lambda=10.0, reg_alpha=2.0", base: s20_sh_rhythm2, verdict: "screen failed"}
@@ -165,6 +165,11 @@ versions:
   - {tag: s33_r3_no_rhythm, tier: screen, idea: "Shallow + rhythm2 + rhythm3 (no rhythm)", base: s20_sh_rhythm2, verdict: "screen failed (1/4): rhythm3 does not replace rhythm"}
   # --- round 21: test-selection hypothesis on the LB leader ---
   - {tag: s34_full_sh_rhythm_active, tier: full, idea: "s18 trained on churners + active stayers only", base: s18_full_sh_rhythm}
+  # --- round 22: column sampling around 0.9 (laptop screens; vs s29_r2_col09) ---
+  - {tag: s35_r2_col080, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 80", base: s29_r2_col09}
+  - {tag: s35_r2_col085, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 85", base: s29_r2_col09}
+  - {tag: s35_r2_col095, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 95", base: s29_r2_col09}
+  - {tag: s35_r2_col100, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 1.0", base: s29_r2_col09}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
