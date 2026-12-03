@@ -204,6 +204,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 130 | `s32_rs16` | screen | rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=1.0, subsample=0.8, reg_lambda=1.0, reg_alpha=2.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 131 | `s33_r2_rhythm3` | screen | Shallow + rhythm + rhythm2 + rhythm3 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 132 | `s33_r3_no_rhythm` | screen | Shallow + rhythm2 + rhythm3 (no rhythm) | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 133 | `s34_full_sh_rhythm_active` | full | s18 trained on churners + active stayers only | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
 
 ## Notes
 
