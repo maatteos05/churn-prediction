@@ -231,3 +231,14 @@ def test_rhythm2c_uses_the_longer_window():
     assert list(out.columns) == ["sess_dur_last10_vs_mean", "songs_last10_vs_mean", "gap_last10_vs_mean", "active_days_21d_vs_usual"]
     assert np.isnan(out.loc[1, "gap_last10_vs_mean"])  # 6 gaps < 11 needed
     assert out.loc[1, "active_days_21d_vs_usual"] == pytest.approx((5 / 21) / (7 / 30 + 0.05))  # 20, 15, 10, 5, 1 days ago
+
+
+def test_rhythm4_matches_a_hand_computed_example():
+    # user 1 active on days 10, 9, 8 (streak 3), 5 (streak 1), 2, 1 (streak 2, current) before the cutoff
+    rows = [(1, d + 0.5, "NextSong", i) for i, d in enumerate([10, 9, 8, 5, 2, 1], 1)] + [(2, 1.0, "NextSong", 9)]
+    out = build_features(events(rows), CUTOFF, ["rhythm4"])
+    u = out.loc[1]
+    assert u["current_streak_days"] == 2 and u["mean_streak_days"] == pytest.approx(2.0)
+    assert u["streak_vs_mean"] == pytest.approx(1.0)
+    assert np.isnan(u["pace_last3_vs_mean"])  # one-event sessions have no session time
+    assert out.loc[2, "current_streak_days"] == 1

@@ -229,7 +229,8 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 151 | `s44_r2b_patience200` | screen | colsample 0.9 + rhythm2b, early-stopping patience 200 | 0.7650 / 0.7050 | 0.7510 / 0.6860 | -0.0002 (1/15); -0.0009 (3/15); -0.0000 (2/15); -0.0001 (2/15) | s37_c9_rhythm2b | 45.1% | [versions/s44_r2b_patience200_raw.csv](../submissions/versions/s44_r2b_patience200_raw.csv) |  | screen failed (0/4, all ~0): round choice is not a noise source |
 | 152 | `s44_r2b_patience400` | screen | colsample 0.9 + rhythm2b, early-stopping patience 400 | 0.7650 / 0.7050 | 0.7510 / 0.6860 | -0.0002 (1/15); -0.0009 (3/15); -0.0000 (2/15); -0.0001 (2/15) | s37_c9_rhythm2b | 45.1% | [versions/s44_r2b_patience400_raw.csv](../submissions/versions/s44_r2b_patience400_raw.csv) |  | screen failed (0/4, identical to patience 200) |
 | 153 | `s45_r2b_extra_trees` | screen | colsample 0.9 + rhythm2b + extra_trees | 0.7630 / 0.7004 | 0.7516 / 0.6838 | -0.0022 (2/15); -0.0056 (5/15); +0.0006 (7/15); -0.0023 (7/15) | s37_c9_rhythm2b | 45.5% |  |  | screen failed (1/4; Nov-10 AUC -0.0022) |
-| 154 | `s45_xgb_d3_r2b` | screen | XGBoost depth 3 on the rhythm2b features | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 154 | `s45_xgb_d3_r2b` | screen | XGBoost depth 3 on the rhythm2b features | 0.7630 / 0.7044 | 0.7484 / 0.6815 | -0.0021 (6/15); -0.0015 (8/15); -0.0026 (4/15); -0.0046 (3/15) | s37_c9_rhythm2b | 46.5% |  |  | screen failed (0/4) |
+| 155 | `s46_r2b_rhythm4` | screen | colsample 0.9 + rhythm2b + rhythm4 (streaks, pace) | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 
 ## Notes
 
