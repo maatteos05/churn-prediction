@@ -108,3 +108,4 @@ versions/s29_r2_lambda20_raw.csv,s29_r2_lambda20,0.7637 ± 0.0159,0.7047 ± 0.01
 versions/s29_r2_mcs30_raw.csv,s29_r2_mcs30,0.7644 ± 0.0155,0.7030 ± 0.0151,0.4468,0.70593
 versions/s30_r2_rank_all_raw.csv,s30_r2_rank_all,0.7616 ± 0.0151,0.7004 ± 0.0131,0.3758,0.69650
 versions/s30_r2_rank_drift_raw.csv,s30_r2_rank_drift,0.7626 ± 0.0150,0.7019 ± 0.0127,0.4444,0.69603
+versions/s29_r2_sub10_raw.csv,s29_r2_sub10,0.7645 ± 0.0155,0.7031 ± 0.0137,0.4437,
