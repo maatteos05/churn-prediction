@@ -169,7 +169,7 @@ versions:
   - {tag: s35_r2_col080, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 80", base: s29_r2_col09, verdict: "screen failed vs col 0.9 (1/4)"}
   - {tag: s35_r2_col085, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 85", base: s29_r2_col09, verdict: "screen failed vs col 0.9 (2/4)"}
   - {tag: s35_r2_col095, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 95", base: s29_r2_col09, verdict: "screen PASSED vs col 0.9 (4/4, tiny gains) -> full tier s39_full_r2_col095"}
-  - {tag: s35_r2_col100, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 1.0", base: s29_r2_col09}
+  - {tag: s35_r2_col100, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 1.0", base: s29_r2_col09, verdict: "screen failed (2/4) but best Nov-10 of the colsample screens (AUC +0.0007, 12/15; BalAcc +0.0050); Oct-31 down"}
   # --- round 23: blend of the two best LB models ---
   - {tag: s36_blend_col09_s18, tier: full, idea: "Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm", base: s31_full_r2_col09, verdict: "offline slightly below s31 alone; public LB 0.70413 (below s31 0.70904)"}
   # --- round 24: on top of colsample 0.9 (laptop screens; vs s29_r2_col09) ---
