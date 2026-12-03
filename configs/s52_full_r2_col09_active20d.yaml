@@ -1,0 +1,41 @@
+name: s52_full_r2_col09_active20d
+feature_set: v3
+drop_blocks:
+- short_windows
+- trends
+- event_recency
+- plan_switches
+cutoffs:
+  '2018-10-11': 0.6
+  '2018-10-16': 0.6
+  '2018-10-21': 0.6
+  '2018-10-26': 0.7
+  '2018-10-31': 0.8
+  '2018-11-05': 0.9
+  '2018-11-10': 1.0
+model: lgbm
+params:
+  learning_rate: 0.02
+  num_leaves: 7
+  min_child_samples: 60
+  colsample_bytree: 0.9
+  subsample: 0.8
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+seed: 42
+split_seeds:
+- 42
+- 142
+- 242
+- 342
+- 442
+- 542
+n_splits: 5
+n_bags: 5
+notes: 's31_full_r2_col09 (best LB 0.70904) trained only on rows with >= 1 session
+  in the last 20 days. The filter improved Nov-10 offline on rhythm2b and on the LB
+  (s48 0.70856 vs s40 0.70508). Read: Nov-10 changes vs s31 (Oct-31 cannot move).'
+add_blocks:
+- rhythm
+- rhythm2
+min_sessions_20d: 1
