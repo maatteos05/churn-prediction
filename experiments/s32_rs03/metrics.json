@@ -1,0 +1,113 @@
+{
+  "forward": {
+    "auc_mean": 0.7636558932991873,
+    "auc_std": 0.01563480368468021,
+    "balacc_nested_mean": 0.6975550811957877,
+    "balacc_nested_std": 0.011169803656720063,
+    "flagged_nested_mean": 0.29627178615555133,
+    "flagged_nested_std": 0.033439665091508496,
+    "balacc_prior_mean": 0.7020159692409091,
+    "balacc_prior_std": 0.010149922581477273,
+    "flagged_prior_mean": 0.31640081660077385,
+    "flagged_prior_std": 0.010690546520613868,
+    "auc_pooled": 0.762689075826854,
+    "ap_pooled": 0.15160656723906715,
+    "threshold_pooled": 0.054829217400254614,
+    "plateau_flagged_min": 0.28096360303744433,
+    "plateau_flagged_max": 0.33067120537662564,
+    "n": 15276,
+    "n_pos": 663,
+    "best_iterations": [
+      [
+        196,
+        333,
+        351,
+        406,
+        272
+      ],
+      [
+        182,
+        166,
+        364,
+        228,
+        353
+      ],
+      [
+        246,
+        117,
+        183,
+        403,
+        291
+      ]
+    ]
+  },
+  "forward_oct31": {
+    "auc_mean": 0.7483626610677804,
+    "auc_std": 0.018383250611904482,
+    "balacc_nested_mean": 0.6765235701512561,
+    "balacc_nested_std": 0.01872604734025432,
+    "flagged_nested_mean": 0.3065386778806391,
+    "flagged_nested_std": 0.06765012485756149,
+    "balacc_prior_mean": 0.6782713593485269,
+    "balacc_prior_std": 0.019124455076084516,
+    "flagged_prior_mean": 0.33482602752178986,
+    "flagged_prior_std": 0.013885704703954543,
+    "auc_pooled": 0.7477172168122346,
+    "ap_pooled": 0.15923227544897797,
+    "threshold_pooled": 0.05525545653560953,
+    "plateau_flagged_min": 0.3092294483794806,
+    "plateau_flagged_max": 0.36557201116119337,
+    "n": 15530,
+    "n_pos": 789,
+    "best_iterations": [
+      [
+        160,
+        194,
+        259,
+        122,
+        126
+      ],
+      [
+        118,
+        268,
+        162,
+        111,
+        195
+      ],
+      [
+        161,
+        270,
+        62,
+        120,
+        185
+      ]
+    ]
+  },
+  "stacked": {
+    "auc_mean": 0.7652640789453772,
+    "auc_std": 0.012354333115800467,
+    "balacc_nested_mean": 0.7012251840824807,
+    "balacc_nested_std": 0.00960083243039322,
+    "flagged_nested_mean": 0.2600889085156258,
+    "flagged_nested_std": 0.03276998646127191,
+    "auc_pooled": 0.7650547524833515,
+    "ap_pooled": 0.15643171376503137,
+    "threshold_pooled": 0.06042259368685363,
+    "plateau_flagged_min": 0.23317622414244565,
+    "plateau_flagged_max": 0.25818277035873266,
+    "n": 15276,
+    "n_pos": 663,
+    "best_iterations": [
+      247,
+      233,
+      305,
+      310,
+      296
+    ]
+  },
+  "final": {
+    "train_rate": 0.05008906179829143,
+    "test_flagged_prior": 0.45401308990699274,
+    "best_iteration": 234
+  }
+}
