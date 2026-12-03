@@ -221,7 +221,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 143 | `s39_full_r2_col095` | full | Shallow + rhythm + rhythm2, colsample 0.95 | running / not run | | | s31_full_r2_col09 | |  |  | pending |
 | 144 | `s40_full_c9_rhythm2b` | full | colsample 0.9 + rhythm + rhythm2 + rhythm2b | running / not run | | | s31_full_r2_col09 | |  |  | pending |
 | 145 | `s41_r2b_col095` | screen | colsample 0.9 + rhythm2b, colsample_bytree=0.95 | 0.7648 / 0.7038 | 0.7504 / 0.6834 | -0.0004 (5/15); -0.0021 (5/15); -0.0006 (5/15); -0.0027 (3/15) | s37_c9_rhythm2b | 45.2% |  |  | screen failed vs rhythm2b col 0.9 (0/4) |
-| 146 | `s41_r2b_col100` | screen | colsample 0.9 + rhythm2b, colsample_bytree=1.0 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 146 | `s41_r2b_col100` | screen | colsample 0.9 + rhythm2b, colsample_bytree=1.0 | 0.7649 / 0.7046 | 0.7501 / 0.6834 | -0.0002 (6/15); -0.0013 (6/15); -0.0009 (5/15); -0.0027 (8/15) | s37_c9_rhythm2b | 44.7% |  |  | screen failed vs rhythm2b col 0.9 (0/4) |
 | 147 | `s41_r2b_leaves6` | screen | colsample 0.9 + rhythm2b, num_leaves=6 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 148 | `s41_r2b_leaves8` | screen | colsample 0.9 + rhythm2b, num_leaves=8 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 149 | `s42_c9_r2bc` | screen | colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days) | running / not run | | | s37_c9_rhythm2b | |  |  | pending |

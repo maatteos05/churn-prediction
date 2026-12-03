@@ -183,7 +183,7 @@ versions:
   # --- round 27: rhythm2b at full tier + tuning around it ---
   - {tag: s40_full_c9_rhythm2b, tier: full, idea: "colsample 0.9 + rhythm + rhythm2 + rhythm2b", base: s31_full_r2_col09}
   - {tag: s41_r2b_col095, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=0.95", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
-  - {tag: s41_r2b_col100, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=1.0", base: s37_c9_rhythm2b}
+  - {tag: s41_r2b_col100, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=1.0", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
   - {tag: s41_r2b_leaves6, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=6", base: s37_c9_rhythm2b}
   - {tag: s41_r2b_leaves8, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=8", base: s37_c9_rhythm2b}
   # --- round 28: a third rhythm horizon (laptop screen; vs s37_c9_rhythm2b) ---
