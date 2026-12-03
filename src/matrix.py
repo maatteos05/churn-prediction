@@ -89,6 +89,7 @@ def load_dataset(cfg: dict):
         # these same weights, so it stays consistent with the model.
         n = train.groupby("userId")["userId"].transform("size")
         train["weight"] = train["weight"] / n * (len(train) / train["userId"].nunique())
+    train = apply_inactive_weight(train, cfg)
     day = str(C.TEST_CUTOFF.date())
     test = feature_matrices("test", [day], cfg["blocks"], name, labels=False, cap_days=cap)[day]
     train, test = drop_features(train, cfg), drop_features(test, cfg)
@@ -113,6 +114,16 @@ def load_train_at_test_cutoff(cfg: dict, like: pd.DataFrame) -> pd.DataFrame:
     for col in like.select_dtypes("category"):
         out[col] = pd.Categorical(out[col], categories=like[col].cat.categories)
     return out
+
+
+def apply_inactive_weight(train: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Optional (`inactive_weight`): multiply the weight of rows with no session in the 20 days before the
+    snapshot (pre-cutoff information only). The threshold uses these same weights, so it stays consistent."""
+    if cfg.get("inactive_weight") is None:
+        return train
+    train = train.copy()
+    train.loc[train["sessions_20d"] == 0, "weight"] *= float(cfg["inactive_weight"])
+    return train
 
 
 def rank_features(df: pd.DataFrame, cfg: dict, by=None) -> pd.DataFrame:

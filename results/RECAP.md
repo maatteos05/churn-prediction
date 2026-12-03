@@ -242,6 +242,8 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 160 | `s50_r2b_dense` | screen | colsample 0.9 + rhythm2b, 15 snapshots (two per 5 days) | 0.7652 / 0.7032 | 0.7541 / 0.6812 | +0.0000 (6/15); -0.0028 (6/15); +0.0031 (10/15); -0.0049 (4/15) | s37_c9_rhythm2b | 44.7% |  |  | screen failed (2/4: Oct-31 AUC +0.0031, both BalAcc down), same pattern as s17_sh_dense |
 | 161 | `s51_full_c9_rhythm2b_bag15` | full | colsample 0.9 + rhythm2b, 15 bags | running / not run | | | s40_full_c9_rhythm2b | |  |  | pending |
 | 162 | `s52_full_r2_col09_active20d` | full | s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days | running / not run | | | s31_full_r2_col09 | |  |  | pending |
+| 163 | `s53_r2b_inactive_w03` | screen | colsample 0.9 + rhythm2b, inactive rows weighted x0.3 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 164 | `s53_r2b_inactive_w01` | screen | colsample 0.9 + rhythm2b, inactive rows weighted x0.1 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 
 ## Notes
 

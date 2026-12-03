@@ -242,3 +242,11 @@ def test_rhythm4_matches_a_hand_computed_example():
     assert u["streak_vs_mean"] == pytest.approx(1.0)
     assert np.isnan(u["pace_last3_vs_mean"])  # one-event sessions have no session time
     assert out.loc[2, "current_streak_days"] == 1
+
+
+def test_inactive_weight_scales_only_inactive_rows():
+    from src.matrix import apply_inactive_weight
+    df = pd.DataFrame({"sessions_20d": [0, 3, 0, 1], "weight": [0.6, 0.6, 1.0, 1.0]})
+    out = apply_inactive_weight(df, {"inactive_weight": 0.3})
+    assert np.allclose(out["weight"], [0.18, 0.6, 0.3, 1.0])
+    assert apply_inactive_weight(df, {}) is df

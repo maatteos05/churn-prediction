@@ -211,6 +211,9 @@ versions:
   - {tag: s51_full_c9_rhythm2b_bag15, tier: full, idea: "colsample 0.9 + rhythm2b, 15 bags", base: s40_full_c9_rhythm2b}
   # --- round 38: activity filter on the LB leader ---
   - {tag: s52_full_r2_col09_active20d, tier: full, idea: "s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days", base: s31_full_r2_col09}
+  # --- round 39: down-weight instead of drop inactive users (laptop screens; vs s37_c9_rhythm2b) ---
+  - {tag: s53_r2b_inactive_w03, tier: screen, idea: "colsample 0.9 + rhythm2b, inactive rows weighted x0.3", base: s37_c9_rhythm2b}
+  - {tag: s53_r2b_inactive_w01, tier: screen, idea: "colsample 0.9 + rhythm2b, inactive rows weighted x0.1", base: s37_c9_rhythm2b}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
