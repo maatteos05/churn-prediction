@@ -97,3 +97,11 @@ def test_subset_fold_scores_match_a_direct_calculation():
         g = oof[keep & (oof["split_seed"] == s)]
         want = fold_scores(g["target"], g["pred"], g["fold"], g["train_rate"])
         pd.testing.assert_frame_equal(got[got["split_seed"] == s].drop(columns="split_seed").reset_index(drop=True), want)
+
+
+def test_min_sessions_20d_filters_only_on_pre_cutoff_activity():
+    from src.validation import trainable
+    df = pd.DataFrame({"target": [1, 0, 0, 1], "active_in_window": [False, True, False, False], "sessions_20d": [0, 2, 1, 3]})
+    assert trainable(df, {"min_sessions_20d": 1}).tolist() == [False, True, True, True]
+    assert trainable(df, {}).tolist() == [True] * 4
+    assert trainable(df, {"stayers": "active", "min_sessions_20d": 1}).tolist() == [False, True, False, True]

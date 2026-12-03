@@ -197,7 +197,9 @@ versions:
   - {tag: s45_r2b_extra_trees, tier: screen, idea: "colsample 0.9 + rhythm2b + extra_trees", base: s37_c9_rhythm2b, verdict: "screen failed (1/4; Nov-10 AUC -0.0022)"}
   - {tag: s45_xgb_d3_r2b, tier: screen, idea: "XGBoost depth 3 on the rhythm2b features", base: s37_c9_rhythm2b, verdict: "screen failed (0/4)"}
   # --- round 32: rhythm4 (streaks, listening pace; laptop screen vs s37_c9_rhythm2b) ---
-  - {tag: s46_r2b_rhythm4, tier: screen, idea: "colsample 0.9 + rhythm2b + rhythm4 (streaks, pace)", base: s37_c9_rhythm2b}
+  - {tag: s46_r2b_rhythm4, tier: screen, idea: "colsample 0.9 + rhythm2b + rhythm4 (streaks, pace)", base: s37_c9_rhythm2b, verdict: "screen failed (1/4; Oct-31 BalAcc -0.0044)"}
+  # --- round 33: train only on recently active users (laptop screen; vs s37_c9_rhythm2b) ---
+  - {tag: s47_r2b_active20d, tier: screen, idea: "colsample 0.9 + rhythm2b, training rows with >= 1 session in the last 20 days", base: s37_c9_rhythm2b}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

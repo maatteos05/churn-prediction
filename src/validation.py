@@ -97,9 +97,13 @@ def user_folds(users, n_splits, seed) -> pd.Series:
 def trainable(train: pd.DataFrame, cfg: dict) -> np.ndarray:
     """Rows that may train a model. With `stayers: active`, only churners and stayers with an event in
     their label window (test may contain only such stayers). Evaluated rows are never filtered."""
-    if cfg.get("stayers", "all") == "all":
-        return np.ones(len(train), dtype=bool)
-    return ((train["target"] == 1) | train["active_in_window"]).to_numpy()
+    keep = np.ones(len(train), dtype=bool)
+    if cfg.get("stayers", "all") != "all":
+        keep &= ((train["target"] == 1) | train["active_in_window"]).to_numpy()
+    if cfg.get("min_sessions_20d"):
+        # pre-cutoff information only (a feature), so the same rule could apply to test users
+        keep &= (train["sessions_20d"] >= cfg["min_sessions_20d"]).to_numpy()
+    return keep
 
 
 def forward_rows(train: pd.DataFrame, valid_cutoff=C.VALID_CUTOFF):
