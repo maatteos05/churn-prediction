@@ -89,9 +89,9 @@ versions:
   - {tag: s17_lin_daily, tier: screen, idea: "Linear trees + 35 daily cutoffs", base: s10_shallow, verdict: "screen passed"}
   - {tag: s17_sh_dense, tier: screen, idea: "Shallow trees + 15 cutoffs (two per 5 days)", base: s10_shallow, verdict: "screen failed"}
   # --- round 8: full tier of the best LB file ---
-  - {tag: s18_full_sh_rhythm, tier: full, idea: "Shallow trees + rhythm (full tier of s15_sh_rhythm)", base: s8_ref_windows, verdict: "full: PASSED robust vs final; vs s16_full_shallow all 4 up but Nov-10 AUC gain < std (promote failed)"}
+  - {tag: s18_full_sh_rhythm, tier: full, idea: "Shallow trees + rhythm (full tier of s15_sh_rhythm)", base: s8_ref_windows, verdict: "full: PASSED robust vs final; BEST PUBLIC LB 0.70456 (user, Dec 3) -> leading final candidate"}
   # --- round 8: full tier of passing screens + rhythm on other tree sizes ---
-  - {tag: s19_full_lin_rhythm_oct6, tier: full, idea: "Linear trees + rhythm + Oct 6", base: s8_ref_windows, verdict: "full: PASSED robust vs final (+0.0046/+0.0046/+0.0062/+0.0023); best full-tier so far"}
+  - {tag: s19_full_lin_rhythm_oct6, tier: full, idea: "Linear trees + rhythm + Oct 6", base: s8_ref_windows, verdict: "full: PASSED robust vs final, best offline; public LB 0.69010 (below s18 on 94 differing users)"}
   - {tag: s19_full_lin_daily, tier: full, idea: "Linear trees + 35 daily cutoffs", base: s8_ref_windows}
   - {tag: s19_hp06_rhythm, tier: screen, idea: "7 leaves, lr 0.01 + rhythm", base: s10_shallow, verdict: "screen failed (2/4)"}
   - {tag: s19_hp15_rhythm, tier: screen, idea: "5 leaves, min_child 300 + rhythm", base: s10_shallow, verdict: "screen failed (2/4)"}
@@ -118,7 +118,7 @@ versions:
   - {tag: s24_hp15_rhythm2, tier: screen, idea: "5 leaves + rhythm + rhythm2", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
   - {tag: s24_hp13_rhythm2_oct6, tier: screen, idea: "11 leaves + rhythm + rhythm2 + Oct 6", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
   # --- round 14: blends of full-tier models ---
-  - {tag: s25_blend_rhythm_lin_hp13, tier: full, idea: "Equal blend: shallow+rhythm, linear trees, 11 leaves", base: s18_full_sh_rhythm, verdict: "not better than s18_full_sh_rhythm alone (OOF corr 0.99; BalAcc -0.0012)"}
+  - {tag: s25_blend_rhythm_lin_hp13, tier: full, idea: "Equal blend: shallow+rhythm, linear trees, 11 leaves", base: s18_full_sh_rhythm, verdict: "not better than s18 offline; public LB 0.68932"}
   # --- round 15: rhythm2 at full tier on linear and 11-leaf trees ---
   - {tag: s26_full_lin_rhythm2_oct6, tier: full, idea: "Linear trees + rhythm + rhythm2 + Oct 6", base: s19_full_lin_rhythm_oct6}
   - {tag: s26_full_hp13_rhythm2_oct6, tier: full, idea: "11 leaves + rhythm + rhythm2 + Oct 6", base: s8_ref_windows}
@@ -126,3 +126,4 @@ notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
   - "Screening rule, fixed before batch 1: an idea goes to the full tier if its Nov-10 AUC change vs s9_screen_ref is > 0 and at least 3 of the 4 mean changes are > 0."
+  - "Dec 3, public LB: every file with linear trees scored below its shallow-tree counterpart (s19_full_lin_rhythm_oct6 0.69010, s16_lin_rhythm_oct6 0.69593, blend with linear 0.68932) while s18_full_sh_rhythm reached 0.70456, the best so far. Linear trees are the best offline, so this is either LB noise (~90 differing users) or linear leaves transferring worse to test users; shallow trees + rhythm are the leading final candidate."

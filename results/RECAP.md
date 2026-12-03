@@ -10,9 +10,9 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 
 | Rank | Version | Idea | Mean AUC | Mean BalAcc | Test flagged | Submission | Public LB |
 |---|---|---|---|---|---|---|---|
-| 1 | `s19_full_lin_rhythm_oct6` | Linear trees + rhythm + Oct 6 | 0.7587 | 0.6928 | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) |  |
-| 2 | `s18_full_sh_rhythm` | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7567 | 0.6920 | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) |  |
-| 3 | `s25_blend_rhythm_lin_hp13` | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7566 | 0.6913 | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) |  |
+| 1 | `s19_full_lin_rhythm_oct6` | Linear trees + rhythm + Oct 6 | 0.7587 | 0.6928 | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) | 0.69010 |
+| 2 | `s18_full_sh_rhythm` | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7567 | 0.6920 | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) | 0.70456 |
+| 3 | `s25_blend_rhythm_lin_hp13` | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7566 | 0.6913 | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 |
 | 4 | `s5_two_stage` | Final + two-stage visit-forecast model, averaged | 0.7562 | 0.6908 | 44.2% | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
 | 5 | `s16_full_linear` | Linear trees, 7 leaves | 0.7560 | 0.6904 | 44.3% | [versions/s16_full_linear_raw.csv](../submissions/versions/s16_full_linear_raw.csv) |  |
 | 6 | `s16_full_shallow` | Shallow trees, 7 leaves | 0.7559 | 0.6908 | 44.5% | [versions/s16_full_shallow_raw.csv](../submissions/versions/s16_full_shallow_raw.csv) |  |
@@ -25,24 +25,31 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 
 | Rank | File | Public LB |
 |---|---|---|
-| 1 | [versions/s19_hp15_rhythm_raw.csv](../submissions/versions/s19_hp15_rhythm_raw.csv) | 0.69962 |
-| 2 | [versions/s16_sh_rhythm_oct6_raw.csv](../submissions/versions/s16_sh_rhythm_oct6_raw.csv) | 0.69954 |
-| 3 | [versions/s15_sh_rhythm_raw.csv](../submissions/versions/s15_sh_rhythm_raw.csv) | 0.69830 |
-| 4 | [versions/s19_hp13_rhythm_raw.csv](../submissions/versions/s19_hp13_rhythm_raw.csv) | 0.69693 |
-| 5 | [versions/s10_shallow_raw.csv](../submissions/versions/s10_shallow_raw.csv) | 0.69649 |
-| 6 | [versions/s16_lin_rhythm_oct6_raw.csv](../submissions/versions/s16_lin_rhythm_oct6_raw.csv) | 0.69593 |
-| 7 | [versions/s12_rhythm_raw.csv](../submissions/versions/s12_rhythm_raw.csv) | 0.69510 |
-| 8 | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
-| 9 | [versions/s9_decayed_raw.csv](../submissions/versions/s9_decayed_raw.csv) | 0.69371 |
-| 10 | [2026-12-01_s3_e5_bag5_raw.csv](../submissions/2026-12-01_s3_e5_bag5_raw.csv) | 0.69332 |
-| 11 | [versions/s9_equal_weights_raw.csv](../submissions/versions/s9_equal_weights_raw.csv) | 0.69236 |
-| 12 | [versions/s12_blend_lgb_cat_raw.csv](../submissions/versions/s12_blend_lgb_cat_raw.csv) | 0.69153 |
-| 13 | [versions/s19_hp06_rhythm_raw.csv](../submissions/versions/s19_hp06_rhythm_raw.csv) | 0.68799 |
-| 14 | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
-| 15 | [2026-12-01_s2_v3_lgbm_raw.csv](../submissions/2026-12-01_s2_v3_lgbm_raw.csv) | 0.68660 |
-| 16 | [versions/s9_screen_ref_raw.csv](../submissions/versions/s9_screen_ref_raw.csv) | 0.68610 |
-| 17 | [versions/s9_drop_drift_raw.csv](../submissions/versions/s9_drop_drift_raw.csv) | 0.68429 |
-| 18 | [versions/s9_extra_trees_raw.csv](../submissions/versions/s9_extra_trees_raw.csv) | 0.68384 |
+| 1 | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) | 0.70456 |
+| 2 | [versions/s19_hp15_rhythm_raw.csv](../submissions/versions/s19_hp15_rhythm_raw.csv) | 0.69962 |
+| 3 | [versions/s16_sh_rhythm_oct6_raw.csv](../submissions/versions/s16_sh_rhythm_oct6_raw.csv) | 0.69954 |
+| 4 | [versions/s15_sh_rhythm_raw.csv](../submissions/versions/s15_sh_rhythm_raw.csv) | 0.69830 |
+| 5 | [versions/s19_hp13_rhythm_raw.csv](../submissions/versions/s19_hp13_rhythm_raw.csv) | 0.69693 |
+| 6 | [versions/s10_shallow_raw.csv](../submissions/versions/s10_shallow_raw.csv) | 0.69649 |
+| 7 | [versions/s16_lin_rhythm_oct6_raw.csv](../submissions/versions/s16_lin_rhythm_oct6_raw.csv) | 0.69593 |
+| 8 | [versions/s21_xgb_d2_rhythm_raw.csv](../submissions/versions/s21_xgb_d2_rhythm_raw.csv) | 0.69565 |
+| 9 | [versions/s12_rhythm_raw.csv](../submissions/versions/s12_rhythm_raw.csv) | 0.69510 |
+| 10 | [versions/s24_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s24_hp13_rhythm2_oct6_raw.csv) | 0.69425 |
+| 11 | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
+| 12 | [versions/s20_sh_rhythm2_oct6_raw.csv](../submissions/versions/s20_sh_rhythm2_oct6_raw.csv) | 0.69377 |
+| 13 | [versions/s9_decayed_raw.csv](../submissions/versions/s9_decayed_raw.csv) | 0.69371 |
+| 14 | [2026-12-01_s3_e5_bag5_raw.csv](../submissions/2026-12-01_s3_e5_bag5_raw.csv) | 0.69332 |
+| 15 | [versions/s9_equal_weights_raw.csv](../submissions/versions/s9_equal_weights_raw.csv) | 0.69236 |
+| 16 | [versions/s12_blend_lgb_cat_raw.csv](../submissions/versions/s12_blend_lgb_cat_raw.csv) | 0.69153 |
+| 17 | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) | 0.69010 |
+| 18 | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 |
+| 19 | [versions/s23_cat_d4_rhythm_raw.csv](../submissions/versions/s23_cat_d4_rhythm_raw.csv) | 0.68891 |
+| 20 | [versions/s19_hp06_rhythm_raw.csv](../submissions/versions/s19_hp06_rhythm_raw.csv) | 0.68799 |
+| 21 | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
+| 22 | [2026-12-01_s2_v3_lgbm_raw.csv](../submissions/2026-12-01_s2_v3_lgbm_raw.csv) | 0.68660 |
+| 23 | [versions/s9_screen_ref_raw.csv](../submissions/versions/s9_screen_ref_raw.csv) | 0.68610 |
+| 24 | [versions/s9_drop_drift_raw.csv](../submissions/versions/s9_drop_drift_raw.csv) | 0.68429 |
+| 25 | [versions/s9_extra_trees_raw.csv](../submissions/versions/s9_extra_trees_raw.csv) | 0.68384 |
 
 ## All versions
 
@@ -122,29 +129,29 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 72 | `s17_sh_daily` | screen | Shallow trees + 35 daily cutoffs | 0.7638 / 0.6989 | 0.7512 / 0.6771 | +0.0013 (10/15); -0.0001 (6/15); +0.0036 (9/15); -0.0050 (5/15) | s10_shallow | 43.6% | [versions/s17_sh_daily_raw.csv](../submissions/versions/s17_sh_daily_raw.csv) |  | screen failed |
 | 73 | `s17_lin_daily` | screen | Linear trees + 35 daily cutoffs | 0.7642 / 0.7006 | 0.7517 / 0.6801 | +0.0017 (11/15); +0.0016 (9/15); +0.0041 (11/15); -0.0021 (7/15) | s10_shallow | 43.7% | [versions/s17_lin_daily_raw.csv](../submissions/versions/s17_lin_daily_raw.csv) |  | screen passed |
 | 74 | `s17_sh_dense` | screen | Shallow trees + 15 cutoffs (two per 5 days) | 0.7629 / 0.6982 | 0.7531 / 0.6818 | +0.0004 (8/15); -0.0008 (7/15); +0.0055 (11/15); -0.0004 (8/15) | s10_shallow | 43.9% | [versions/s17_sh_dense_raw.csv](../submissions/versions/s17_sh_dense_raw.csv) |  | screen failed |
-| 75 | `s18_full_sh_rhythm` | full | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7633 / 0.7019 | 0.7502 / 0.6820 | +0.0035 (26/30); +0.0036 (21/30); +0.0034 (26/30); +0.0016 (18/30) | s8_ref_windows | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) |  | full: PASSED robust vs final; vs s16_full_shallow all 4 up but Nov-10 AUC gain < std (promote failed) |
-| 76 | `s19_full_lin_rhythm_oct6` | full | Linear trees + rhythm + Oct 6 | 0.7644 / 0.7029 | 0.7531 / 0.6827 | +0.0046 (27/30); +0.0046 (19/30); +0.0062 (27/30); +0.0023 (18/30) | s8_ref_windows | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) |  | full: PASSED robust vs final (+0.0046/+0.0046/+0.0062/+0.0023); best full-tier so far |
+| 75 | `s18_full_sh_rhythm` | full | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7633 / 0.7019 | 0.7502 / 0.6820 | +0.0035 (26/30); +0.0036 (21/30); +0.0034 (26/30); +0.0016 (18/30) | s8_ref_windows | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) | 0.70456 | full: PASSED robust vs final; BEST PUBLIC LB 0.70456 (user, Dec 3) -> leading final candidate |
+| 76 | `s19_full_lin_rhythm_oct6` | full | Linear trees + rhythm + Oct 6 | 0.7644 / 0.7029 | 0.7531 / 0.6827 | +0.0046 (27/30); +0.0046 (19/30); +0.0062 (27/30); +0.0023 (18/30) | s8_ref_windows | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) | 0.69010 | full: PASSED robust vs final, best offline; public LB 0.69010 (below s18 on 94 differing users) |
 | 77 | `s19_full_lin_daily` | full | Linear trees + 35 daily cutoffs | running / not run | | | s8_ref_windows | |  |  | pending |
 | 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | 0.7624 / 0.6993 | 0.7476 / 0.6807 | -0.0001 (7/15); +0.0003 (6/15); +0.0000 (8/15); -0.0015 (7/15) | s10_shallow | 44.8% | [versions/s19_hp06_rhythm_raw.csv](../submissions/versions/s19_hp06_rhythm_raw.csv) | 0.68799 | screen failed (2/4) |
 | 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | 0.7621 / 0.6995 | 0.7487 / 0.6819 | -0.0003 (5/15); +0.0005 (7/15); +0.0011 (8/15); -0.0003 (7/15) | s10_shallow | 44.4% | [versions/s19_hp15_rhythm_raw.csv](../submissions/versions/s19_hp15_rhythm_raw.csv) | 0.69962 | screen failed (2/4) |
 | 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | 0.7620 / 0.7028 | 0.7486 / 0.6857 | -0.0005 (6/15); +0.0039 (11/15); +0.0010 (6/15); +0.0035 (9/15) | s10_shallow | 44.3% | [versions/s19_hp13_rhythm_raw.csv](../submissions/versions/s19_hp13_rhythm_raw.csv) | 0.69693 | screen failed (Nov-10 AUC -0.0005) |
 | 81 | `s20_sh_rhythm2` | screen | Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares) | 0.7643 / 0.7030 | 0.7509 / 0.6852 | +0.0018 (11/15); +0.0040 (10/15); +0.0033 (12/15); +0.0031 (10/15) | s10_shallow | 44.6% | [versions/s20_sh_rhythm2_raw.csv](../submissions/versions/s20_sh_rhythm2_raw.csv) |  | screen PASSED (4/4 up) |
 | 82 | `s20_sh_rhythm2_only` | screen | Shallow + rhythm2 only | 0.7639 / 0.7029 | 0.7496 / 0.6842 | +0.0014 (9/15); +0.0039 (10/15); +0.0020 (12/15); +0.0020 (10/15) | s10_shallow | 44.5% | [versions/s20_sh_rhythm2_only_raw.csv](../submissions/versions/s20_sh_rhythm2_only_raw.csv) |  | screen PASSED (4/4 up) |
-| 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | 0.7645 / 0.7044 | 0.7527 / 0.6841 | +0.0020 (10/15); +0.0054 (12/15); +0.0051 (12/15); +0.0020 (8/15) | s10_shallow | 43.7% | [versions/s20_sh_rhythm2_oct6_raw.csv](../submissions/versions/s20_sh_rhythm2_oct6_raw.csv) |  | screen PASSED (4/4 up) |
+| 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | 0.7645 / 0.7044 | 0.7527 / 0.6841 | +0.0020 (10/15); +0.0054 (12/15); +0.0051 (12/15); +0.0020 (8/15) | s10_shallow | 43.7% | [versions/s20_sh_rhythm2_oct6_raw.csv](../submissions/versions/s20_sh_rhythm2_oct6_raw.csv) | 0.69377 | screen PASSED (4/4 up) |
 | 84 | `s21_full_sh_rhythm_bag15` | full | Shallow + rhythm, 15 bags | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
-| 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | 0.7604 / 0.6994 | 0.7480 / 0.6813 | -0.0021 (5/15); +0.0004 (10/15); +0.0004 (7/15); -0.0009 (7/15) | s10_shallow | 46.1% | [versions/s21_xgb_d2_rhythm_raw.csv](../submissions/versions/s21_xgb_d2_rhythm_raw.csv) |  | screen failed (Nov-10 AUC -0.0021) |
+| 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | 0.7604 / 0.6994 | 0.7480 / 0.6813 | -0.0021 (5/15); +0.0004 (10/15); +0.0004 (7/15); -0.0009 (7/15) | s10_shallow | 46.1% | [versions/s21_xgb_d2_rhythm_raw.csv](../submissions/versions/s21_xgb_d2_rhythm_raw.csv) | 0.69565 | screen failed (Nov-10 AUC -0.0021) |
 | 86 | `s22_full_hp15_rhythm` | full | 5 leaves, min_child 300 + rhythm | running / not run | | | s8_ref_windows | |  |  | pending |
 | 87 | `s23_rh_user_balance` | screen | Shallow + rhythm, one unit of weight per user | 0.7531 / 0.6754 | 0.7468 / 0.6754 | -0.0095 (2/15); -0.0257 (2/15); -0.0031 (3/15); -0.0101 (3/15) | s15_sh_rhythm | 31.9% | [versions/s23_rh_user_balance_raw.csv](../submissions/versions/s23_rh_user_balance_raw.csv) |  | screen failed badly (Nov-10 AUC -0.0095) |
 | 88 | `s23_rh_cat_onehot` | screen | Shallow + rhythm, one-vs-rest category splits | 0.7617 / 0.6977 | 0.7497 / 0.6809 | -0.0008 (4/15); -0.0034 (4/15); -0.0002 (7/15); -0.0046 (3/15) | s15_sh_rhythm | 44.2% | [versions/s23_rh_cat_onehot_raw.csv](../submissions/versions/s23_rh_cat_onehot_raw.csv) |  | screen failed (0/4) |
 | 89 | `s23_rh_cat_smooth` | screen | Shallow + rhythm, smoothed category splits | 0.7626 / 0.7006 | 0.7493 / 0.6834 | +0.0000 (6/15); -0.0005 (7/15); -0.0006 (6/15); -0.0021 (4/15) | s15_sh_rhythm | 44.3% | [versions/s23_rh_cat_smooth_raw.csv](../submissions/versions/s23_rh_cat_smooth_raw.csv) |  | screen failed (1/4) |
 | 90 | `s23_rh_no_last_page` | screen | Shallow + rhythm without last_page | 0.7614 / 0.7004 | 0.7480 / 0.6823 | -0.0011 (5/15); -0.0007 (7/15); -0.0019 (4/15); -0.0031 (6/15) | s15_sh_rhythm | 44.9% | [versions/s23_rh_no_last_page_raw.csv](../submissions/versions/s23_rh_no_last_page_raw.csv) |  | screen failed (0/4) |
-| 91 | `s23_cat_d4_rhythm` | screen | CatBoost depth 4 + rhythm | 0.7590 / 0.6980 | 0.7479 / 0.6781 | -0.0036 (6/15); -0.0031 (6/15); -0.0020 (6/15); -0.0074 (2/15) | s15_sh_rhythm | 45.7% | [versions/s23_cat_d4_rhythm_raw.csv](../submissions/versions/s23_cat_d4_rhythm_raw.csv) |  | screen failed (0/4) |
+| 91 | `s23_cat_d4_rhythm` | screen | CatBoost depth 4 + rhythm | 0.7590 / 0.6980 | 0.7479 / 0.6781 | -0.0036 (6/15); -0.0031 (6/15); -0.0020 (6/15); -0.0074 (2/15) | s15_sh_rhythm | 45.7% | [versions/s23_cat_d4_rhythm_raw.csv](../submissions/versions/s23_cat_d4_rhythm_raw.csv) | 0.68891 | screen failed (0/4) |
 | 92 | `s24_full_sh_rhythm2_oct6` | full | Shallow + rhythm + rhythm2 + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 93 | `s24_full_sh_rhythm2` | full | Shallow + rhythm + rhythm2 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 94 | `s24_lin_rhythm2_oct6` | screen | Linear trees + rhythm + rhythm2 + Oct 6 | 0.7644 / 0.7013 | 0.7541 / 0.6857 | +0.0019 (9/15); +0.0023 (9/15); +0.0064 (14/15); +0.0035 (10/15) | s10_shallow | 43.5% | [versions/s24_lin_rhythm2_oct6_raw.csv](../submissions/versions/s24_lin_rhythm2_oct6_raw.csv) |  | screen PASSED (4/4 up) |
 | 95 | `s24_hp15_rhythm2` | screen | 5 leaves + rhythm + rhythm2 | 0.7639 / 0.7043 | 0.7500 / 0.6825 | +0.0014 (8/15); +0.0053 (10/15); +0.0024 (10/15); +0.0004 (8/15) | s10_shallow | 45.0% | [versions/s24_hp15_rhythm2_raw.csv](../submissions/versions/s24_hp15_rhythm2_raw.csv) |  | screen PASSED (4/4 up) |
-| 96 | `s24_hp13_rhythm2_oct6` | screen | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7640 / 0.7004 | 0.7535 / 0.6852 | +0.0016 (9/15); +0.0014 (9/15); +0.0059 (14/15); +0.0031 (10/15) | s10_shallow | 44.3% | [versions/s24_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s24_hp13_rhythm2_oct6_raw.csv) |  | screen PASSED (4/4 up) |
-| 97 | `s25_blend_rhythm_lin_hp13` | full | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7633 / 0.7007 | 0.7498 / 0.6819 | +0.0001 (15/30); -0.0012 (14/30); -0.0004 (13/30); -0.0002 (13/30) | s18_full_sh_rhythm | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) |  | not better than s18_full_sh_rhythm alone (OOF corr 0.99; BalAcc -0.0012) |
+| 96 | `s24_hp13_rhythm2_oct6` | screen | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7640 / 0.7004 | 0.7535 / 0.6852 | +0.0016 (9/15); +0.0014 (9/15); +0.0059 (14/15); +0.0031 (10/15) | s10_shallow | 44.3% | [versions/s24_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s24_hp13_rhythm2_oct6_raw.csv) | 0.69425 | screen PASSED (4/4 up) |
+| 97 | `s25_blend_rhythm_lin_hp13` | full | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7633 / 0.7007 | 0.7498 / 0.6819 | +0.0001 (15/30); -0.0012 (14/30); -0.0004 (13/30); -0.0002 (13/30) | s18_full_sh_rhythm | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 | not better than s18 offline; public LB 0.68932 |
 | 98 | `s26_full_lin_rhythm2_oct6` | full | Linear trees + rhythm + rhythm2 + Oct 6 | running / not run | | | s19_full_lin_rhythm_oct6 | |  |  | pending |
 | 99 | `s26_full_hp13_rhythm2_oct6` | full | 11 leaves + rhythm + rhythm2 + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
 
@@ -153,3 +160,4 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 - Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py.
 - Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04.
 - Screening rule, fixed before batch 1: an idea goes to the full tier if its Nov-10 AUC change vs s9_screen_ref is > 0 and at least 3 of the 4 mean changes are > 0.
+- Dec 3, public LB: every file with linear trees scored below its shallow-tree counterpart (s19_full_lin_rhythm_oct6 0.69010, s16_lin_rhythm_oct6 0.69593, blend with linear 0.68932) while s18_full_sh_rhythm reached 0.70456, the best so far. Linear trees are the best offline, so this is either LB noise (~90 differing users) or linear leaves transferring worse to test users; shallow trees + rhythm are the leading final candidate.
