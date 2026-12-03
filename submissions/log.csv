@@ -109,8 +109,8 @@ versions/s29_r2_mcs30_raw.csv,s29_r2_mcs30,0.7644 ± 0.0155,0.7030 ± 0.0151,0.4
 versions/s30_r2_rank_all_raw.csv,s30_r2_rank_all,0.7616 ± 0.0151,0.7004 ± 0.0131,0.3758,0.69650
 versions/s30_r2_rank_drift_raw.csv,s30_r2_rank_drift,0.7626 ± 0.0150,0.7019 ± 0.0127,0.4444,0.69603
 versions/s29_r2_sub10_raw.csv,s29_r2_sub10,0.7645 ± 0.0155,0.7031 ± 0.0137,0.4437,
-versions/s32_rs01_raw.csv,s32_rs01,0.7647 ± 0.0149,0.7030 ± 0.0115,0.4464,
-versions/s32_rs02_raw.csv,s32_rs02,0.7628 ± 0.0163,0.7021 ± 0.0131,0.4426,
-versions/s16_full_sh_rhythm_oct6_raw.csv,s16_full_sh_rhythm_oct6,0.7636 ± 0.0161,0.7022 ± 0.0157,0.4351,
+versions/s32_rs01_raw.csv,s32_rs01,0.7647 ± 0.0149,0.7030 ± 0.0115,0.4464,0.70772
+versions/s32_rs02_raw.csv,s32_rs02,0.7628 ± 0.0163,0.7021 ± 0.0131,0.4426,0.69645
+versions/s16_full_sh_rhythm_oct6_raw.csv,s16_full_sh_rhythm_oct6,0.7636 ± 0.0161,0.7022 ± 0.0157,0.4351,0.69373
 versions/s32_rs03_raw.csv,s32_rs03,0.7637 ± 0.0156,0.7020 ± 0.0101,0.4540,
 versions/s32_rs04_raw.csv,s32_rs04,0.7628 ± 0.0162,0.7019 ± 0.0144,0.4444,
