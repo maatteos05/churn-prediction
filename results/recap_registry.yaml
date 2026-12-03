@@ -13,9 +13,9 @@ versions:
   # --- screening batch 1 (3 seeds, 1 bag; vs s9_screen_ref) ---
   - {tag: s9_screen_ref, tier: screen, idea: "Screen reference: final model, 3 seeds, 1 bag", verdict: "reference"}
   - {tag: s9_decayed, tier: screen, idea: "+ time-decayed counts (half-lives 3/10 d; KKBox-winner style)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_decayed"}
-  - {tag: s9_drop_drift, tier: screen, idea: "- 2 top drifting features (full_span_vs_obs_ratio, tenure_days)", base: s9_screen_ref}
-  - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref}
-  - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref}
+  - {tag: s9_drop_drift, tier: screen, idea: "- 2 top drifting features (full_span_vs_obs_ratio, tenure_days)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_drop_drift"}
+  - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_extra_trees"}
+  - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref, verdict: "screen FAILED (2/4 up)"}
   - {tag: s9_catboost, tier: screen, idea: "CatBoost instead of LightGBM (for blending)", base: s9_screen_ref}
   - {tag: s8_ref_cluster, tier: full, idea: "Final model re-run on the school cluster (must match s8_ref_windows)", base: s8_ref_windows, verdict: "reproduction check"}
   # --- screening batch 2 (cluster; vs s9_screen_ref) ---
@@ -27,6 +27,8 @@ versions:
   - {tag: s10_oct6, tier: screen, idea: "One more early snapshot: Oct 6 (5 days of history), weight 0.6.", base: s9_screen_ref}
   # --- full tier for ideas that passed a screen (vs s8_ref_windows) ---
   - {tag: s11_decayed, tier: full, idea: "Final + time-decayed counts", base: s8_ref_windows}
+  - {tag: s11_drop_drift, tier: full, idea: "Final - 2 top drifting features", base: s8_ref_windows}
+  - {tag: s11_extra_trees, tier: full, idea: "Final with LightGBM extra_trees", base: s8_ref_windows}
   # --- screening batch 3 (cluster; ideas from the second web search; vs s9_screen_ref) ---
   - {tag: s12_rhythm, tier: screen, idea: "+ session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies)", base: s9_screen_ref}
   - {tag: s12_nullimp, tier: screen, idea: "Every feature block, then null-importance selection (Kaggle technique)", base: s9_screen_ref}
