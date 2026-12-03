@@ -40,12 +40,14 @@ def remote(script, check=True):
 
 
 def push():
+    """-f on checkout: results pulled from the cluster and then committed here already exist there as
+    untracked files (same content). Files of running experiments are not in any commit, so untouched."""
     if run(["git", "status", "--porcelain", "--", "src", "configs", "scripts", "run.py"], capture=True).strip():
         raise SystemExit("commit src/, configs/, scripts/ and run.py first: only committed code runs remotely")
     bundle = C.ROOT / ".tmp" / "repo.bundle"
     run(["git", "bundle", "create", str(bundle), "--all"])
     run(SCP + [str(bundle), f"{HOST}:churn/repo.bundle"])
-    print(remote(f"cd {REMOTE} && git fetch -q ../repo.bundle main && git checkout -q -B main FETCH_HEAD "
+    print(remote(f"cd {REMOTE} && git fetch -q ../repo.bundle main && git checkout -q -f -B main FETCH_HEAD "
                  f"&& git log --oneline -1"))
 
 
