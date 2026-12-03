@@ -51,7 +51,14 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool, c
             m.index = m.index.astype(str)
             tmp = path.with_suffix(f".{os.getpid()}.tmp")  # jobs building the same file can't collide
             m.reset_index(names="userId").to_parquet(tmp)
-            tmp.replace(path)  # replace overwrites on every OS (rename fails on Windows)
+            try:
+                tmp.replace(path)  # replace overwrites on every OS (rename fails on Windows)
+            except PermissionError:
+                # Windows refuses to replace a file another run has open. That run built the same
+                # file (same cache key, deterministic content), so keep it and drop this copy.
+                if not path.exists():
+                    raise
+                tmp.unlink()
         out[cutoff] = _read_retrying(path)
     return out
 
