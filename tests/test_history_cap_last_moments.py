@@ -199,3 +199,16 @@ def test_rank_features_ranks_within_each_snapshot():
     assert rank_features(df, {}) is df
     with pytest.raises(ValueError, match="cannot rank"):
         rank_features(df, {"rank_features": ["typo"]})
+
+
+def test_rhythm3_matches_a_hand_computed_example():
+    # user 1: session starts 10, 8, 7 and 2 days ago -> gaps 48, 24, 120 h; absence 48 h (last event 2 days ago)
+    rows = [(1, d, "NextSong", i) for i, d in enumerate([10.0, 8.0, 7.0, 2.0], 1)] + [(2, 1.0, "NextSong", 9)]
+    out = build_features(events(rows), CUTOFF, ["rhythm3"])
+    u = out.loc[1]
+    assert u["absence_gap_pct"] == pytest.approx(1 / 3)  # only the 24 h gap is shorter than 48 h
+    assert u["n_gaps_longer_than_absence"] == 2  # 48 (equal) and 120
+    assert u["mean_residual_gap_hr"] == pytest.approx((0 + 72) / 2)
+    assert u["hour_regularity"] == pytest.approx(1.0)  # every session starts at the same clock time
+    assert u["last_start_hour_dev"] == pytest.approx(0.0, abs=1e-9)
+    assert np.isnan(out.loc[2, "absence_gap_pct"]) and np.isnan(out.loc[2, "hour_regularity"])

@@ -160,6 +160,9 @@ versions:
   - {tag: s32_rs14, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=2.0", base: s20_sh_rhythm2}
   - {tag: s32_rs15, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
   - {tag: s32_rs16, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=1.0, subsample=0.8, reg_lambda=1.0, reg_alpha=2.0", base: s20_sh_rhythm2}
+  # --- round 20: rhythm3 block (survival-style absence features; screens vs s20_sh_rhythm2) ---
+  - {tag: s33_r2_rhythm3, tier: screen, idea: "Shallow + rhythm + rhythm2 + rhythm3", base: s20_sh_rhythm2}
+  - {tag: s33_r3_no_rhythm, tier: screen, idea: "Shallow + rhythm2 + rhythm3 (no rhythm)", base: s20_sh_rhythm2}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
