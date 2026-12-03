@@ -1,0 +1,6 @@
+name: s12_blend_lgb_xgb
+members:
+- s9_screen_ref
+- s10_xgb
+weights: equal
+git_commit: bba0602

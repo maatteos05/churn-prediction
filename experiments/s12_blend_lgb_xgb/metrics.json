@@ -1,0 +1,142 @@
+{
+  "forward": {
+    "auc_mean": 0.7587992863770804,
+    "auc_std": 0.01655748481813399,
+    "balacc_nested_mean": 0.6981149069502415,
+    "balacc_nested_std": 0.013947424575513699,
+    "flagged_nested_mean": 0.29804209823287126,
+    "flagged_nested_std": 0.018018612725198762,
+    "balacc_prior_mean": 0.6982144081122398,
+    "balacc_prior_std": 0.01346116639934851,
+    "flagged_prior_mean": 0.3084123103464675,
+    "flagged_prior_std": 0.009495973481035544,
+    "auc_pooled": 0.7576754095103992,
+    "ap_pooled": 0.1468083070888735,
+    "threshold_pooled": 0.05496248379195067,
+    "plateau_flagged_min": 0.28168368682901285,
+    "plateau_flagged_max": 0.32534694946321024
+  },
+  "forward_percentile": {
+    "auc_mean": 0.7588079697428938,
+    "auc_std": 0.016512221523834605,
+    "balacc_nested_mean": 0.6985075276551159,
+    "balacc_nested_std": 0.014015132318680755,
+    "flagged_nested_mean": 0.3003701243931494,
+    "flagged_nested_std": 0.020385635692159045
+  },
+  "final": {
+    "train_rate": 0.05008906179829143,
+    "test_flagged_prior": 0.4436789528074406
+  },
+  "comparisons": {
+    "percentile_minus_probability": {
+      "balacc": {
+        "mean_diff": 0.0002931195428761709,
+        "std_diff": 0.004034717651767093,
+        "folds_better": 7,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "auc": {
+        "mean_diff": 8.683365813240881e-06,
+        "std_diff": 0.00016467929222557071,
+        "folds_better": 8,
+        "n_folds": 15,
+        "beats_noise": false
+      }
+    },
+    "best_single": "s10_xgb",
+    "blend_minus_single": {
+      "s9_screen_ref": {
+        "balacc": {
+          "mean_diff": 0.002287966915458058,
+          "std_diff": 0.006586089135518564,
+          "folds_better": 8,
+          "n_folds": 15,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": 0.0013652385148892777,
+          "std_diff": 0.0023718020068541896,
+          "folds_better": 11,
+          "n_folds": 15,
+          "beats_noise": false
+        }
+      },
+      "s10_xgb": {
+        "balacc": {
+          "mean_diff": -0.0006355730179403792,
+          "std_diff": 0.006178999066728493,
+          "folds_better": 6,
+          "n_folds": 15,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": 0.00023899612586706365,
+          "std_diff": 0.0022966596313711844,
+          "folds_better": 8,
+          "n_folds": 15,
+          "beats_noise": false
+        }
+      }
+    },
+    "blend_promoted": false,
+    "prior_minus_nested_threshold": {
+      "s9_screen_ref": {
+        "mean_diff": 8.882855449493151e-05,
+        "std_diff": 0.006366029949330344,
+        "folds_better": 8,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "s10_xgb": {
+        "mean_diff": 0.0019284875624921611,
+        "std_diff": 0.008528169103166942,
+        "folds_better": 8,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "blend": {
+        "mean_diff": 9.950116199821668e-05,
+        "std_diff": 0.0035726573028297282,
+        "folds_better": 7,
+        "n_folds": 15,
+        "beats_noise": false
+      }
+    }
+  },
+  "oof_correlation": {
+    "spearman": {
+      "s9_screen_ref": {
+        "s9_screen_ref": 1.0,
+        "s10_xgb": 0.9822
+      },
+      "s10_xgb": {
+        "s9_screen_ref": 0.9822,
+        "s10_xgb": 1.0
+      }
+    },
+    "pearson": {
+      "s9_screen_ref": {
+        "s9_screen_ref": 1.0,
+        "s10_xgb": 0.9771
+      },
+      "s10_xgb": {
+        "s9_screen_ref": 0.9771,
+        "s10_xgb": 1.0
+      }
+    }
+  },
+  "forward_oct31": {
+    "auc_mean": 0.7475324425904105,
+    "auc_std": 0.01763419486041497,
+    "balacc_nested_mean": 0.6791251856137934,
+    "balacc_nested_std": 0.01986522936417982,
+    "flagged_nested_mean": 0.34550464714027856,
+    "flagged_nested_std": 0.047967996275923186,
+    "balacc_prior_mean": 0.6800585013209655,
+    "balacc_prior_std": 0.01668488550482728,
+    "flagged_prior_mean": 0.3165680035874623,
+    "flagged_prior_std": 0.012416566886758322
+  }
+}

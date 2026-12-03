@@ -1,0 +1,137 @@
+name: s12_nullimp
+feature_set: v3
+drop_blocks: []
+cutoffs:
+  '2018-10-11': 0.6
+  '2018-10-16': 0.6
+  '2018-10-21': 0.6
+  '2018-10-26': 0.7
+  '2018-10-31': 0.8
+  '2018-11-05': 0.9
+  '2018-11-10': 1.0
+model: lgbm
+params:
+  learning_rate: 0.02
+  num_leaves: 31
+  min_child_samples: 60
+  colsample_bytree: 0.7
+  subsample: 0.8
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+seed: 42
+split_seeds:
+- 42
+- 142
+- 242
+n_splits: 5
+n_bags: 1
+notes: 'Null-importance selection from every block (149 features), kept 64: real gain
+  > p75 of 40 shuffled-label runs, on the Oct 11/16 snapshots only. Screen, fixed
+  before the run: goes to the full tier if the Nov-10 AUC change vs s9_screen_ref
+  is > 0 and at least 3 of the 4 mean changes are > 0.'
+add_blocks:
+- exposure_risk
+- listening
+- last_moments
+- decayed
+- rhythm
+drop_features:
+- absence_vs_max_gap
+- absence_vs_mean_gap
+- absence_vs_median_gap
+- active_days_7d
+- ads_per_session_20d
+- c1_downgrade
+- c1_nextsong
+- c1_roll_advert
+- c1_thumbs_down
+- c20_add_to_playlist
+- c20_cancel
+- c20_error
+- c20_settings
+- c20_submit_downgrade
+- c20_submit_upgrade
+- c20_thumbs_up
+- c20_upgrade
+- c3_downgrade
+- c3_nextsong
+- c3_roll_advert
+- c7_nextsong
+- c7_roll_advert
+- c7_thumbs_down
+- c7_thumbs_up
+- days_since_ad
+- days_since_downgrade
+- days_since_help
+- days_since_last_seen
+- days_since_thumbs_down
+- days_since_thumbs_up
+- dec10_add_friend_per_song
+- dec10_add_to_playlist_per_song
+- dec10_events
+- dec10_songs
+- dec3_add_friend_per_song
+- dec3_add_to_playlist_per_song
+- dec3_events
+- dec3_songs
+- dec3_thumbs_down_per_song
+- dec_momentum_events
+- dec_momentum_songs
+- errors_404_20d
+- events_20d
+- ever_downgraded
+- ever_upgraded
+- full_active_day_ratio
+- full_events_per_day
+- full_friend_per_sess
+- full_listen_per_day
+- full_play_rate_20d
+- full_play_rate_full
+- full_playlist_per_song
+- full_sessions_per_day
+- full_songs_per_active_day
+- full_songs_per_day
+- full_span_vs_obs_ratio
+- gap_last_vs_mean
+- gender
+- hours_since_last_seen
+- last20_share_downgrade
+- last20_share_error
+- last20_share_help
+- last20_share_nextsong
+- last20_share_settings
+- last20_span_hr
+- last3_roll_advert
+- last3_settings
+- last3_thumbs_down
+- last3_triggers
+- last_sess_events
+- last_sess_friction
+- last_sess_min
+- last_sess_songs
+- last_sess_thumbs_down
+- last_sess_vs_avg_min
+- listen_sec_20d
+- mean_gap_hr_20d
+- risk_ewma_5d
+- sessions_7d_vs_pace
+- skip_rate_20d
+- skip_rate_full
+- song_rate_3d_vs_7d
+- song_rate_7d_vs_full
+- tenure_days
+- unique_artists_20d
+blocks:
+- profile
+- history_rates
+- plan_switches
+- event_recency
+- window_20d
+- short_windows
+- trends
+- exposure_risk
+- listening
+- last_moments
+- decayed
+- rhythm
+git_commit: cd5c037

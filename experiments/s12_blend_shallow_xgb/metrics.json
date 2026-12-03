@@ -1,0 +1,142 @@
+{
+  "forward": {
+    "auc_mean": 0.7613378349578962,
+    "auc_std": 0.016600668859159038,
+    "balacc_nested_mean": 0.6969916705753857,
+    "balacc_nested_std": 0.016309787766474505,
+    "flagged_nested_mean": 0.29978214496917377,
+    "flagged_nested_std": 0.0400064258236394,
+    "balacc_prior_mean": 0.6988547096066022,
+    "balacc_prior_std": 0.015304019226403813,
+    "flagged_prior_mean": 0.3112720070451648,
+    "flagged_prior_std": 0.009319756325832543,
+    "auc_pooled": 0.7603036677088388,
+    "ap_pooled": 0.1480247121807071,
+    "threshold_pooled": 0.054332536947153065,
+    "plateau_flagged_min": 0.2844112769485903,
+    "plateau_flagged_max": 0.3220956620406738
+  },
+  "forward_percentile": {
+    "auc_mean": 0.7612916617284694,
+    "auc_std": 0.016568984739905583,
+    "balacc_nested_mean": 0.6962920183324381,
+    "balacc_nested_std": 0.015915588544583862,
+    "flagged_nested_mean": 0.30007958779515626,
+    "flagged_nested_std": 0.04159266397058932
+  },
+  "final": {
+    "train_rate": 0.05008906179829143,
+    "test_flagged_prior": 0.44746813641060973
+  },
+  "comparisons": {
+    "percentile_minus_probability": {
+      "balacc": {
+        "mean_diff": -0.002562691274163901,
+        "std_diff": 0.006200908427513608,
+        "folds_better": 6,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "auc": {
+        "mean_diff": -4.617322942678618e-05,
+        "std_diff": 0.00016369478845854412,
+        "folds_better": 7,
+        "n_folds": 15,
+        "beats_noise": false
+      }
+    },
+    "best_single": "s10_shallow",
+    "blend_minus_single": {
+      "s10_shallow": {
+        "balacc": {
+          "mean_diff": -0.00014122268203031011,
+          "std_diff": 0.006704859997327404,
+          "folds_better": 7,
+          "n_folds": 15,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": -0.00113985437205677,
+          "std_diff": 0.002397586610140588,
+          "folds_better": 6,
+          "n_folds": 15,
+          "beats_noise": false
+        }
+      },
+      "s10_xgb": {
+        "balacc": {
+          "mean_diff": 4.728476422063051e-06,
+          "std_diff": 0.006307225045145274,
+          "folds_better": 8,
+          "n_folds": 15,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": 0.0027775447066826628,
+          "std_diff": 0.0023193896021097226,
+          "folds_better": 14,
+          "n_folds": 15,
+          "beats_noise": true
+        }
+      }
+    },
+    "blend_promoted": false,
+    "prior_minus_nested_threshold": {
+      "s10_shallow": {
+        "mean_diff": 0.004052656807346618,
+        "std_diff": 0.00936504446157333,
+        "folds_better": 10,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "s10_xgb": {
+        "mean_diff": 0.0019284875624921611,
+        "std_diff": 0.008528169103166942,
+        "folds_better": 8,
+        "n_folds": 15,
+        "beats_noise": false
+      },
+      "blend": {
+        "mean_diff": 0.0018630390312165549,
+        "std_diff": 0.006068166396867518,
+        "folds_better": 9,
+        "n_folds": 15,
+        "beats_noise": false
+      }
+    }
+  },
+  "oof_correlation": {
+    "spearman": {
+      "s10_shallow": {
+        "s10_shallow": 1.0,
+        "s10_xgb": 0.983
+      },
+      "s10_xgb": {
+        "s10_shallow": 0.983,
+        "s10_xgb": 1.0
+      }
+    },
+    "pearson": {
+      "s10_shallow": {
+        "s10_shallow": 1.0,
+        "s10_xgb": 0.9818
+      },
+      "s10_xgb": {
+        "s10_shallow": 0.9818,
+        "s10_xgb": 1.0
+      }
+    }
+  },
+  "forward_oct31": {
+    "auc_mean": 0.7487658950420305,
+    "auc_std": 0.016147280989538465,
+    "balacc_nested_mean": 0.6813060534379378,
+    "balacc_nested_std": 0.01551142351149007,
+    "flagged_nested_mean": 0.3477979657453725,
+    "flagged_nested_std": 0.030211275958844395,
+    "balacc_prior_mean": 0.6811843067446025,
+    "balacc_prior_std": 0.017973644609286615,
+    "flagged_prior_mean": 0.31604210882508915,
+    "flagged_prior_std": 0.010657290928581298
+  }
+}

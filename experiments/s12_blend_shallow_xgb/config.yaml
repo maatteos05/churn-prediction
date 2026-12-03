@@ -1,0 +1,6 @@
+name: s12_blend_shallow_xgb
+members:
+- s10_shallow
+- s10_xgb
+weights: equal
+git_commit: bba0602
