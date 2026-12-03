@@ -148,3 +148,5 @@ versions/s41_r2b_col095_raw.csv,s41_r2b_col095,0.7648 ± 0.0157,0.7038 ± 0.0128
 versions/s41_r2b_col100_raw.csv,s41_r2b_col100,0.7649 ± 0.0158,0.7046 ± 0.0156,0.4468,
 versions/s41_r2b_leaves6_raw.csv,s41_r2b_leaves6,0.7644 ± 0.0161,0.7011 ± 0.0157,0.4564,
 versions/s41_r2b_leaves8_raw.csv,s41_r2b_leaves8,0.7653 ± 0.0156,0.7071 ± 0.0110,0.4499,
+versions/s42_c9_r2bc_raw.csv,s42_c9_r2bc,0.7652 ± 0.0162,0.7047 ± 0.0145,0.4571,
+versions/s43_c9_r2b_prune10_raw.csv,s43_c9_r2b_prune10,0.7654 ± 0.0163,0.7022 ± 0.0134,0.4471,

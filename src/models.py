@@ -37,6 +37,8 @@ def _cats(X):
 
 def fit_lgbm(X, y, w, seed, params, valid=None, rounds=None):
     import lightgbm as lgb
+    params = dict(params)
+    patience = params.pop("early_stopping_patience", PATIENCE)  # optional, our own key (not a LightGBM one)
     model = lgb.LGBMClassifier(
         **{"subsample_freq": 1, "verbose": -1, "n_jobs": PHYSICAL_CORES, **params},
         n_estimators=rounds or ROUNDS, random_state=seed,
@@ -44,7 +46,7 @@ def fit_lgbm(X, y, w, seed, params, valid=None, rounds=None):
     kw = {}
     if valid:
         kw = dict(eval_set=[valid], eval_metric="auc",
-                  callbacks=[lgb.early_stopping(PATIENCE, verbose=False)])
+                  callbacks=[lgb.early_stopping(patience, verbose=False)])
     model.fit(X, y, sample_weight=w, **kw)
     gain = pd.Series(model.booster_.feature_importance("gain"), index=X.columns)
     return Fitted(lambda Z: model.predict_proba(Z)[:, 1], gain, model.best_iteration_ if valid else rounds)

@@ -189,7 +189,10 @@ versions:
   # --- round 28: a third rhythm horizon (laptop screen; vs s37_c9_rhythm2b) ---
   - {tag: s42_c9_r2bc, tier: screen, idea: "colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days)", base: s37_c9_rhythm2b, verdict: "screen failed (1/4): a third horizon adds nothing"}
   # --- round 29: pruning weak features (laptop screen; vs s37_c9_rhythm2b) ---
-  - {tag: s43_c9_r2b_prune10, tier: screen, idea: "colsample 0.9 + rhythm2b, 10 weakest/duplicate features removed", base: s37_c9_rhythm2b}
+  - {tag: s43_c9_r2b_prune10, tier: screen, idea: "colsample 0.9 + rhythm2b, 10 weakest/duplicate features removed", base: s37_c9_rhythm2b, verdict: "screen failed (1/4; Nov-10 BalAcc -0.0038)"}
+  # --- round 30: steadier choice of boosting rounds (laptop screens; vs s37_c9_rhythm2b) ---
+  - {tag: s44_r2b_patience200, tier: screen, idea: "colsample 0.9 + rhythm2b, early-stopping patience 200", base: s37_c9_rhythm2b}
+  - {tag: s44_r2b_patience400, tier: screen, idea: "colsample 0.9 + rhythm2b, early-stopping patience 400", base: s37_c9_rhythm2b}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
