@@ -227,7 +227,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 149 | `s42_c9_r2bc` | screen | colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days) | 0.7652 / 0.7047 | 0.7510 / 0.6845 | +0.0000 (8/15); -0.0012 (6/15); -0.0000 (5/15); -0.0016 (7/15) | s37_c9_rhythm2b | 45.7% | [versions/s42_c9_r2bc_raw.csv](../submissions/versions/s42_c9_r2bc_raw.csv) |  | screen failed (1/4): a third horizon adds nothing |
 | 150 | `s43_c9_r2b_prune10` | screen | colsample 0.9 + rhythm2b, 10 weakest/duplicate features removed | 0.7654 / 0.7022 | 0.7506 / 0.6857 | +0.0002 (7/15); -0.0038 (4/15); -0.0004 (7/15); -0.0004 (5/15) | s37_c9_rhythm2b | 44.7% | [versions/s43_c9_r2b_prune10_raw.csv](../submissions/versions/s43_c9_r2b_prune10_raw.csv) |  | screen failed (1/4; Nov-10 BalAcc -0.0038) |
 | 151 | `s44_r2b_patience200` | screen | colsample 0.9 + rhythm2b, early-stopping patience 200 | 0.7650 / 0.7050 | 0.7510 / 0.6860 | -0.0002 (1/15); -0.0009 (3/15); -0.0000 (2/15); -0.0001 (2/15) | s37_c9_rhythm2b | 45.1% |  |  | screen failed (0/4, all ~0): round choice is not a noise source |
-| 152 | `s44_r2b_patience400` | screen | colsample 0.9 + rhythm2b, early-stopping patience 400 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 152 | `s44_r2b_patience400` | screen | colsample 0.9 + rhythm2b, early-stopping patience 400 | 0.7650 / 0.7050 | 0.7510 / 0.6860 | -0.0002 (1/15); -0.0009 (3/15); -0.0000 (2/15); -0.0001 (2/15) | s37_c9_rhythm2b | 45.1% |  |  | screen failed (0/4, identical to patience 200) |
 
 ## Notes
 
