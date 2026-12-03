@@ -74,7 +74,7 @@ versions:
   - {tag: s16_full_linear, tier: full, idea: "Linear trees, 7 leaves", base: s8_ref_windows, verdict: "full: PASSED robust vs final model (all 4 up)"}
   - {tag: s16_full_hp13, tier: full, idea: "11 leaves, min_child 150, colsample 0.55", base: s8_ref_windows, verdict: "full: PASSED robust vs final model (all 4 up)"}
   - {tag: s16_full_hp06, tier: full, idea: "7 leaves, lr 0.01, min_child 30", base: s8_ref_windows, verdict: "full: PASSED robust vs final model (all 4 up)"}
-  - {tag: s16_full_sh_rhythm_oct6, tier: full, idea: "Shallow + rhythm + Oct 6 snapshot", base: s16_full_shallow}
+  - {tag: s16_full_sh_rhythm_oct6, tier: full, idea: "Shallow + rhythm + Oct 6 snapshot", base: s16_full_shallow, verdict: "full: PASSED robust vs final; vs s18: Oct-31 AUC +0.0027 but Oct-31 BalAcc -0.0002 (robust failed)"}
   # --- round 6 screens (vs s10_shallow) ---
   - {tag: s16_sh_rhythm_oct6, tier: screen, idea: "Shallow + rhythm + Oct 6", base: s10_shallow, verdict: "screen passed"}
   - {tag: s16_lin_rhythm_oct6, tier: screen, idea: "Linear trees + rhythm + Oct 6", base: s10_shallow, verdict: "screen passed"}
