@@ -193,6 +193,9 @@ versions:
   # --- round 30: steadier choice of boosting rounds (laptop screens; vs s37_c9_rhythm2b) ---
   - {tag: s44_r2b_patience200, tier: screen, idea: "colsample 0.9 + rhythm2b, early-stopping patience 200", base: s37_c9_rhythm2b, verdict: "screen failed (0/4, all ~0): round choice is not a noise source"}
   - {tag: s44_r2b_patience400, tier: screen, idea: "colsample 0.9 + rhythm2b, early-stopping patience 400", base: s37_c9_rhythm2b, verdict: "screen failed (0/4, identical to patience 200)"}
+  # --- round 31: diversity on the rhythm2b feature set (laptop screens; vs s37_c9_rhythm2b) ---
+  - {tag: s45_r2b_extra_trees, tier: screen, idea: "colsample 0.9 + rhythm2b + extra_trees", base: s37_c9_rhythm2b}
+  - {tag: s45_xgb_d3_r2b, tier: screen, idea: "XGBoost depth 3 on the rhythm2b features", base: s37_c9_rhythm2b}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
