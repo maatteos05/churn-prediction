@@ -93,9 +93,9 @@ versions:
   # --- round 8: full tier of passing screens + rhythm on other tree sizes ---
   - {tag: s19_full_lin_rhythm_oct6, tier: full, idea: "Linear trees + rhythm + Oct 6", base: s8_ref_windows}
   - {tag: s19_full_lin_daily, tier: full, idea: "Linear trees + 35 daily cutoffs", base: s8_ref_windows}
-  - {tag: s19_hp06_rhythm, tier: screen, idea: "7 leaves, lr 0.01 + rhythm", base: s10_shallow}
-  - {tag: s19_hp15_rhythm, tier: screen, idea: "5 leaves, min_child 300 + rhythm", base: s10_shallow}
-  - {tag: s19_hp13_rhythm, tier: screen, idea: "11 leaves, min_child 150 + rhythm", base: s10_shallow}
+  - {tag: s19_hp06_rhythm, tier: screen, idea: "7 leaves, lr 0.01 + rhythm", base: s10_shallow, verdict: "screen failed (2/4)"}
+  - {tag: s19_hp15_rhythm, tier: screen, idea: "5 leaves, min_child 300 + rhythm", base: s10_shallow, verdict: "screen failed (2/4)"}
+  - {tag: s19_hp13_rhythm, tier: screen, idea: "11 leaves, min_child 150 + rhythm", base: s10_shallow, verdict: "screen failed (Nov-10 AUC -0.0005)"}
   # --- round 9: rhythm2 block (screens; vs s10_shallow) ---
   - {tag: s20_sh_rhythm2, tier: screen, idea: "Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares)", base: s10_shallow}
   - {tag: s20_sh_rhythm2_only, tier: screen, idea: "Shallow + rhythm2 only", base: s10_shallow}

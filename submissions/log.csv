@@ -71,3 +71,6 @@ versions/s16_sh_sub06_raw.csv,s16_sh_sub06,0.7609 ± 0.0165,0.6991 ± 0.0155,0.4
 versions/s17_lin_daily_raw.csv,s17_lin_daily,0.7642 ± 0.0158,0.7006 ± 0.0162,0.4371,
 versions/s17_sh_daily_raw.csv,s17_sh_daily,0.7638 ± 0.0162,0.6989 ± 0.0170,0.4361,
 versions/s17_sh_dense_raw.csv,s17_sh_dense,0.7629 ± 0.0167,0.6982 ± 0.0179,0.4389,
+versions/s19_hp06_rhythm_raw.csv,s19_hp06_rhythm,0.7624 ± 0.0156,0.6993 ± 0.0155,0.4482,
+versions/s19_hp13_rhythm_raw.csv,s19_hp13_rhythm,0.7620 ± 0.0161,0.7028 ± 0.0121,0.4430,
+versions/s19_hp15_rhythm_raw.csv,s19_hp15_rhythm,0.7621 ± 0.0162,0.6995 ± 0.0139,0.4444,

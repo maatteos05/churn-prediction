@@ -120,12 +120,14 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 75 | `s18_full_sh_rhythm` | full | Shallow trees + rhythm (full tier of s15_sh_rhythm) | running / not run | | | s8_ref_windows | |  |  | pending |
 | 76 | `s19_full_lin_rhythm_oct6` | full | Linear trees + rhythm + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 77 | `s19_full_lin_daily` | full | Linear trees + 35 daily cutoffs | running / not run | | | s8_ref_windows | |  |  | pending |
-| 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
-| 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
-| 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
+| 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | 0.7624 / 0.6993 | 0.7476 / 0.6807 | -0.0001 (7/15); +0.0003 (6/15); +0.0000 (8/15); -0.0015 (7/15) | s10_shallow | 44.8% | [versions/s19_hp06_rhythm_raw.csv](../submissions/versions/s19_hp06_rhythm_raw.csv) |  | screen failed (2/4) |
+| 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | 0.7621 / 0.6995 | 0.7487 / 0.6819 | -0.0003 (5/15); +0.0005 (7/15); +0.0011 (8/15); -0.0003 (7/15) | s10_shallow | 44.4% | [versions/s19_hp15_rhythm_raw.csv](../submissions/versions/s19_hp15_rhythm_raw.csv) |  | screen failed (2/4) |
+| 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | 0.7620 / 0.7028 | 0.7486 / 0.6857 | -0.0005 (6/15); +0.0039 (11/15); +0.0010 (6/15); +0.0035 (9/15) | s10_shallow | 44.3% | [versions/s19_hp13_rhythm_raw.csv](../submissions/versions/s19_hp13_rhythm_raw.csv) |  | screen failed (Nov-10 AUC -0.0005) |
 | 81 | `s20_sh_rhythm2` | screen | Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares) | running / not run | | | s10_shallow | |  |  | pending |
 | 82 | `s20_sh_rhythm2_only` | screen | Shallow + rhythm2 only | running / not run | | | s10_shallow | |  |  | pending |
 | 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
+| 84 | `s21_full_sh_rhythm_bag15` | full | Shallow + rhythm, 15 bags | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
+| 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
 
 ## Notes
 
