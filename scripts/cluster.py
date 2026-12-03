@@ -73,8 +73,11 @@ def pull():
     local = set(pd.read_csv(C.SCOREBOARD, dtype=str)["tag"]) if C.SCOREBOARD.exists() else set()
     new = [t for t in done if t not in local]
     for tag in new:
-        if (C.EXPERIMENTS / tag).exists():
+        here = C.EXPERIMENTS / tag
+        if here.exists() and any(here.iterdir()):
             raise SystemExit(f"experiments/{tag} already exists here: not overwriting it")
+        if here.exists():
+            here.rmdir()  # empty placeholder that keeps the local queue from running it too
         run(SCP + ["-r", f"{HOST}:{REMOTE}/experiments/{tag}", str(C.EXPERIMENTS / tag)])
         row_file = C.ROOT / ".tmp" / f"row_{tag}.csv"
         run(SCP + [f"{HOST}:{REMOTE}/results/rows/{tag}.csv", str(row_file)])
