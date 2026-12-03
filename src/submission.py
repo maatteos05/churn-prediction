@@ -54,22 +54,27 @@ def write_submission(sub: pd.DataFrame, path):
         sub.to_csv(f, index=False)
 
 
-def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict) -> Path:
+def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict, version_only: bool = False) -> Path:
     """Save submissions/<date>_<tag>_<mode>.csv, copy it to latest.csv and
     submission.csv (the filename Kaggle requires), and add a row to log.csv.
+
+    version_only: save submissions/versions/<tag>_<mode>.csv instead and leave latest.csv and
+    submission.csv untouched. One file per model version, to be uploaded and scored by the user.
 
     `forward` holds the experiment's forward-split metrics. BalAcc is the one at the training churn rate,
     because that is the threshold used. The user fills in public_lb, so existing rows are kept as text.
     """
     check_format(sub, pd.read_csv(C.RAW / TEMPLATE, dtype={"id": str}))
-    C.SUBMISSIONS.mkdir(parents=True, exist_ok=True)
-    path = C.SUBMISSIONS / f"{date.today().isoformat()}_{tag}_{mode}.csv"
+    folder = C.SUBMISSIONS / "versions" if version_only else C.SUBMISSIONS
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (f"{tag}_{mode}.csv" if version_only else f"{date.today().isoformat()}_{tag}_{mode}.csv")
     write_submission(sub, path)
-    for copy in ("latest.csv", "submission.csv"):  # overwritten each time
-        shutil.copyfile(path, C.SUBMISSIONS / copy)
+    if not version_only:
+        for copy in ("latest.csv", "submission.csv"):  # overwritten each time
+            shutil.copyfile(path, C.SUBMISSIONS / copy)
     pm = lambda m: f"{forward[f'{m}_mean']:.4f} ± {forward[f'{m}_std']:.4f}"
     row = pd.DataFrame([{
-        "filename": path.name, "exp_tag": tag, "forward_auc": pm("auc"), "forward_balacc": pm("balacc_prior"),
+        "filename": path.relative_to(C.SUBMISSIONS).as_posix(), "exp_tag": tag, "forward_auc": pm("auc"), "forward_balacc": pm("balacc_prior"),
         "test_flagged_share": f"{sub.loc[is_real_user(sub['id']), 'target'].mean():.4f}", "public_lb": "",
     }])
     log = C.SUBMISSIONS / "log.csv"

@@ -2,14 +2,22 @@
 # tag: experiments/<tag>; base: tag compared fold-by-fold (same split seeds); lb: public LB if submitted.
 versions:
   # --- teammate's work (before Dec 3) ---
-  - {tag: s2_v3_lgbm, tier: full-3seeds, idea: "V3 baseline: LightGBM, 7 feature blocks, 5 snapshots", lb: 0.68660, verdict: "teammate baseline"}
-  - {tag: s3_e5_bag5, tier: full-3seeds, idea: "Lean features (3 blocks) + 5-seed bagging", lb: 0.69332, verdict: "teammate: accepted"}
-  - {tag: s4_lean_bag5_more_cutoffs, tier: full, idea: "Lean + bagging + Oct 11/16 cutoffs (current final submission)", lb: 0.69419, verdict: "teammate: FINAL"}
-  - {tag: s5_two_stage, tier: full, idea: "Final + two-stage visit-forecast model, averaged", lb: 0.68749, verdict: "teammate: hedge"}
+  - {tag: s2_v3_lgbm, file: 2026-12-01_s2_v3_lgbm_raw.csv, tier: full-3seeds, idea: "V3 baseline: LightGBM, 7 feature blocks, 5 snapshots", lb: 0.68660, verdict: "teammate baseline"}
+  - {tag: s3_e5_bag5, file: 2026-12-01_s3_e5_bag5_raw.csv, tier: full-3seeds, idea: "Lean features (3 blocks) + 5-seed bagging", lb: 0.69332, verdict: "teammate: accepted"}
+  - {tag: s4_lean_bag5_more_cutoffs, file: 2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv, tier: full, idea: "Lean + bagging + Oct 11/16 cutoffs (current final submission)", lb: 0.69419, verdict: "teammate: FINAL"}
+  - {tag: s5_two_stage, file: 2026-12-02_s5_two_stage_raw.csv, tier: full, idea: "Final + two-stage visit-forecast model, averaged", lb: 0.68749, verdict: "teammate: hedge"}
   # --- Dec 3 onwards ---
   - {tag: s8_ref_windows, tier: full, idea: "Final model re-run on this Windows machine (reference)", base: s4_lean_bag5_more_cutoffs, verdict: "reference"}
   - {tag: s8_history_cap30, tier: full, idea: "Final + 30-day history cap (same history length for Nov 10 and test)", base: s8_ref_windows}
   - {tag: s8_last_moments, tier: full, idea: "Final + last_moments block (last session, last 20 events, last-3 triggers)", base: s8_ref_windows}
+  # --- screening batch 1 (3 seeds, 1 bag; vs s9_screen_ref) ---
+  - {tag: s9_screen_ref, tier: screen, idea: "Screen reference: final model, 3 seeds, 1 bag", verdict: "reference"}
+  - {tag: s9_decayed, tier: screen, idea: "+ time-decayed counts (half-lives 3/10 d; KKBox-winner style)", base: s9_screen_ref}
+  - {tag: s9_drop_drift, tier: screen, idea: "- 2 top drifting features (full_span_vs_obs_ratio, tenure_days)", base: s9_screen_ref}
+  - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref}
+  - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref}
+  - {tag: s9_catboost, tier: screen, idea: "CatBoost instead of LightGBM (for blending)", base: s9_screen_ref}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
+  - "Screening rule, fixed before batch 1: an idea goes to the full tier if its Nov-10 AUC change vs s9_screen_ref is > 0 and at least 3 of the 4 mean changes are > 0."

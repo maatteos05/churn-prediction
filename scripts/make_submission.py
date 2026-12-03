@@ -20,8 +20,11 @@ from src.submission import build_submission, raw_threshold_flags, record_submiss
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tag", required=True)
-    tag = ap.parse_args().tag
+    ap.add_argument("--version-only", action="store_true",
+                    help="write submissions/versions/<tag>_raw.csv; leave latest.csv and submission.csv alone")
+    args = ap.parse_args()
+    tag = args.tag
     metrics = json.loads((C.EXPERIMENTS / tag / "metrics.json").read_text())
     final = pd.read_parquet(C.EXPERIMENTS / tag / "test_final.parquet")
     sub = build_submission(final["userId"], raw_threshold_flags(final["pred"], metrics["final"]["train_rate"]))
-    print(record_submission(sub, tag, "raw", metrics["forward"]))
+    print(record_submission(sub, tag, "raw", metrics["forward"], version_only=args.version_only))

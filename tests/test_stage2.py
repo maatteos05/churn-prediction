@@ -76,3 +76,24 @@ def test_submission_log_keeps_lb_scores_and_never_overwrites(project, monkeypatc
     assert pd.read_csv(log, dtype=str, keep_default_na=False)["public_lb"].tolist() == ["0.68400", ""]
     for copy in ("latest.csv", "submission.csv"):
         assert (C.SUBMISSIONS / copy).read_bytes() == second.read_bytes()
+
+
+def test_version_only_submission_leaves_the_current_final_file_alone(project, monkeypatch):
+    ids = [C.LOGGED_OUT_USER, "11", "12", "13"]
+    monkeypatch.setattr(submission, "N_ROWS", len(ids))
+    monkeypatch.setattr(C, "SUBMISSIONS", project / "submissions")
+    pd.DataFrame({"id": ids, "target": 0}).to_csv(C.RAW / submission.TEMPLATE, index=False)
+    forward = {"auc_mean": 0.75, "auc_std": 0.02, "balacc_prior_mean": 0.69, "balacc_prior_std": 0.01}
+    final = submission.record_submission(submission.build_submission(ids, [0, 1, 0, 0]), "final", "raw", forward)
+
+    path = submission.record_submission(submission.build_submission(ids, [1, 1, 1, 1]), "v2", "raw", forward,
+                                        version_only=True)
+    assert path == C.SUBMISSIONS / "versions" / "v2_raw.csv"
+    assert pd.read_csv(path)["target"].tolist() == [0, 1, 1, 1]  # pseudo-user still forced to 0
+    for copy in ("latest.csv", "submission.csv"):
+        assert (C.SUBMISSIONS / copy).read_bytes() == final.read_bytes()
+    log = pd.read_csv(C.SUBMISSIONS / "log.csv", dtype=str)
+    assert log["filename"].tolist() == [final.name, "versions/v2_raw.csv"]
+    with pytest.raises(FileExistsError):
+        submission.record_submission(submission.build_submission(ids, [1, 1, 1, 1]), "v2", "raw", forward,
+                                     version_only=True)
