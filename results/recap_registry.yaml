@@ -101,7 +101,7 @@ versions:
   - {tag: s20_sh_rhythm2_only, tier: screen, idea: "Shallow + rhythm2 only", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
   - {tag: s20_sh_rhythm2_oct6, tier: screen, idea: "Shallow + rhythm + rhythm2 + Oct 6", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
   # --- round 10: more bags, second model family ---
-  - {tag: s21_full_sh_rhythm_bag15, tier: full, idea: "Shallow + rhythm, 15 bags", base: s18_full_sh_rhythm}
+  - {tag: s21_full_sh_rhythm_bag15, tier: full, idea: "Shallow + rhythm, 15 bags", base: s18_full_sh_rhythm, verdict: "full: PASSED robust vs s18 (all 4 >= 0); 17 users differ from s18 -> steadier copy of the LB leader"}
   - {tag: s21_xgb_d2_rhythm, tier: screen, idea: "XGBoost depth 2 + rhythm", base: s10_shallow, verdict: "screen failed (Nov-10 AUC -0.0021)"}
   # --- round 11: full tier of the LB leaders ---
   - {tag: s22_full_hp15_rhythm, tier: full, idea: "5 leaves, min_child 300 + rhythm", base: s8_ref_windows, verdict: "full: slightly below s18 on all 4 (robust vs s18 failed)"}
@@ -133,8 +133,8 @@ versions:
   # --- round 17: hyperparameter tuning around shallow + rhythm + rhythm2 (cluster screens; vs s20_sh_rhythm2) ---
   - {tag: s29_r2_col05, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.5", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
   - {tag: s29_r2_col09, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.9", base: s20_sh_rhythm2, verdict: "screen failed (1/4)"}
-  - {tag: s29_r2_lambda20, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_lambda=20.0", base: s20_sh_rhythm2}
-  - {tag: s29_r2_alpha0, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_alpha=0.0", base: s20_sh_rhythm2}
+  - {tag: s29_r2_lambda20, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_lambda=20.0", base: s20_sh_rhythm2, verdict: "screen failed (2/4)"}
+  - {tag: s29_r2_alpha0, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_alpha=0.0", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
   - {tag: s29_r2_mcs30, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child_samples=30", base: s20_sh_rhythm2}
   - {tag: s29_r2_sub10, tier: screen, idea: "Shallow + rhythm + rhythm2, subsample=1.0", base: s20_sh_rhythm2}
   # --- round 15 (full tier) ---

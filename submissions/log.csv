@@ -102,3 +102,6 @@ versions/s28_r2_self_trend_raw.csv,s28_r2_self_trend,0.7634 ± 0.0156,0.7026 ± 
 versions/s29_r2_col05_raw.csv,s29_r2_col05,0.7631 ± 0.0155,0.7012 ± 0.0123,0.4468,
 versions/s26_full_hp13_rhythm2_oct6_raw.csv,s26_full_hp13_rhythm2_oct6,0.7641 ± 0.0163,0.7040 ± 0.0147,0.4409,
 versions/s29_r2_col09_raw.csv,s29_r2_col09,0.7644 ± 0.0158,0.7000 ± 0.0128,0.4395,
+versions/s21_full_sh_rhythm_bag15_raw.csv,s21_full_sh_rhythm_bag15,0.7633 ± 0.0159,0.7026 ± 0.0166,0.4440,
+versions/s29_r2_alpha0_raw.csv,s29_r2_alpha0,0.7639 ± 0.0158,0.7028 ± 0.0148,0.4506,
+versions/s29_r2_lambda20_raw.csv,s29_r2_lambda20,0.7637 ± 0.0159,0.7047 ± 0.0148,0.4447,
