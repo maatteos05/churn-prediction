@@ -224,6 +224,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 146 | `s41_r2b_col100` | screen | colsample 0.9 + rhythm2b, colsample_bytree=1.0 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 147 | `s41_r2b_leaves6` | screen | colsample 0.9 + rhythm2b, num_leaves=6 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 148 | `s41_r2b_leaves8` | screen | colsample 0.9 + rhythm2b, num_leaves=8 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 149 | `s42_c9_r2bc` | screen | colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days) | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 
 ## Notes
 

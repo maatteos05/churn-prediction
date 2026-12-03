@@ -223,3 +223,11 @@ def test_rhythm2b_matches_a_hand_computed_example():
     assert u["songs_last5_vs_mean"] == pytest.approx(1 / 2)
     assert u["active_days_14d_vs_usual"] == pytest.approx((3 / 14) / (7 / 30 + 0.05))  # 10, 5, 1 days ago
     assert np.isnan(out.loc[2, "gap_last5_vs_mean"])
+
+
+def test_rhythm2c_uses_the_longer_window():
+    rows = [(1, d, "NextSong", i) for i, d in enumerate([30.0, 25.0, 20.0, 15.0, 10.0, 5.0, 1.0], 1)]
+    out = build_features(events(rows), CUTOFF, ["rhythm2c"])
+    assert list(out.columns) == ["sess_dur_last10_vs_mean", "songs_last10_vs_mean", "gap_last10_vs_mean", "active_days_21d_vs_usual"]
+    assert np.isnan(out.loc[1, "gap_last10_vs_mean"])  # 6 gaps < 11 needed
+    assert out.loc[1, "active_days_21d_vs_usual"] == pytest.approx((5 / 21) / (7 / 30 + 0.05))  # 20, 15, 10, 5, 1 days ago

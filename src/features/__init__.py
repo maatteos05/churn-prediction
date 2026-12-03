@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.features import (
-    decayed, event_recency, exposure_risk, history_rates, last_moments, listening, plan_events, plan_switches, profile, rhythm, rhythm2, rhythm2b, rhythm3, self_trend, short_windows, trends, window_20d,
+    decayed, event_recency, exposure_risk, history_rates, last_moments, listening, plan_events, plan_switches, profile, rhythm, rhythm2, rhythm2b, rhythm2c, rhythm3, self_trend, short_windows, trends, window_20d,
 )
 from src.features.context import Context
 
@@ -21,6 +21,7 @@ BLOCKS = {
     "rhythm": rhythm.build,
     "rhythm2": rhythm2.build,
     "rhythm2b": rhythm2b.build,
+    "rhythm2c": rhythm2c.build,
     "rhythm3": rhythm3.build,
     "self_trend": self_trend.build,
     "plan_events": plan_events.build,

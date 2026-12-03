@@ -14,6 +14,11 @@ K, DAYS = 5, 14
 
 
 def build(ctx) -> pd.DataFrame:
+    return build_window(ctx, K, DAYS)
+
+
+def build_window(ctx, K, DAYS) -> pd.DataFrame:
+    """The rhythm2 ratios over the last K sessions and the last DAYS days (also used by rhythm2c)."""
     ev = ctx.obs[["userId", "sessionId", "time", "page"]]
     sess = ev.assign(song=(ev["page"] == "NextSong")).groupby(["userId", "sessionId"], sort=False).agg(
         start=("time", "min"), end=("time", "max"), songs=("song", "sum")).reset_index()
