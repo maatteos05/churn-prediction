@@ -1,0 +1,47 @@
+{
+  "new": "s8_history_cap30",
+  "base": "s8_ref_windows",
+  "eval": "all",
+  "rule": "robust",
+  "passed": false,
+  "checks": {
+    "nov10_auc_not_negative": false,
+    "nov10_balacc_not_negative": false,
+    "oct31_auc_not_negative": true,
+    "oct31_balacc_not_negative": true
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": -0.007206384852400319,
+        "std_diff": 0.0052396222820904875,
+        "folds_better": 2,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": -0.001196574528097827,
+        "std_diff": 0.00914367280042131,
+        "folds_better": 14,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": 0.0,
+        "std_diff": 0.0,
+        "folds_better": 0,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": 0.0,
+        "std_diff": 0.0,
+        "folds_better": 0,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}

@@ -70,6 +70,29 @@ def fmt_change(c):
     return f"{c['mean_diff']:+.4f} ({c['folds_better']}/{c['n_folds']})"
 
 
+def best_table(reg, lbs, top=8):
+    """Full-tier versions (6 split seeds x 5 bags, the final model's setup) ranked by expected test quality:
+    the mean of the Nov-10 and Oct-31 AUC (ranking quality; BalAcc at a fixed threshold is noisier)."""
+    rows = []
+    for e in reg["versions"]:
+        s, file = scores(e["tag"]), submission_file(e)
+        if e.get("tier") != "full" or s is None or not file or s["oct31_auc"] != s["oct31_auc"]:
+            continue
+        rows.append((0.5 * (s["nov10_auc"] + s["oct31_auc"]), 0.5 * (s["nov10_bal"] + s["oct31_bal"]), e, s, file))
+    rows.sort(key=lambda r: -r[0])
+    out = ["## Best submissions to upload (full tier, ranked by mean AUC of Nov 10 and Oct 31)", "",
+           "Upload from the top. Differences under ~0.002 are within noise, and the best of many versions "
+           "tested on the same users looks a little better offline than it really is.", "",
+           "| Rank | Version | Idea | Mean AUC | Mean BalAcc | Test flagged | Submission | Public LB |",
+           "|---|---|---|---|---|---|---|---|"]
+    for k, (auc, bal, e, s, file) in enumerate(rows[:top], 1):
+        flagged = f"{s['flagged']:.1%}" if s["flagged"] is not None else ""
+        lb = e.get("lb") or lbs.get(file, "")
+        out.append(f"| {k} | `{e['tag']}` | {e['idea']} | {auc:.4f} | {bal:.4f} | {flagged} | "
+                   f"[{file}](../submissions/{file}) | {lb} |")
+    return out + [""]
+
+
 def main():
     reg = yaml.safe_load(REGISTRY.read_text())
     lines = [
@@ -89,6 +112,7 @@ def main():
         "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     lbs = logged_lb()
+    lines[-2:-2] = best_table(reg, lbs) + ["## All versions", ""]
     for i, e in enumerate(reg["versions"], 1):
         s, file = scores(e["tag"]), submission_file(e)
         lb = e.get("lb") or lbs.get(file or "", "")

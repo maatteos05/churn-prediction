@@ -55,3 +55,6 @@ versions/s15_sh_drop_drift_raw.csv,s15_sh_drop_drift,0.7625 ± 0.0169,0.6985 ± 
 versions/s15_sh_extra_trees_raw.csv,s15_sh_extra_trees,0.7610 ± 0.0152,0.6994 ± 0.0115,0.4447,
 versions/s15_sh_oct6_raw.csv,s15_sh_oct6,0.7627 ± 0.0169,0.6974 ± 0.0152,0.4320,
 versions/s15_sh_rhythm_raw.csv,s15_sh_rhythm,0.7625 ± 0.0159,0.7011 ± 0.0128,0.4468,
+versions/s11_rhythm_raw.csv,s11_rhythm,0.7595 ± 0.0165,0.7007 ± 0.0131,0.4333,
+versions/s8_history_cap30_raw.csv,s8_history_cap30,0.7525 ± 0.0158,0.6971 ± 0.0152,0.4296,
+versions/s8_ref_cluster_raw.csv,s8_ref_cluster,0.7598 ± 0.0166,0.6983 ± 0.0169,0.4344,
