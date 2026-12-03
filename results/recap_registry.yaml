@@ -26,10 +26,10 @@ versions:
   - {tag: s10_lr01, tier: screen, idea: "LightGBM learning rate 0.01 (was 0.02).", base: s9_screen_ref, verdict: "screen PASSED (4/4 up)"}
   - {tag: s10_oct6, tier: screen, idea: "One more early snapshot: Oct 6 (5 days of history), weight 0.6.", base: s9_screen_ref, verdict: "screen PASSED (3/4 up)"}
   # --- full tier for ideas that passed a screen (vs s8_ref_windows) ---
-  - {tag: s11_decayed, tier: full, idea: "Final + time-decayed counts", base: s8_ref_windows}
+  - {tag: s11_decayed, tier: full, idea: "Final + time-decayed counts", base: s8_ref_windows, verdict: "full: FAILED promote (Oct-31 BalAcc -0.0024)"}
   - {tag: s11_drop_drift, tier: full, idea: "Final - 2 top drifting features", base: s8_ref_windows, verdict: "full: FAILED robust (Nov-10 BalAcc -0.0001, Oct-31 AUC -0.0002)"}
   - {tag: s11_rhythm, tier: full, idea: "Final + session rhythm features", base: s8_ref_windows, verdict: "full: FAILED promote (Nov-10 AUC -0.0003; other 3 up)"}
-  - {tag: s11_extra_trees, tier: full, idea: "Final with LightGBM extra_trees", base: s8_ref_windows}
+  - {tag: s11_extra_trees, tier: full, idea: "Final with LightGBM extra_trees", base: s8_ref_windows, verdict: "full: FAILED robust (Nov-10 AUC -0.0003, BalAcc -0.0016)"}
   # --- screening batch 3 (cluster; ideas from the second web search; vs s9_screen_ref) ---
   - {tag: s12_rhythm, tier: screen, idea: "+ session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies)", base: s9_screen_ref, verdict: "screen PASSED (4/4 up) -> full tier s11_rhythm"}
   - {tag: s12_nullimp, tier: screen, idea: "Every feature block, then null-importance selection (Kaggle technique)", base: s9_screen_ref, verdict: "screen FAILED (2/4 up)"}
@@ -76,20 +76,26 @@ versions:
   - {tag: s16_full_hp06, tier: full, idea: "7 leaves, lr 0.01, min_child 30", base: s8_ref_windows}
   - {tag: s16_full_sh_rhythm_oct6, tier: full, idea: "Shallow + rhythm + Oct 6 snapshot", base: s16_full_shallow}
   # --- round 6 screens (vs s10_shallow) ---
-  - {tag: s16_sh_rhythm_oct6, tier: screen, idea: "Shallow + rhythm + Oct 6", base: s10_shallow}
-  - {tag: s16_lin_rhythm_oct6, tier: screen, idea: "Linear trees + rhythm + Oct 6", base: s10_shallow}
-  - {tag: s16_lin_lambda10, tier: screen, idea: "Linear trees, linear_lambda 10", base: s10_shallow}
-  - {tag: s16_lin_leaves4, tier: screen, idea: "Linear trees, 4 leaves", base: s10_shallow}
-  - {tag: s16_sh_plan_events, tier: screen, idea: "Shallow + plan-change timing", base: s10_shallow}
-  - {tag: s16_sh_last_moments, tier: screen, idea: "Shallow + last-moments block", base: s10_shallow}
-  - {tag: s16_sh_mcs150, tier: screen, idea: "Shallow, min_child_samples 150", base: s10_shallow}
-  - {tag: s16_sh_sub06, tier: screen, idea: "Shallow, subsample 0.6, colsample 0.5", base: s10_shallow}
+  - {tag: s16_sh_rhythm_oct6, tier: screen, idea: "Shallow + rhythm + Oct 6", base: s10_shallow, verdict: "screen passed"}
+  - {tag: s16_lin_rhythm_oct6, tier: screen, idea: "Linear trees + rhythm + Oct 6", base: s10_shallow, verdict: "screen passed"}
+  - {tag: s16_lin_lambda10, tier: screen, idea: "Linear trees, linear_lambda 10", base: s10_shallow, verdict: "screen passed"}
+  - {tag: s16_lin_leaves4, tier: screen, idea: "Linear trees, 4 leaves", base: s10_shallow, verdict: "screen failed"}
+  - {tag: s16_sh_plan_events, tier: screen, idea: "Shallow + plan-change timing", base: s10_shallow, verdict: "screen failed"}
+  - {tag: s16_sh_last_moments, tier: screen, idea: "Shallow + last-moments block", base: s10_shallow, verdict: "screen failed"}
+  - {tag: s16_sh_mcs150, tier: screen, idea: "Shallow, min_child_samples 150", base: s10_shallow, verdict: "screen failed"}
+  - {tag: s16_sh_sub06, tier: screen, idea: "Shallow, subsample 0.6, colsample 0.5", base: s10_shallow, verdict: "screen failed"}
   # --- round 7: more training snapshots with simple trees (screens; vs s10_shallow) ---
-  - {tag: s17_sh_daily, tier: screen, idea: "Shallow trees + 35 daily cutoffs", base: s10_shallow}
-  - {tag: s17_lin_daily, tier: screen, idea: "Linear trees + 35 daily cutoffs", base: s10_shallow}
-  - {tag: s17_sh_dense, tier: screen, idea: "Shallow trees + 15 cutoffs (two per 5 days)", base: s10_shallow}
+  - {tag: s17_sh_daily, tier: screen, idea: "Shallow trees + 35 daily cutoffs", base: s10_shallow, verdict: "screen failed"}
+  - {tag: s17_lin_daily, tier: screen, idea: "Linear trees + 35 daily cutoffs", base: s10_shallow, verdict: "screen passed"}
+  - {tag: s17_sh_dense, tier: screen, idea: "Shallow trees + 15 cutoffs (two per 5 days)", base: s10_shallow, verdict: "screen failed"}
   # --- round 8: full tier of the best LB file ---
   - {tag: s18_full_sh_rhythm, tier: full, idea: "Shallow trees + rhythm (full tier of s15_sh_rhythm)", base: s8_ref_windows}
+  # --- round 8: full tier of passing screens + rhythm on other tree sizes ---
+  - {tag: s19_full_lin_rhythm_oct6, tier: full, idea: "Linear trees + rhythm + Oct 6", base: s8_ref_windows}
+  - {tag: s19_full_lin_daily, tier: full, idea: "Linear trees + 35 daily cutoffs", base: s8_ref_windows}
+  - {tag: s19_hp06_rhythm, tier: screen, idea: "7 leaves, lr 0.01 + rhythm", base: s10_shallow}
+  - {tag: s19_hp15_rhythm, tier: screen, idea: "5 leaves, min_child 300 + rhythm", base: s10_shallow}
+  - {tag: s19_hp13_rhythm, tier: screen, idea: "11 leaves, min_child 150 + rhythm", base: s10_shallow}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

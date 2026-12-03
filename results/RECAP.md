@@ -11,12 +11,13 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | Rank | Version | Idea | Mean AUC | Mean BalAcc | Test flagged | Submission | Public LB |
 |---|---|---|---|---|---|---|---|
 | 1 | `s5_two_stage` | Final + two-stage visit-forecast model, averaged | 0.7562 | 0.6908 | 44.2% | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
-| 2 | `s11_rhythm` | Final + session rhythm features | 0.7539 | 0.6911 | 43.3% | [versions/s11_rhythm_raw.csv](../submissions/versions/s11_rhythm_raw.csv) |  |
-| 3 | `s11_drop_drift` | Final - 2 top drifting features | 0.7534 | 0.6905 | 43.0% | [versions/s11_drop_drift_raw.csv](../submissions/versions/s11_drop_drift_raw.csv) |  |
-| 4 | `s4_lean_bag5_more_cutoffs` | Lean + bagging + Oct 11/16 cutoffs (current final submission) | 0.7533 | 0.6893 | 43.4% | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
-| 5 | `s8_ref_windows` | Final model re-run on this Windows machine (reference) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_windows_raw.csv](../submissions/versions/s8_ref_windows_raw.csv) |  |
-| 6 | `s8_ref_cluster` | Final model re-run on the school cluster (must match s8_ref_windows) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_cluster_raw.csv](../submissions/versions/s8_ref_cluster_raw.csv) |  |
-| 7 | `s8_history_cap30` | Final + 30-day history cap (same history length for Nov 10 and test) | 0.7497 | 0.6887 | 43.0% | [versions/s8_history_cap30_raw.csv](../submissions/versions/s8_history_cap30_raw.csv) |  |
+| 2 | `s11_decayed` | Final + time-decayed counts | 0.7539 | 0.6885 | 43.5% | [versions/s11_decayed_raw.csv](../submissions/versions/s11_decayed_raw.csv) |  |
+| 3 | `s11_rhythm` | Final + session rhythm features | 0.7539 | 0.6911 | 43.3% | [versions/s11_rhythm_raw.csv](../submissions/versions/s11_rhythm_raw.csv) |  |
+| 4 | `s11_extra_trees` | Final with LightGBM extra_trees | 0.7539 | 0.6911 | 44.0% | [versions/s11_extra_trees_raw.csv](../submissions/versions/s11_extra_trees_raw.csv) |  |
+| 5 | `s11_drop_drift` | Final - 2 top drifting features | 0.7534 | 0.6905 | 43.0% | [versions/s11_drop_drift_raw.csv](../submissions/versions/s11_drop_drift_raw.csv) |  |
+| 6 | `s4_lean_bag5_more_cutoffs` | Lean + bagging + Oct 11/16 cutoffs (current final submission) | 0.7533 | 0.6893 | 43.4% | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
+| 7 | `s8_ref_windows` | Final model re-run on this Windows machine (reference) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_windows_raw.csv](../submissions/versions/s8_ref_windows_raw.csv) |  |
+| 8 | `s8_ref_cluster` | Final model re-run on the school cluster (must match s8_ref_windows) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_cluster_raw.csv](../submissions/versions/s8_ref_cluster_raw.csv) |  |
 
 ## Uploaded files ranked by public LB
 
@@ -62,10 +63,10 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 18 | `s10_colsample04` | screen | LightGBM sampling 40% of features per tree (was 70%). | 0.7575 / 0.6962 | 0.7449 / 0.6812 | +0.0001 (8/15); +0.0003 (8/15); +0.0006 (9/15); +0.0004 (7/15) | s9_screen_ref | 43.0% | [versions/s10_colsample04_raw.csv](../submissions/versions/s10_colsample04_raw.csv) |  | screen PASSED (4/4 up, all tiny) |
 | 19 | `s10_lr01` | screen | LightGBM learning rate 0.01 (was 0.02). | 0.7585 / 0.6970 | 0.7456 / 0.6828 | +0.0011 (10/15); +0.0010 (6/15); +0.0013 (12/15); +0.0020 (10/15) | s9_screen_ref | 43.2% | [versions/s10_lr01_raw.csv](../submissions/versions/s10_lr01_raw.csv) |  | screen PASSED (4/4 up) |
 | 20 | `s10_oct6` | screen | One more early snapshot: Oct 6 (5 days of history), weight 0.6. | 0.7592 / 0.6973 | 0.7455 / 0.6802 | +0.0018 (10/15); +0.0013 (9/15); +0.0012 (9/15); -0.0006 (8/15) | s9_screen_ref | 42.2% | [versions/s10_oct6_raw.csv](../submissions/versions/s10_oct6_raw.csv) |  | screen PASSED (3/4 up) |
-| 21 | `s11_decayed` | full | Final + time-decayed counts | running / not run | | | s8_ref_windows | |  |  | pending |
+| 21 | `s11_decayed` | full | Final + time-decayed counts | 0.7608 / 0.6988 | 0.7471 / 0.6781 | +0.0011 (21/30); +0.0006 (16/30); +0.0002 (16/30); -0.0024 (11/30) | s8_ref_windows | 43.5% | [versions/s11_decayed_raw.csv](../submissions/versions/s11_decayed_raw.csv) |  | full: FAILED promote (Oct-31 BalAcc -0.0024) |
 | 22 | `s11_drop_drift` | full | Final - 2 top drifting features | 0.7601 / 0.6982 | 0.7466 / 0.6828 | +0.0003 (19/30); -0.0001 (15/30); -0.0002 (15/30); +0.0023 (18/30) | s8_ref_windows | 43.0% | [versions/s11_drop_drift_raw.csv](../submissions/versions/s11_drop_drift_raw.csv) |  | full: FAILED robust (Nov-10 BalAcc -0.0001, Oct-31 AUC -0.0002) |
 | 23 | `s11_rhythm` | full | Final + session rhythm features | 0.7595 / 0.7007 | 0.7483 / 0.6814 | -0.0003 (13/30); +0.0024 (19/30); +0.0014 (24/30); +0.0010 (18/30) | s8_ref_windows | 43.3% | [versions/s11_rhythm_raw.csv](../submissions/versions/s11_rhythm_raw.csv) |  | full: FAILED promote (Nov-10 AUC -0.0003; other 3 up) |
-| 24 | `s11_extra_trees` | full | Final with LightGBM extra_trees | running / not run | | | s8_ref_windows | |  |  | pending |
+| 24 | `s11_extra_trees` | full | Final with LightGBM extra_trees | 0.7594 / 0.6966 | 0.7484 / 0.6856 | -0.0003 (14/30); -0.0016 (14/30); +0.0015 (20/30); +0.0051 (20/30) | s8_ref_windows | 44.0% | [versions/s11_extra_trees_raw.csv](../submissions/versions/s11_extra_trees_raw.csv) |  | full: FAILED robust (Nov-10 AUC -0.0003, BalAcc -0.0016) |
 | 25 | `s12_rhythm` | screen | + session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies) | 0.7580 / 0.6979 | 0.7466 / 0.6823 | +0.0006 (9/15); +0.0020 (9/15); +0.0022 (13/15); +0.0015 (8/15) | s9_screen_ref | 43.7% | [versions/s12_rhythm_raw.csv](../submissions/versions/s12_rhythm_raw.csv) | 0.69510 | screen PASSED (4/4 up) -> full tier s11_rhythm |
 | 26 | `s12_nullimp` | screen | Every feature block, then null-importance selection (Kaggle technique) | 0.7603 / 0.6964 | 0.7442 / 0.6768 | +0.0029 (10/15); +0.0004 (8/15); -0.0001 (8/15); -0.0040 (6/15) | s9_screen_ref | 42.3% | [versions/s12_nullimp_raw.csv](../submissions/versions/s12_nullimp_raw.csv) |  | screen FAILED (2/4 up) |
 | 27 | `s12_blend_lgb_cat` | screen | Equal blend of LightGBM + CatBoost screens | 0.7592 / 0.6944 | 0.7484 / 0.6802 | +0.0018 (12/15); -0.0016 (6/15); +0.0041 (13/15); -0.0006 (7/15) | s9_screen_ref | 44.2% | [versions/s12_blend_lgb_cat_raw.csv](../submissions/versions/s12_blend_lgb_cat_raw.csv) | 0.69153 | screen FAILED (AUC up at both dates, BalAcc down at both) |
@@ -105,18 +106,23 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 61 | `s16_full_hp13` | full | 11 leaves, min_child 150, colsample 0.55 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 62 | `s16_full_hp06` | full | 7 leaves, lr 0.01, min_child 30 | running / not run | | | s8_ref_windows | |  |  | pending |
 | 63 | `s16_full_sh_rhythm_oct6` | full | Shallow + rhythm + Oct 6 snapshot | running / not run | | | s16_full_shallow | |  |  | pending |
-| 64 | `s16_sh_rhythm_oct6` | screen | Shallow + rhythm + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
-| 65 | `s16_lin_rhythm_oct6` | screen | Linear trees + rhythm + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
-| 66 | `s16_lin_lambda10` | screen | Linear trees, linear_lambda 10 | running / not run | | | s10_shallow | |  |  | pending |
-| 67 | `s16_lin_leaves4` | screen | Linear trees, 4 leaves | running / not run | | | s10_shallow | |  |  | pending |
-| 68 | `s16_sh_plan_events` | screen | Shallow + plan-change timing | running / not run | | | s10_shallow | |  |  | pending |
-| 69 | `s16_sh_last_moments` | screen | Shallow + last-moments block | running / not run | | | s10_shallow | |  |  | pending |
-| 70 | `s16_sh_mcs150` | screen | Shallow, min_child_samples 150 | running / not run | | | s10_shallow | |  |  | pending |
-| 71 | `s16_sh_sub06` | screen | Shallow, subsample 0.6, colsample 0.5 | running / not run | | | s10_shallow | |  |  | pending |
-| 72 | `s17_sh_daily` | screen | Shallow trees + 35 daily cutoffs | running / not run | | | s10_shallow | |  |  | pending |
-| 73 | `s17_lin_daily` | screen | Linear trees + 35 daily cutoffs | running / not run | | | s10_shallow | |  |  | pending |
-| 74 | `s17_sh_dense` | screen | Shallow trees + 15 cutoffs (two per 5 days) | running / not run | | | s10_shallow | |  |  | pending |
+| 64 | `s16_sh_rhythm_oct6` | screen | Shallow + rhythm + Oct 6 | 0.7638 / 0.7042 | 0.7511 / 0.6839 | +0.0013 (9/15); +0.0052 (14/15); +0.0035 (10/15); +0.0017 (8/15) | s10_shallow | 43.2% | [versions/s16_sh_rhythm_oct6_raw.csv](../submissions/versions/s16_sh_rhythm_oct6_raw.csv) |  | screen passed |
+| 65 | `s16_lin_rhythm_oct6` | screen | Linear trees + rhythm + Oct 6 | 0.7635 / 0.7007 | 0.7519 / 0.6805 | +0.0011 (9/15); +0.0017 (11/15); +0.0043 (11/15); -0.0016 (5/15) | s10_shallow | 43.0% | [versions/s16_lin_rhythm_oct6_raw.csv](../submissions/versions/s16_lin_rhythm_oct6_raw.csv) |  | screen passed |
+| 66 | `s16_lin_lambda10` | screen | Linear trees, linear_lambda 10 | 0.7628 / 0.6984 | 0.7480 / 0.6837 | +0.0003 (10/15); -0.0006 (6/15); +0.0003 (7/15); +0.0015 (9/15) | s10_shallow | 44.7% | [versions/s16_lin_lambda10_raw.csv](../submissions/versions/s16_lin_lambda10_raw.csv) |  | screen passed |
+| 67 | `s16_lin_leaves4` | screen | Linear trees, 4 leaves | 0.7616 / 0.6990 | 0.7486 / 0.6801 | -0.0009 (5/15); +0.0000 (6/15); +0.0010 (10/15); -0.0021 (9/15) | s10_shallow | 44.7% | [versions/s16_lin_leaves4_raw.csv](../submissions/versions/s16_lin_leaves4_raw.csv) |  | screen failed |
+| 68 | `s16_sh_plan_events` | screen | Shallow + plan-change timing | 0.7619 / 0.6992 | 0.7476 / 0.6818 | -0.0006 (6/15); +0.0002 (6/15); +0.0000 (9/15); -0.0003 (8/15) | s10_shallow | 45.8% | [versions/s16_sh_plan_events_raw.csv](../submissions/versions/s16_sh_plan_events_raw.csv) |  | screen failed |
+| 69 | `s16_sh_last_moments` | screen | Shallow + last-moments block | 0.7618 / 0.6983 | 0.7482 / 0.6837 | -0.0007 (8/15); -0.0007 (7/15); +0.0006 (10/15); +0.0015 (9/15) | s10_shallow | 44.4% | [versions/s16_sh_last_moments_raw.csv](../submissions/versions/s16_sh_last_moments_raw.csv) |  | screen failed |
+| 70 | `s16_sh_mcs150` | screen | Shallow, min_child_samples 150 | 0.7624 / 0.6992 | 0.7474 / 0.6830 | -0.0001 (6/15); +0.0002 (8/15); -0.0002 (6/15); +0.0008 (6/15) | s10_shallow | 44.3% | [versions/s16_sh_mcs150_raw.csv](../submissions/versions/s16_sh_mcs150_raw.csv) |  | screen failed |
+| 71 | `s16_sh_sub06` | screen | Shallow, subsample 0.6, colsample 0.5 | 0.7609 / 0.6991 | 0.7493 / 0.6857 | -0.0016 (3/15); +0.0001 (7/15); +0.0017 (9/15); +0.0036 (11/15) | s10_shallow | 44.4% | [versions/s16_sh_sub06_raw.csv](../submissions/versions/s16_sh_sub06_raw.csv) |  | screen failed |
+| 72 | `s17_sh_daily` | screen | Shallow trees + 35 daily cutoffs | 0.7638 / 0.6989 | 0.7512 / 0.6771 | +0.0013 (10/15); -0.0001 (6/15); +0.0036 (9/15); -0.0050 (5/15) | s10_shallow | 43.6% | [versions/s17_sh_daily_raw.csv](../submissions/versions/s17_sh_daily_raw.csv) |  | screen failed |
+| 73 | `s17_lin_daily` | screen | Linear trees + 35 daily cutoffs | 0.7642 / 0.7006 | 0.7517 / 0.6801 | +0.0017 (11/15); +0.0016 (9/15); +0.0041 (11/15); -0.0021 (7/15) | s10_shallow | 43.7% | [versions/s17_lin_daily_raw.csv](../submissions/versions/s17_lin_daily_raw.csv) |  | screen passed |
+| 74 | `s17_sh_dense` | screen | Shallow trees + 15 cutoffs (two per 5 days) | 0.7629 / 0.6982 | 0.7531 / 0.6818 | +0.0004 (8/15); -0.0008 (7/15); +0.0055 (11/15); -0.0004 (8/15) | s10_shallow | 43.9% | [versions/s17_sh_dense_raw.csv](../submissions/versions/s17_sh_dense_raw.csv) |  | screen failed |
 | 75 | `s18_full_sh_rhythm` | full | Shallow trees + rhythm (full tier of s15_sh_rhythm) | running / not run | | | s8_ref_windows | |  |  | pending |
+| 76 | `s19_full_lin_rhythm_oct6` | full | Linear trees + rhythm + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
+| 77 | `s19_full_lin_daily` | full | Linear trees + 35 daily cutoffs | running / not run | | | s8_ref_windows | |  |  | pending |
+| 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
+| 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
+| 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
 
 ## Notes
 

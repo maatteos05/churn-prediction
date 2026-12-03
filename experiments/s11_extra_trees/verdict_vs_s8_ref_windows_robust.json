@@ -1,0 +1,47 @@
+{
+  "new": "s11_extra_trees",
+  "base": "s8_ref_windows",
+  "eval": "all",
+  "rule": "robust",
+  "passed": false,
+  "checks": {
+    "nov10_auc_not_negative": false,
+    "nov10_balacc_not_negative": false,
+    "oct31_auc_not_negative": true,
+    "oct31_balacc_not_negative": true
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": -0.00033283726395306004,
+        "std_diff": 0.004530988940283394,
+        "folds_better": 14,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": -0.0016077824818638694,
+        "std_diff": 0.010181546171145917,
+        "folds_better": 14,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": 0.0014997547280910925,
+        "std_diff": 0.005184124598954966,
+        "folds_better": 20,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": 0.005118261467201268,
+        "std_diff": 0.010749877093093666,
+        "folds_better": 20,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}
