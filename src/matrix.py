@@ -49,7 +49,7 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool, c
             m.index = m.index.astype(str)
             tmp = path.with_suffix(".tmp")
             m.reset_index(names="userId").to_parquet(tmp)
-            tmp.rename(path)
+            tmp.replace(path)  # replace overwrites on every OS (rename fails on Windows)
         out[cutoff] = pd.read_parquet(path)
     return out
 

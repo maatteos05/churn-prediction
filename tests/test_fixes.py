@@ -84,3 +84,11 @@ def test_rounds_come_from_a_user_disjoint_inner_split(monkeypatch, family):
     assert len(final_X) == len(X) and final_valid is None and rounds == 17
     assert fitted.best_iteration == 17
     assert "valid" not in inspect.signature(models.fit_model).parameters
+
+
+def test_scoreboard_accepts_a_second_row(project):
+    """Windows regression: Path.rename refused to overwrite the existing scoreboard."""
+    from src.experiment import append_row
+    append_row({"tag": "a", "x": 1})
+    append_row({"tag": "b", "x": 2})
+    assert pd.read_csv(C.SCOREBOARD)["tag"].tolist() == ["a", "b"]

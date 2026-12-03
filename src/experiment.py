@@ -75,4 +75,4 @@ def append_row(row: dict):
         new = pd.concat([old, new.astype(str)], ignore_index=True)
     tmp = C.SCOREBOARD.with_suffix(".tmp")
     new.to_csv(tmp, index=False)
-    tmp.rename(C.SCOREBOARD)
+    tmp.replace(C.SCOREBOARD)  # replace, not rename: rename refuses to overwrite on Windows
