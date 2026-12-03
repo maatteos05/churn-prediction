@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import time
 
 import numpy as np
 import pandas as pd
@@ -51,8 +52,20 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool, c
             tmp = path.with_suffix(f".{os.getpid()}.tmp")  # jobs building the same file can't collide
             m.reset_index(names="userId").to_parquet(tmp)
             tmp.replace(path)  # replace overwrites on every OS (rename fails on Windows)
-        out[cutoff] = pd.read_parquet(path)
+        out[cutoff] = _read_retrying(path)
     return out
+
+
+def _read_retrying(path, attempts=6):
+    """On the cluster's NFS, a read can hit "stale file handle" while another job replaces the same
+    cache file (with identical content). Retry after a short wait instead of failing the job."""
+    for i in range(attempts):
+        try:
+            return pd.read_parquet(path)
+        except OSError:
+            if i == attempts - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def load_dataset(cfg: dict):
