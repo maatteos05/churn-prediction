@@ -1,0 +1,7 @@
+name: s25_blend_rhythm_lin_hp13
+members:
+- s18_full_sh_rhythm
+- s16_full_linear
+- s16_full_hp13
+weights: equal
+git_commit: 49a6c9f

@@ -87,3 +87,4 @@ versions/s23_rh_cat_onehot_raw.csv,s23_rh_cat_onehot,0.7617 ± 0.0164,0.6977 ± 
 versions/s23_rh_no_last_page_raw.csv,s23_rh_no_last_page,0.7614 ± 0.0175,0.7004 ± 0.0163,0.4492,
 versions/s23_rh_user_balance_raw.csv,s23_rh_user_balance,0.7531 ± 0.0189,0.6754 ± 0.0231,0.3186,
 versions/s8_last_moments_raw.csv,s8_last_moments,0.7600 ± 0.0165,0.6979 ± 0.0169,0.4330,
+versions/s25_blend_rhythm_lin_hp13_raw.csv,s25_blend_rhythm_lin_hp13,0.7633 ± 0.0161,0.7007 ± 0.0164,0.4492,
