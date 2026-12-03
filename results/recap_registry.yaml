@@ -103,6 +103,8 @@ versions:
   # --- round 10: more bags, second model family ---
   - {tag: s21_full_sh_rhythm_bag15, tier: full, idea: "Shallow + rhythm, 15 bags", base: s18_full_sh_rhythm}
   - {tag: s21_xgb_d2_rhythm, tier: screen, idea: "XGBoost depth 2 + rhythm", base: s10_shallow}
+  # --- round 11: full tier of the LB leaders ---
+  - {tag: s22_full_hp15_rhythm, tier: full, idea: "5 leaves, min_child 300 + rhythm", base: s8_ref_windows}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
