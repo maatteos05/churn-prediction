@@ -13,3 +13,7 @@ versions/s8_ref_windows_raw.csv,s8_ref_windows,0.7598 ± 0.0166,0.6983 ± 0.0169
 versions/s9_decayed_raw.csv,s9_decayed,0.7596 ± 0.0167,0.6986 ± 0.0136,0.4316,
 versions/s9_drop_drift_raw.csv,s9_drop_drift,0.7595 ± 0.0170,0.6958 ± 0.0114,0.4323,
 versions/s9_screen_ref_raw.csv,s9_screen_ref,0.7574 ± 0.0164,0.6959 ± 0.0104,0.4344,
+versions/s9_extra_trees_raw.csv,s9_extra_trees,0.7582 ± 0.0152,0.6947 ± 0.0137,0.4392,
+versions/s9_equal_weights_raw.csv,s9_equal_weights,0.7594 ± 0.0173,0.6983 ± 0.0146,0.4333,
+versions/s9_catboost_raw.csv,s9_catboost,0.7575 ± 0.0154,0.6916 ± 0.0149,0.4492,
+versions/s12_blend_lgb_cat_raw.csv,s12_blend_lgb_cat,0.7592 ± 0.0160,0.6944 ± 0.0152,0.4416,

@@ -1,0 +1,6 @@
+name: s12_blend_lgb_cat
+members:
+- s9_screen_ref
+- s9_catboost
+weights: equal
+git_commit: cd5c037

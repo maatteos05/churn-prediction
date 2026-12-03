@@ -29,11 +29,11 @@ from src.validation import pooled_scores, summarize
 KEYS = ["split_seed", "fold", "userId", "target"]
 
 
-def load_oof(members) -> pd.DataFrame:
+def load_oof(members, name="oof_forward.parquet") -> pd.DataFrame:
     """OOF scores side by side, after checking that members share rows, folds and training churn rates."""
     wide = None
     for m in members:
-        f = pd.read_parquet(C.EXPERIMENTS / m / "oof_forward.parquet")[KEYS + ["train_rate", "pred"]]
+        f = pd.read_parquet(C.EXPERIMENTS / m / name)[KEYS + ["train_rate", "pred"]]
         f = f.rename(columns={"pred": m})
         if wide is None:
             wide = f
@@ -105,12 +105,22 @@ def main(members, tag):
                         "blend_promoted": wins, "prior_minus_nested_threshold": rules},
         "oof_correlation": {k: v.round(4).to_dict() for k, v in corr.items()},
     }
+    # second forward date (Oct 31), so blends face the same four-score rules as single models
+    if all((C.EXPERIMENTS / m / "oof_forward_oct31.parquet").exists() for m in members):
+        oof31 = load_oof(members, "oof_forward_oct31.parquet")
+        prob31 = pd.concat([probability_blend_folds(g, members).assign(split_seed=s)
+                            for s, g in oof31.groupby("split_seed")], ignore_index=True)
+        metrics["forward_oct31"] = summarize(prob31)
+    else:
+        prob31 = None
     out.mkdir(parents=True)
     commit = git_state()
     (out / "config.yaml").write_text(yaml.safe_dump(
         {"name": tag, "members": members, "weights": "equal", "git_commit": commit}, sort_keys=False))
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
     prob.to_csv(out / "folds_forward.csv", index=False)
+    if prob31 is not None:
+        prob31.to_csv(out / "folds_forward_oct31.csv", index=False)
     pct.to_csv(out / "folds_forward_percentile.csv", index=False)
     oof.assign(pred=oof[members].mean(axis=1)).to_parquet(out / "oof_forward.parquet")
     final.rename("pred").rename_axis("userId").reset_index().to_parquet(out / "test_final.parquet")

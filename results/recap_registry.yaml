@@ -16,7 +16,7 @@ versions:
   - {tag: s9_drop_drift, tier: screen, idea: "- 2 top drifting features (full_span_vs_obs_ratio, tenure_days)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_drop_drift"}
   - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_extra_trees"}
   - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref, verdict: "screen FAILED (2/4 up)"}
-  - {tag: s9_catboost, tier: screen, idea: "CatBoost instead of LightGBM (for blending)", base: s9_screen_ref}
+  - {tag: s9_catboost, tier: screen, idea: "CatBoost instead of LightGBM (for blending)", base: s9_screen_ref, verdict: "screen FAILED alone (2/4 up); used in blends"}
   - {tag: s8_ref_cluster, tier: full, idea: "Final model re-run on the school cluster (must match s8_ref_windows)", base: s8_ref_windows, verdict: "reproduction check"}
   # --- screening batch 2 (cluster; vs s9_screen_ref) ---
   - {tag: s10_xgb, tier: screen, idea: "XGBoost on the final model's features and snapshots (diversity for blending).", base: s9_screen_ref}
@@ -32,6 +32,7 @@ versions:
   # --- screening batch 3 (cluster; ideas from the second web search; vs s9_screen_ref) ---
   - {tag: s12_rhythm, tier: screen, idea: "+ session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies)", base: s9_screen_ref}
   - {tag: s12_nullimp, tier: screen, idea: "Every feature block, then null-importance selection (Kaggle technique)", base: s9_screen_ref}
+  - {tag: s12_blend_lgb_cat, tier: screen, idea: "Equal blend of LightGBM + CatBoost screens", base: s9_screen_ref, verdict: "screen FAILED (AUC up at both dates, BalAcc down at both)"}
   - {tag: s12_blend_lgb_xgb, tier: screen, idea: "Equal blend of LightGBM + XGBoost screens (KKBox winner's final ensemble)", base: s9_screen_ref}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
