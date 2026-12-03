@@ -173,7 +173,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 99 | `s26_full_hp13_rhythm2_oct6` | full | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7641 / 0.7040 | 0.7539 / 0.6821 | +0.0044 (25/30); +0.0058 (21/30); +0.0070 (28/30); +0.0017 (16/30) | s8_ref_windows | 44.1% | [versions/s26_full_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s26_full_hp13_rhythm2_oct6_raw.csv) | 0.69425 | full: PASSED robust vs final (+0.0044/+0.0058/+0.0070/+0.0017); slightly below 7-leaf version |
 | 100 | `s27_blend_shallow_rhythm` | full | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7638 / 0.7023 | 0.7510 / 0.6836 | -0.0005 (6/30); -0.0020 (14/30); -0.0012 (3/30); -0.0004 (15/30) | s24_full_sh_rhythm2 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 | public LB 0.70412 (2nd best); 24 users differ from s18 -> safest hedge |
 | 101 | `s28_r2_self_trend` | screen | Shallow + rhythm + rhythm2 + self_trend | 0.7634 / 0.7026 | 0.7478 / 0.6827 | -0.0008 (6/15); -0.0003 (5/15); -0.0031 (5/15); -0.0026 (5/15) | s20_sh_rhythm2 | 44.7% | [versions/s28_r2_self_trend_raw.csv](../submissions/versions/s28_r2_self_trend_raw.csv) | 0.70278 | screen failed (0/4: page-mix trends add noise) |
-| 102 | `s28_r2_leaves5` | screen | Shallow + rhythm + rhythm2, 5 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 102 | `s28_r2_leaves5` | screen | Shallow + rhythm + rhythm2, 5 leaves | 0.7637 / 0.7000 | 0.7497 / 0.6823 | -0.0006 (6/15); -0.0030 (6/15); -0.0012 (2/15); -0.0030 (6/15) | s20_sh_rhythm2 | 45.4% |  |  | pending |
 | 103 | `s28_r2_leaves10` | screen | Shallow + rhythm + rhythm2, 10 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
@@ -202,8 +202,8 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 128 | `s32_rs14` | screen | rhythm2 search: num_leaves=7, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=2.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 129 | `s32_rs15` | screen | rhythm2 search: num_leaves=10, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=5.0, reg_alpha=1.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 130 | `s32_rs16` | screen | rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=1.0, subsample=0.8, reg_lambda=1.0, reg_alpha=2.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
-| 131 | `s33_r2_rhythm3` | screen | Shallow + rhythm + rhythm2 + rhythm3 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
-| 132 | `s33_r3_no_rhythm` | screen | Shallow + rhythm2 + rhythm3 (no rhythm) | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 131 | `s33_r2_rhythm3` | screen | Shallow + rhythm + rhythm2 + rhythm3 | 0.7640 / 0.7031 | 0.7498 / 0.6851 | -0.0002 (6/15); +0.0001 (9/15); -0.0011 (5/15); -0.0001 (9/15) | s20_sh_rhythm2 | 44.6% | [versions/s33_r2_rhythm3_raw.csv](../submissions/versions/s33_r2_rhythm3_raw.csv) |  | screen failed (1/4): adds nothing on top of rhythm + rhythm2 |
+| 132 | `s33_r3_no_rhythm` | screen | Shallow + rhythm2 + rhythm3 (no rhythm) | 0.7639 / 0.7001 | 0.7500 / 0.6862 | -0.0003 (6/15); -0.0029 (6/15); -0.0010 (5/15); +0.0009 (7/15) | s20_sh_rhythm2 | 45.2% | [versions/s33_r3_no_rhythm_raw.csv](../submissions/versions/s33_r3_no_rhythm_raw.csv) |  | screen failed (1/4): rhythm3 does not replace rhythm |
 | 133 | `s34_full_sh_rhythm_active` | full | s18 trained on churners + active stayers only | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
 
 ## Notes
