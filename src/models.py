@@ -11,6 +11,15 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from src.exposure import MIN_RATE
 
+# Threads only change speed, never predictions: on the real data LightGBM gave identical predictions
+# with 12, 6, 4 or 2 threads (Dec 3). Physical cores were slightly faster than all logical threads.
+# Training the 5 bags side by side was also identical but no faster, so bags stay sequential.
+try:
+    from joblib import cpu_count
+    PHYSICAL_CORES = max(1, cpu_count(only_physical_cores=True))
+except Exception:  # pragma: no cover
+    PHYSICAL_CORES = 1
+
 ROUNDS, PATIENCE = 3000, 75
 INNER_SPLITS = 5  # 1/5 of the training users choose the number of rounds
 
@@ -29,7 +38,7 @@ def _cats(X):
 def fit_lgbm(X, y, w, seed, params, valid=None, rounds=None):
     import lightgbm as lgb
     model = lgb.LGBMClassifier(
-        **{"subsample_freq": 1, "verbose": -1, "n_jobs": -1, **params},
+        **{"subsample_freq": 1, "verbose": -1, "n_jobs": PHYSICAL_CORES, **params},
         n_estimators=rounds or ROUNDS, random_state=seed,
     )
     kw = {}
