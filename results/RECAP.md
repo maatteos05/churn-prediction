@@ -74,7 +74,7 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | 50 | `s14_weights_steep` | screen | Steeper snapshot weights: 0.3 (Oct 11) to 1.0 (Nov 10). | 0.7568 / 0.6943 | 0.7446 / 0.6814 | -0.0006 (7/15); -0.0016 (7/15); +0.0003 (8/15); +0.0006 (6/15) | s9_screen_ref | 43.4% | [versions/s14_weights_steep_raw.csv](../submissions/versions/s14_weights_steep_raw.csv) |  | screen failed |
 | 51 | `s14_linear_tree` | screen | LightGBM linear trees (a linear model in each leaf), 7 leaves. | 0.7628 / 0.6993 | 0.7479 / 0.6856 | +0.0053 (14/15); +0.0033 (9/15); +0.0036 (12/15); +0.0048 (8/15) | s9_screen_ref | 44.6% | [versions/s14_linear_tree_raw.csv](../submissions/versions/s14_linear_tree_raw.csv) |  | screen passed |
 | 52 | `s14_path_smooth` | screen | LightGBM path_smooth 20 (leaf values shrunk toward their parent). | 0.7583 / 0.6957 | 0.7455 / 0.6807 | +0.0009 (10/15); -0.0002 (5/15); +0.0012 (9/15); -0.0001 (9/15) | s9_screen_ref | 43.1% | [versions/s14_path_smooth_raw.csv](../submissions/versions/s14_path_smooth_raw.csv) |  | screen failed |
-| 53 | `s15_sh_rhythm` | screen | Shallow (7 leaves) + rhythm block | 0.7625 / 0.7011 | 0.7499 / 0.6855 | +0.0000 (8/15); +0.0021 (10/15); +0.0023 (11/15); +0.0033 (9/15) | s10_shallow | 44.7% | [versions/s15_sh_rhythm_raw.csv](../submissions/versions/s15_sh_rhythm_raw.csv) |  | screen passed (4/4 up, Nov-10 AUC +0.0000) |
+| 53 | `s15_sh_rhythm` | screen | Shallow (7 leaves) + rhythm block | 0.7625 / 0.7011 | 0.7499 / 0.6855 | +0.0000 (8/15); +0.0021 (10/15); +0.0023 (11/15); +0.0033 (9/15) | s10_shallow | 44.7% | [versions/s15_sh_rhythm_raw.csv](../submissions/versions/s15_sh_rhythm_raw.csv) |  | screen passed; BEST public LB of the files uploaded so far (user, Dec 3) |
 | 54 | `s15_sh_decayed` | screen | Shallow + decayed counts | 0.7629 / 0.7004 | 0.7476 / 0.6807 | +0.0004 (10/15); +0.0014 (9/15); -0.0000 (10/15); -0.0015 (5/15) | s10_shallow | 44.3% | [versions/s15_sh_decayed_raw.csv](../submissions/versions/s15_sh_decayed_raw.csv) |  | screen failed (no gain on top of shallow trees) |
 | 55 | `s15_sh_drop_drift` | screen | Shallow without full_span_vs_obs_ratio and tenure_days | 0.7625 / 0.6985 | 0.7476 / 0.6818 | +0.0001 (6/15); -0.0005 (8/15); +0.0000 (5/15); -0.0004 (7/15) | s10_shallow | 44.0% | [versions/s15_sh_drop_drift_raw.csv](../submissions/versions/s15_sh_drop_drift_raw.csv) |  | screen failed (no gain on top of shallow trees) |
 | 56 | `s15_sh_extra_trees` | screen | Shallow + extra_trees | 0.7610 / 0.6994 | 0.7497 / 0.6820 | -0.0015 (5/15); +0.0004 (9/15); +0.0021 (9/15); -0.0001 (6/15) | s10_shallow | 44.5% | [versions/s15_sh_extra_trees_raw.csv](../submissions/versions/s15_sh_extra_trees_raw.csv) |  | screen failed (no gain on top of shallow trees) |
@@ -93,6 +93,10 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | 69 | `s16_sh_last_moments` | screen | Shallow + last-moments block | running / not run | | | s10_shallow | |  |  | pending |
 | 70 | `s16_sh_mcs150` | screen | Shallow, min_child_samples 150 | running / not run | | | s10_shallow | |  |  | pending |
 | 71 | `s16_sh_sub06` | screen | Shallow, subsample 0.6, colsample 0.5 | running / not run | | | s10_shallow | |  |  | pending |
+| 72 | `s17_sh_daily` | screen | Shallow trees + 35 daily cutoffs | running / not run | | | s10_shallow | |  |  | pending |
+| 73 | `s17_lin_daily` | screen | Linear trees + 35 daily cutoffs | running / not run | | | s10_shallow | |  |  | pending |
+| 74 | `s17_sh_dense` | screen | Shallow trees + 15 cutoffs (two per 5 days) | running / not run | | | s10_shallow | |  |  | pending |
+| 75 | `s18_full_sh_rhythm` | full | Shallow trees + rhythm (full tier of s15_sh_rhythm) | running / not run | | | s8_ref_windows | |  |  | pending |
 
 ## Notes
 
