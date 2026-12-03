@@ -163,6 +163,12 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 103 | `s28_r2_leaves10` | screen | Shallow + rhythm + rhythm2, 10 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 106 | `s29_r2_col05` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.5 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 107 | `s29_r2_col09` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.9 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 108 | `s29_r2_lambda20` | screen | Shallow + rhythm + rhythm2, reg_lambda=20.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 109 | `s29_r2_alpha0` | screen | Shallow + rhythm + rhythm2, reg_alpha=0.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 110 | `s29_r2_mcs30` | screen | Shallow + rhythm + rhythm2, min_child_samples=30 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 111 | `s29_r2_sub10` | screen | Shallow + rhythm + rhythm2, subsample=1.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 
 ## Notes
 

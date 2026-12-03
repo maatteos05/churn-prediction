@@ -130,6 +130,13 @@ versions:
   - {tag: s28_r2_mcs120, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child 120", base: s20_sh_rhythm2}
   - {tag: s28_r2_lr01, tier: screen, idea: "Shallow + rhythm + rhythm2, lr 0.01", base: s20_sh_rhythm2}
   # --- round 13 (full tier, rhythm2 + Oct 6) ---
+  # --- round 17: hyperparameter tuning around shallow + rhythm + rhythm2 (cluster screens; vs s20_sh_rhythm2) ---
+  - {tag: s29_r2_col05, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.5", base: s20_sh_rhythm2}
+  - {tag: s29_r2_col09, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.9", base: s20_sh_rhythm2}
+  - {tag: s29_r2_lambda20, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_lambda=20.0", base: s20_sh_rhythm2}
+  - {tag: s29_r2_alpha0, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_alpha=0.0", base: s20_sh_rhythm2}
+  - {tag: s29_r2_mcs30, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child_samples=30", base: s20_sh_rhythm2}
+  - {tag: s29_r2_sub10, tier: screen, idea: "Shallow + rhythm + rhythm2, subsample=1.0", base: s20_sh_rhythm2}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
