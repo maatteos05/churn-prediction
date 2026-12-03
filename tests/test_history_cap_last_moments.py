@@ -173,3 +173,17 @@ def test_user_balance_gives_each_user_equal_total_weight(project):
     totals = balanced.groupby("userId")["weight"].sum()
     assert totals.max() == pytest.approx(totals.min())  # equal snapshot weights -> equal user totals
     assert balanced["weight"].sum() == pytest.approx(plain["weight"].sum())
+
+
+def test_self_trend_matches_a_hand_computed_example():
+    # user 1: an old session with 10 songs, then 3 recent sessions with 1 song + 1 thumbs down each
+    rows = [(1, 10.0, "NextSong", 1)] * 10 + [(1, 9.0, "Thumbs Up", 1)]
+    for sid, d in [(2, 3.0), (3, 2.0), (4, 1.0)]:
+        rows += [(1, d, "NextSong", sid), (1, d - 0.01, "Thumbs Down", sid)]
+    rows += [(2, 1.0, "NextSong", 9)]
+    out = build_features(events(rows), CUTOFF, ["self_trend"])
+    u = out.loc[1]
+    hist = 3 / (13 + 10)  # 3 thumbs down over 13 songs, with the +10 prior
+    assert u["td_per_song_last3_minus_hist"] == pytest.approx((3 + hist * 10) / (3 + 10) - hist)
+    assert u["sentiment_flip_hr"] == pytest.approx(9 * 24 - 0.99 * 24)
+    assert np.isnan(out.loc[2, "sentiment_flip_hr"]) and out.loc[2, "td_per_song_last3_minus_hist"] == 0

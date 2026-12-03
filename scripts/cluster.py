@@ -1,7 +1,8 @@
 """Run experiments on the school SLURM cluster from this laptop (SSH key login, no password).
 
     python scripts/cluster.py push                  # send the committed code (git bundle) to the cluster
-    python scripts/cluster.py submit s9_a s9_b ...  # one SLURM job per config; the tag is the config name
+    python scripts/cluster.py submit s9_a s9_b ...  # queue configs; at most MAX_JOBS run at once
+    python scripts/cluster.py feed                  # send queued configs while fewer than MAX_JOBS run
     python scripts/cluster.py status                # queued/running jobs and finished experiments
     python scripts/cluster.py pull                  # copy finished experiments back, merge their scoreboard
                                                     # rows, export submissions and rebuild the recap
@@ -51,13 +52,32 @@ def push():
                  f"&& git log --oneline -1"))
 
 
+MAX_JOBS = 3  # lab machines are shared: never hold more than this many at once (each job takes a whole machine)
+QUEUE = C.ROOT / ".tmp" / "cluster_queue.txt"  # configs waiting for a free slot, one per line
+
+
 def submit(configs):
+    """Add configs to the local queue, then send as many as the job limit allows."""
     missing = [c for c in configs if not (C.ROOT / "configs" / f"{c}.yaml").exists()]
     if missing:
         raise SystemExit(f"unknown configs: {missing}")
-    for c in configs:
+    queued = QUEUE.read_text().split() if QUEUE.exists() else []
+    QUEUE.write_text("".join(f"{c}\n" for c in queued + [c for c in configs if c not in queued]))
+    feed()
+
+
+def feed():
+    """Send queued configs while fewer than MAX_JOBS of our jobs are queued or running. Returns how many wait."""
+    queued = QUEUE.read_text().split() if QUEUE.exists() else []
+    active = len(remote("squeue --me -h -o %i").split())
+    while queued and active < MAX_JOBS:
+        c = queued.pop(0)
         print(c, remote(f"cd {REMOTE} && mkdir -p .tmp results/rows && if [ -d experiments/{c} ]; then echo 'exists on the cluster, skipped'; "
                         f"else sbatch --parsable --job-name={c} scripts/slurm_job.sh {c}; fi"))
+        active += 1
+    QUEUE.write_text("".join(f"{c}\n" for c in queued))
+    print(f"{active} jobs active (limit {MAX_JOBS}); waiting locally: {' '.join(queued) or 'none'}")
+    return len(queued)
 
 
 def status():
@@ -94,7 +114,7 @@ def pull():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["push", "submit", "status", "pull"])
+    ap.add_argument("command", choices=["push", "submit", "feed", "status", "pull"])
     ap.add_argument("configs", nargs="*")
     a = ap.parse_args()
-    {"push": push, "status": status, "pull": pull}.get(a.command, lambda: submit(a.configs))()
+    {"push": push, "status": status, "pull": pull, "feed": feed}.get(a.command, lambda: submit(a.configs))()

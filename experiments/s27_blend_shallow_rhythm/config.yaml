@@ -1,0 +1,7 @@
+name: s27_blend_shallow_rhythm
+members:
+- s24_full_sh_rhythm2
+- s18_full_sh_rhythm
+- s22_full_hp15_rhythm
+weights: equal
+git_commit: 0f99725-dirty

@@ -1,0 +1,47 @@
+{
+  "new": "s24_full_sh_rhythm2",
+  "base": "s8_ref_windows",
+  "eval": "all",
+  "rule": "robust",
+  "passed": true,
+  "checks": {
+    "nov10_auc_not_negative": true,
+    "nov10_balacc_not_negative": true,
+    "oct31_auc_not_negative": true,
+    "oct31_balacc_not_negative": true
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": 0.004586390368643604,
+        "std_diff": 0.0041429918966802174,
+        "folds_better": 26,
+        "n_folds": 30,
+        "beats_noise": true
+      },
+      "balacc": {
+        "mean_diff": 0.006001693670797381,
+        "std_diff": 0.010181172004543137,
+        "folds_better": 23,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": 0.0053171561237285985,
+        "std_diff": 0.0037872307086445458,
+        "folds_better": 29,
+        "n_folds": 30,
+        "beats_noise": true
+      },
+      "balacc": {
+        "mean_diff": 0.0035829873837423644,
+        "std_diff": 0.008762250876736027,
+        "folds_better": 21,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}
