@@ -1,0 +1,47 @@
+{
+  "new": "s51_full_c9_rhythm2b_bag15",
+  "base": "s40_full_c9_rhythm2b",
+  "eval": "all",
+  "rule": "robust",
+  "passed": false,
+  "checks": {
+    "nov10_auc_not_negative": true,
+    "nov10_balacc_not_negative": false,
+    "oct31_auc_not_negative": true,
+    "oct31_balacc_not_negative": true
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": 5.8844109813656806e-05,
+        "std_diff": 0.000586591925403801,
+        "folds_better": 14,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": -0.00031568401831031376,
+        "std_diff": 0.004113639026318114,
+        "folds_better": 12,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": 0.0004249880410374292,
+        "std_diff": 0.000758989845424587,
+        "folds_better": 20,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "balacc": {
+        "mean_diff": 1.8368624929136305e-06,
+        "std_diff": 0.003690085569705812,
+        "folds_better": 16,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}

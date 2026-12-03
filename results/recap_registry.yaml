@@ -208,7 +208,7 @@ versions:
   # --- round 36: denser snapshots with rhythm2b (laptop screen; vs s37_c9_rhythm2b) ---
   - {tag: s50_r2b_dense, tier: screen, idea: "colsample 0.9 + rhythm2b, 15 snapshots (two per 5 days)", base: s37_c9_rhythm2b, verdict: "screen failed (2/4: Oct-31 AUC +0.0031, both BalAcc down), same pattern as s17_sh_dense"}
   # --- round 37: steadier final candidate ---
-  - {tag: s51_full_c9_rhythm2b_bag15, tier: full, idea: "colsample 0.9 + rhythm2b, 15 bags", base: s40_full_c9_rhythm2b}
+  - {tag: s51_full_c9_rhythm2b_bag15, tier: full, idea: "colsample 0.9 + rhythm2b, 15 bags", base: s40_full_c9_rhythm2b, verdict: "full: same as s40 within noise (Nov-10 BalAcc -0.0003; robust failed); 22 users differ"}
   # --- round 38: activity filter on the LB leader ---
   - {tag: s52_full_r2_col09_active20d, tier: full, idea: "s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days", base: s31_full_r2_col09}
   # --- round 39: down-weight instead of drop inactive users (laptop screens; vs s37_c9_rhythm2b) ---

@@ -160,3 +160,7 @@ versions/s47_r2b_active20d_raw.csv,s47_r2b_active20d,0.7661 ± 0.0152,0.7071 ± 
 versions/s48_full_r2b_active20d_raw.csv,s48_full_r2b_active20d,0.7660 ± 0.0159,0.7051 ± 0.0138,0.4361,0.70856
 versions/s49_r2b_active20d_min3_raw.csv,s49_r2b_active20d_min3,0.7609 ± 0.0149,0.6932 ± 0.0169,0.3372,
 versions/s49_r2b_active20d_min6_raw.csv,s49_r2b_active20d_min6,0.7359 ± 0.0185,0.6400 ± 0.0184,0.2170,
+versions/s50_r2b_dense_raw.csv,s50_r2b_dense,0.7652 ± 0.0158,0.7032 ± 0.0142,0.4475,
+versions/s51_full_c9_rhythm2b_bag15_raw.csv,s51_full_c9_rhythm2b_bag15,0.7654 ± 0.0160,0.7049 ± 0.0154,0.4533,
+versions/s53_r2b_inactive_w01_raw.csv,s53_r2b_inactive_w01,0.7654 ± 0.0156,0.7051 ± 0.0114,0.4409,
+versions/s53_r2b_inactive_w03_raw.csv,s53_r2b_inactive_w03,0.7650 ± 0.0161,0.7046 ± 0.0131,0.4492,
