@@ -216,6 +216,8 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 138 | `s36_blend_col09_s18` | full | Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm | 0.7643 / 0.7030 | 0.7512 / 0.6841 | -0.0005 (10/30); -0.0006 (13/30); -0.0004 (11/30); +0.0002 (17/30) | s31_full_r2_col09 | 44.6% | [versions/s36_blend_col09_s18_raw.csv](../submissions/versions/s36_blend_col09_s18_raw.csv) | 0.70413 | offline slightly below s31 alone; public LB 0.70413 (below s31 0.70904) |
 | 139 | `s37_c9_rhythm2b` | screen | colsample 0.9 + rhythm2b (last 5 sessions / 14 days trends) | running / not run | | | s29_r2_col09 | |  |  | pending |
 | 140 | `s37_c9_bynode08` | screen | colsample 0.9 + feature_fraction_bynode 0.8 | running / not run | | | s29_r2_col09 | |  |  | pending |
+| 141 | `s38_c9_no_oct11` | screen | colsample 0.9 without Oct 11 | running / not run | | | s29_r2_col09 | |  |  | pending |
+| 142 | `s38_c9_no_oct11_16` | screen | colsample 0.9 without Oct 11 and Oct 16 | running / not run | | | s29_r2_col09 | |  |  | pending |
 
 ## Notes
 
