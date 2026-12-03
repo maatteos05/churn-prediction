@@ -105,6 +105,12 @@ versions:
   - {tag: s21_xgb_d2_rhythm, tier: screen, idea: "XGBoost depth 2 + rhythm", base: s10_shallow}
   # --- round 11: full tier of the LB leaders ---
   - {tag: s22_full_hp15_rhythm, tier: full, idea: "5 leaves, min_child 300 + rhythm", base: s8_ref_windows}
+  # --- round 12: ideas from the web + category handling (screens; vs s15_sh_rhythm) ---
+  - {tag: s23_rh_user_balance, tier: screen, idea: "Shallow + rhythm, one unit of weight per user", base: s15_sh_rhythm}
+  - {tag: s23_rh_cat_onehot, tier: screen, idea: "Shallow + rhythm, one-vs-rest category splits", base: s15_sh_rhythm}
+  - {tag: s23_rh_cat_smooth, tier: screen, idea: "Shallow + rhythm, smoothed category splits", base: s15_sh_rhythm}
+  - {tag: s23_rh_no_last_page, tier: screen, idea: "Shallow + rhythm without last_page", base: s15_sh_rhythm}
+  - {tag: s23_cat_d4_rhythm, tier: screen, idea: "CatBoost depth 4 + rhythm", base: s15_sh_rhythm}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

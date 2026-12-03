@@ -162,3 +162,14 @@ def test_rhythm2_matches_a_hand_computed_example():
     # weeks ago: 20d -> 2, 13d -> 1, 6/3/1d -> 0: 3 active weeks of ceil(20/7) = 3
     assert u["active_week_share"] == pytest.approx(1.0)
     assert np.isnan(out.loc[2, "gap_last3_vs_mean"]) and out.loc[2, "songs_last3_vs_mean"] == 0
+
+
+def test_user_balance_gives_each_user_equal_total_weight(project):
+    from src.matrix import load_dataset
+    cfg = load_config(C.ROOT / "configs" / "s15_sh_rhythm.yaml")
+    cfg["cutoffs"] = {"2018-10-11": 0.6, "2018-10-16": 0.6}
+    plain, _ = load_dataset(cfg)
+    balanced, _ = load_dataset({**cfg, "user_balance": True})
+    totals = balanced.groupby("userId")["weight"].sum()
+    assert totals.max() == pytest.approx(totals.min())  # equal snapshot weights -> equal user totals
+    assert balanced["weight"].sum() == pytest.approx(plain["weight"].sum())

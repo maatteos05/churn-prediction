@@ -63,6 +63,12 @@ def load_dataset(cfg: dict):
     frames = [m.assign(cutoff=pd.Timestamp(c), weight=cfg["cutoffs"][c]) for c, m in snaps.items()]
     train = pd.concat(frames, ignore_index=True)
     train = train[is_real_user(train["userId"])].reset_index(drop=True)
+    if cfg.get("user_balance"):
+        # each user's rows share one unit of weight (times the snapshot weights' mean), so long-lived
+        # stayers with many snapshots don't dominate; test has one row per user. The threshold uses
+        # these same weights, so it stays consistent with the model.
+        n = train.groupby("userId")["userId"].transform("size")
+        train["weight"] = train["weight"] / n * (len(train) / train["userId"].nunique())
     day = str(C.TEST_CUTOFF.date())
     test = feature_matrices("test", [day], cfg["blocks"], name, labels=False, cap_days=cap)[day]
     train, test = drop_features(train, cfg), drop_features(test, cfg)

@@ -134,6 +134,11 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 84 | `s21_full_sh_rhythm_bag15` | full | Shallow + rhythm, 15 bags | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
 | 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
 | 86 | `s22_full_hp15_rhythm` | full | 5 leaves, min_child 300 + rhythm | running / not run | | | s8_ref_windows | |  |  | pending |
+| 87 | `s23_rh_user_balance` | screen | Shallow + rhythm, one unit of weight per user | running / not run | | | s15_sh_rhythm | |  |  | pending |
+| 88 | `s23_rh_cat_onehot` | screen | Shallow + rhythm, one-vs-rest category splits | running / not run | | | s15_sh_rhythm | |  |  | pending |
+| 89 | `s23_rh_cat_smooth` | screen | Shallow + rhythm, smoothed category splits | running / not run | | | s15_sh_rhythm | |  |  | pending |
+| 90 | `s23_rh_no_last_page` | screen | Shallow + rhythm without last_page | running / not run | | | s15_sh_rhythm | |  |  | pending |
+| 91 | `s23_cat_d4_rhythm` | screen | CatBoost depth 4 + rhythm | running / not run | | | s15_sh_rhythm | |  |  | pending |
 
 ## Notes
 
