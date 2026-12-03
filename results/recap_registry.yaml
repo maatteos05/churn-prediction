@@ -56,6 +56,8 @@ versions:
   - {tag: s13_xgb_d2, tier: screen, idea: "XGBoost max_depth=2", base: s9_screen_ref}
   - {tag: s13_xgb_d3, tier: screen, idea: "XGBoost max_depth=3", base: s9_screen_ref}
   - {tag: s13_xgb_d4, tier: screen, idea: "XGBoost max_depth=4", base: s9_screen_ref}
+  # --- new feature ideas, round 4 (cluster screens; vs s9_screen_ref) ---
+  - {tag: s14_plan_events, tier: screen, idea: "+ plan-change timing (hours since upgrade/downgrade/level change)", base: s9_screen_ref}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

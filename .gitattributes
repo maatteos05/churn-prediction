@@ -1,0 +1,2 @@
+# Submission files must keep their exact bytes (plain LF line ends): never convert them.
+submissions/**/*.csv -text

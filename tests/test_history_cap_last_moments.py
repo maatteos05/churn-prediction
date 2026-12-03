@@ -134,3 +134,16 @@ def test_rhythm_matches_a_hand_computed_example():
     assert u["absence_vs_mean_gap"] == pytest.approx(12 / 31)
     assert u["absence_vs_max_gap"] == pytest.approx(12 / 37)
     assert np.isnan(out.loc[2, "gap_mean_hr"])  # one session: no gap
+
+
+def test_plan_events_match_a_hand_computed_example():
+    ev = events([(1, 10.0, "NextSong", 1), (1, 2.0, "Submit Upgrade", 2), (1, 1.0, "NextSong", 3), (2, 1.0, "NextSong", 4)])
+    ev.loc[ev.index[2:3], "level"] = "paid"  # user 1 is paid from 1 day before the cutoff
+    out = build_features(ev, CUTOFF, ["plan_events"])
+    u = out.loc[1]
+    assert u["hours_since_submit_upgrade"] == pytest.approx(48)
+    assert u["hours_since_level_change"] == pytest.approx(24)
+    assert u["level_changes_20d"] == 1 and u["upgraded_last_7d"] == 1
+    assert u["paid_and_recent_upgrade_hr"] == pytest.approx(48)
+    assert np.isnan(u["hours_since_submit_downgrade"])
+    assert out.loc[2, "level_changes_20d"] == 0 and np.isnan(out.loc[2, "hours_since_level_change"])
