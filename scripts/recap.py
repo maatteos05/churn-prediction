@@ -90,6 +90,12 @@ def best_table(reg, lbs, top=8):
         lb = e.get("lb") or lbs.get(file, "")
         out.append(f"| {k} | `{e['tag']}` | {e['idea']} | {auc:.4f} | {bal:.4f} | {flagged} | "
                    f"[{file}](../submissions/{file}) | {lb} |")
+    scored = sorted(((float(v), f) for f, v in lbs.items() if not f.startswith("sweep/")), reverse=True)
+    out += ["", "## Uploaded files ranked by public LB", "",
+            "A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB from seed noise alone "
+            "(s9_screen_ref 0.68610 vs s4 0.69419, same settings), so prefer full-tier files of the top ideas.", "",
+            "| Rank | File | Public LB |", "|---|---|---|"]
+    out += [f"| {k} | [{f}](../submissions/{f}) | {v:.5f} |" for k, (v, f) in enumerate(scored, 1)]
     return out + [""]
 
 

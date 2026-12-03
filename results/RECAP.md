@@ -18,6 +18,26 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | 6 | `s8_ref_cluster` | Final model re-run on the school cluster (must match s8_ref_windows) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_cluster_raw.csv](../submissions/versions/s8_ref_cluster_raw.csv) |  |
 | 7 | `s8_history_cap30` | Final + 30-day history cap (same history length for Nov 10 and test) | 0.7497 | 0.6887 | 43.0% | [versions/s8_history_cap30_raw.csv](../submissions/versions/s8_history_cap30_raw.csv) |  |
 
+## Uploaded files ranked by public LB
+
+A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB from seed noise alone (s9_screen_ref 0.68610 vs s4 0.69419, same settings), so prefer full-tier files of the top ideas.
+
+| Rank | File | Public LB |
+|---|---|---|
+| 1 | [versions/s15_sh_rhythm_raw.csv](../submissions/versions/s15_sh_rhythm_raw.csv) | 0.69830 |
+| 2 | [versions/s10_shallow_raw.csv](../submissions/versions/s10_shallow_raw.csv) | 0.69649 |
+| 3 | [versions/s12_rhythm_raw.csv](../submissions/versions/s12_rhythm_raw.csv) | 0.69510 |
+| 4 | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
+| 5 | [versions/s9_decayed_raw.csv](../submissions/versions/s9_decayed_raw.csv) | 0.69371 |
+| 6 | [2026-12-01_s3_e5_bag5_raw.csv](../submissions/2026-12-01_s3_e5_bag5_raw.csv) | 0.69332 |
+| 7 | [versions/s9_equal_weights_raw.csv](../submissions/versions/s9_equal_weights_raw.csv) | 0.69236 |
+| 8 | [versions/s12_blend_lgb_cat_raw.csv](../submissions/versions/s12_blend_lgb_cat_raw.csv) | 0.69153 |
+| 9 | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
+| 10 | [2026-12-01_s2_v3_lgbm_raw.csv](../submissions/2026-12-01_s2_v3_lgbm_raw.csv) | 0.68660 |
+| 11 | [versions/s9_screen_ref_raw.csv](../submissions/versions/s9_screen_ref_raw.csv) | 0.68610 |
+| 12 | [versions/s9_drop_drift_raw.csv](../submissions/versions/s9_drop_drift_raw.csv) | 0.68429 |
+| 13 | [versions/s9_extra_trees_raw.csv](../submissions/versions/s9_extra_trees_raw.csv) | 0.68384 |
+
 ## All versions
 
 | # | Version | Tier | Idea | Nov-10 AUC / BalAcc | Oct-31 AUC / BalAcc | Change vs base: Nov-10 AUC, BalAcc; Oct-31 AUC, BalAcc | Base | Test flagged | Submission | Public LB | Verdict |
