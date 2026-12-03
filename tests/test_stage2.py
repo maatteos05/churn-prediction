@@ -97,3 +97,13 @@ def test_version_only_submission_leaves_the_current_final_file_alone(project, mo
     with pytest.raises(FileExistsError):
         submission.record_submission(submission.build_submission(ids, [1, 1, 1, 1]), "v2", "raw", forward,
                                      version_only=True)
+
+
+def test_submission_file_has_plain_line_endings(project, monkeypatch):
+    """Windows regression: text mode turned pandas' line ends into \r\r\n, which Kaggle rejected."""
+    ids = [C.LOGGED_OUT_USER, "11", "12"]
+    monkeypatch.setattr(submission, "N_ROWS", len(ids))
+    pd.DataFrame({"id": ids, "target": 0}).to_csv(C.RAW / submission.TEMPLATE, index=False)
+    path = project / "sub.csv"
+    submission.write_submission(submission.build_submission(ids, [1, 1, 0]), path)
+    assert path.read_bytes() == f"id,target\n{C.LOGGED_OUT_USER},0\n11,1\n12,0\n".encode()

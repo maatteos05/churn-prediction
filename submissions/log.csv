@@ -10,3 +10,6 @@ sweep/2026-12-01_s3_e5_bag5_top60.csv,s3_e5_bag5,0.7561 ± 0.0177,,0.6001,0.6647
 2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv,s4_lean_bag5_more_cutoffs,0.7598 ± 0.0166,0.6983 ± 0.0169,0.4344,0.69419
 2026-12-02_s5_two_stage_raw.csv,s5_two_stage,0.7619 ± 0.0161,0.7006 ± 0.0181,0.4416,0.68749
 versions/s8_ref_windows_raw.csv,s8_ref_windows,0.7598 ± 0.0166,0.6983 ± 0.0169,0.4344,
+versions/s9_decayed_raw.csv,s9_decayed,0.7596 ± 0.0167,0.6986 ± 0.0136,0.4316,
+versions/s9_drop_drift_raw.csv,s9_drop_drift,0.7595 ± 0.0170,0.6958 ± 0.0114,0.4323,
+versions/s9_screen_ref_raw.csv,s9_screen_ref,0.7574 ± 0.0164,0.6959 ± 0.0104,0.4344,

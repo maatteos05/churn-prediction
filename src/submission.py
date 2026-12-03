@@ -50,8 +50,13 @@ def check_format(sub: pd.DataFrame, template: pd.DataFrame):
 
 def write_submission(sub: pd.DataFrame, path):
     path = Path(path)
-    with path.open("x") as f:  # "x" refuses to overwrite
-        sub.to_csv(f, index=False)
+    # "x" refuses to overwrite. newline="" and "\n" line ends: in Windows text mode, pandas' "\r\n"
+    # became "\r\r\n" (Dec 3 bug: Kaggle rejected those files).
+    with path.open("x", newline="") as f:
+        sub.to_csv(f, index=False, lineterminator="\n")
+    data = path.read_bytes()
+    if b"\r" in data or not data.startswith(b"id,target\n"):
+        raise ValueError(f"{path}: unexpected bytes in the written file")
 
 
 def record_submission(sub: pd.DataFrame, tag: str, mode: str, forward: dict, version_only: bool = False) -> Path:
