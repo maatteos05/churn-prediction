@@ -16,8 +16,8 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | 4 | `s24_full_sh_rhythm2` | Shallow + rhythm + rhythm2 | 0.7583 | 0.6941 | 44.9% | [versions/s24_full_sh_rhythm2_raw.csv](../submissions/versions/s24_full_sh_rhythm2_raw.csv) | 0.70100 |
 | 5 | `s16_full_sh_rhythm_oct6` | Shallow + rhythm + Oct 6 snapshot | 0.7582 | 0.6920 | 43.5% | [versions/s16_full_sh_rhythm_oct6_raw.csv](../submissions/versions/s16_full_sh_rhythm_oct6_raw.csv) | 0.69373 |
 | 6 | `s31_full_r2_col09` | Shallow + rhythm + rhythm2, colsample 0.9 | 0.7582 | 0.6937 | 44.3% | [versions/s31_full_r2_col09_raw.csv](../submissions/versions/s31_full_r2_col09_raw.csv) | 0.70904 |
-| 7 | `s27_blend_shallow_rhythm` | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7574 | 0.6929 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 |
-| 8 | `s21_full_sh_rhythm_bag15` | Shallow + rhythm, 15 bags | 0.7569 | 0.6928 | 44.4% | [versions/s21_full_sh_rhythm_bag15_raw.csv](../submissions/versions/s21_full_sh_rhythm_bag15_raw.csv) | 0.70412 |
+| 7 | `s36_blend_col09_s18` | Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm | 0.7577 | 0.6935 | 44.6% | [versions/s36_blend_col09_s18_raw.csv](../submissions/versions/s36_blend_col09_s18_raw.csv) |  |
+| 8 | `s27_blend_shallow_rhythm` | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7574 | 0.6929 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 |
 
 ## Uploaded files ranked by public LB
 
@@ -179,7 +179,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 102 | `s28_r2_leaves5` | screen | Shallow + rhythm + rhythm2, 5 leaves | 0.7637 / 0.7000 | 0.7497 / 0.6823 | -0.0006 (6/15); -0.0030 (6/15); -0.0012 (2/15); -0.0030 (6/15) | s20_sh_rhythm2 | 45.4% | [versions/s28_r2_leaves5_raw.csv](../submissions/versions/s28_r2_leaves5_raw.csv) |  | screen failed (0/4) |
 | 103 | `s28_r2_leaves10` | screen | Shallow + rhythm + rhythm2, 10 leaves | 0.7641 / 0.7050 | 0.7497 / 0.6823 | -0.0002 (6/15); +0.0021 (8/15); -0.0012 (5/15); -0.0030 (2/15) | s20_sh_rhythm2 | 45.0% | [versions/s28_r2_leaves10_raw.csv](../submissions/versions/s28_r2_leaves10_raw.csv) |  | screen failed (1/4) |
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | 0.7646 / 0.7032 | 0.7500 / 0.6846 | +0.0003 (7/15); +0.0003 (9/15); -0.0009 (4/15); -0.0006 (9/15) | s20_sh_rhythm2 | 44.8% | [versions/s28_r2_mcs120_raw.csv](../submissions/versions/s28_r2_mcs120_raw.csv) |  | screen failed (2/4) |
-| 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | 0.7645 / 0.7041 | 0.7506 / 0.6838 | +0.0002 (8/15); +0.0012 (9/15); -0.0004 (5/15); -0.0014 (7/15) | s20_sh_rhythm2 | 44.4% |  |  | screen failed (2/4) |
+| 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | 0.7645 / 0.7041 | 0.7506 / 0.6838 | +0.0002 (8/15); +0.0012 (9/15); -0.0004 (5/15); -0.0014 (7/15) | s20_sh_rhythm2 | 44.4% | [versions/s28_r2_lr01_raw.csv](../submissions/versions/s28_r2_lr01_raw.csv) |  | screen failed (2/4) |
 | 106 | `s29_r2_col05` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.5 | 0.7631 / 0.7012 | 0.7506 / 0.6838 | -0.0012 (4/15); -0.0017 (6/15); -0.0004 (5/15); -0.0014 (7/15) | s20_sh_rhythm2 | 44.7% | [versions/s29_r2_col05_raw.csv](../submissions/versions/s29_r2_col05_raw.csv) | 0.70010 | screen failed (0/4) |
 | 107 | `s29_r2_col09` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.9 | 0.7644 / 0.7000 | 0.7507 / 0.6845 | +0.0001 (9/15); -0.0029 (3/15); -0.0003 (6/15); -0.0008 (6/15) | s20_sh_rhythm2 | 44.0% | [versions/s29_r2_col09_raw.csv](../submissions/versions/s29_r2_col09_raw.csv) | 0.70900 | screen failed (1/4) |
 | 108 | `s29_r2_lambda20` | screen | Shallow + rhythm + rhythm2, reg_lambda=20.0 | 0.7637 / 0.7047 | 0.7511 / 0.6842 | -0.0006 (5/15); +0.0017 (9/15); +0.0001 (6/15); -0.0011 (5/15) | s20_sh_rhythm2 | 44.5% | [versions/s29_r2_lambda20_raw.csv](../submissions/versions/s29_r2_lambda20_raw.csv) | 0.70187 | screen failed (2/4) |
@@ -212,6 +212,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 135 | `s35_r2_col085` | screen | Shallow + rhythm + rhythm2, colsample 85 | running / not run | | | s29_r2_col09 | |  |  | pending |
 | 136 | `s35_r2_col095` | screen | Shallow + rhythm + rhythm2, colsample 95 | running / not run | | | s29_r2_col09 | |  |  | pending |
 | 137 | `s35_r2_col100` | screen | Shallow + rhythm + rhythm2, colsample 1.0 | running / not run | | | s29_r2_col09 | |  |  | pending |
+| 138 | `s36_blend_col09_s18` | full | Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm | 0.7643 / 0.7030 | 0.7512 / 0.6841 | -0.0005 (10/30); -0.0006 (13/30); -0.0004 (11/30); +0.0002 (17/30) | s31_full_r2_col09 | 44.6% | [versions/s36_blend_col09_s18_raw.csv](../submissions/versions/s36_blend_col09_s18_raw.csv) |  | offline slightly below s31 alone (Nov-10 AUC 0.7643 vs 0.7648); LB untested |
 
 ## Notes
 

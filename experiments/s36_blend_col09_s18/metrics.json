@@ -1,0 +1,142 @@
+{
+  "forward": {
+    "auc_mean": 0.7643373147805306,
+    "auc_std": 0.015912851852790174,
+    "balacc_nested_mean": 0.7038607129379011,
+    "balacc_nested_std": 0.014855053712513824,
+    "flagged_nested_mean": 0.28142225065598636,
+    "flagged_nested_std": 0.026927574225640894,
+    "balacc_prior_mean": 0.7030019479812908,
+    "balacc_prior_std": 0.01589956716054935,
+    "flagged_prior_mean": 0.309330734123346,
+    "flagged_prior_std": 0.01037194999066152,
+    "auc_pooled": 0.7639183785644833,
+    "ap_pooled": 0.15278819690265413,
+    "threshold_pooled": 0.058270541266506416,
+    "plateau_flagged_min": 0.2557715806930261,
+    "plateau_flagged_max": 0.29499432661255126
+  },
+  "forward_percentile": {
+    "auc_mean": 0.7643333866836229,
+    "auc_std": 0.0159287350188438,
+    "balacc_nested_mean": 0.7032227665485774,
+    "balacc_nested_std": 0.015601434306747377,
+    "flagged_nested_mean": 0.28789664647807783,
+    "flagged_nested_std": 0.032377416071894
+  },
+  "final": {
+    "train_rate": 0.05008906179829143,
+    "test_flagged_prior": 0.4464347227006545
+  },
+  "comparisons": {
+    "percentile_minus_probability": {
+      "balacc": {
+        "mean_diff": 0.0002208185672866847,
+        "std_diff": 0.005568428962173594,
+        "folds_better": 15,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "auc": {
+        "mean_diff": -3.928096907572047e-06,
+        "std_diff": 0.00010564068270764459,
+        "folds_better": 17,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "best_single": "s31_full_r2_col09",
+    "blend_minus_single": {
+      "s31_full_r2_col09": {
+        "balacc": {
+          "mean_diff": -0.0005755147088757351,
+          "std_diff": 0.0037819650781983623,
+          "folds_better": 13,
+          "n_folds": 30,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": -0.00046172466217920817,
+          "std_diff": 0.0013922338016858543,
+          "folds_better": 10,
+          "n_folds": 30,
+          "beats_noise": false
+        }
+      },
+      "s18_full_sh_rhythm": {
+        "balacc": {
+          "mean_diff": 0.001104269162940615,
+          "std_diff": 0.006280205662160015,
+          "folds_better": 17,
+          "n_folds": 30,
+          "beats_noise": false
+        },
+        "auc": {
+          "mean_diff": 0.0010859218059127854,
+          "std_diff": 0.0014750541951137255,
+          "folds_better": 25,
+          "n_folds": 30,
+          "beats_noise": false
+        }
+      }
+    },
+    "blend_promoted": false,
+    "prior_minus_nested_threshold": {
+      "s31_full_r2_col09": {
+        "mean_diff": 0.0008069118337830269,
+        "std_diff": 0.008113290230019774,
+        "folds_better": 17,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "s18_full_sh_rhythm": {
+        "mean_diff": 0.00011718196220689888,
+        "std_diff": 0.0072018757249398754,
+        "folds_better": 13,
+        "n_folds": 30,
+        "beats_noise": false
+      },
+      "blend": {
+        "mean_diff": -0.0008587649566103139,
+        "std_diff": 0.005188561875328956,
+        "folds_better": 13,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  },
+  "oof_correlation": {
+    "spearman": {
+      "s31_full_r2_col09": {
+        "s31_full_r2_col09": 1.0,
+        "s18_full_sh_rhythm": 0.9924
+      },
+      "s18_full_sh_rhythm": {
+        "s31_full_r2_col09": 0.9924,
+        "s18_full_sh_rhythm": 1.0
+      }
+    },
+    "pearson": {
+      "s31_full_r2_col09": {
+        "s31_full_r2_col09": 1.0,
+        "s18_full_sh_rhythm": 0.9952
+      },
+      "s18_full_sh_rhythm": {
+        "s31_full_r2_col09": 0.9952,
+        "s18_full_sh_rhythm": 1.0
+      }
+    }
+  },
+  "forward_oct31": {
+    "auc_mean": 0.7511514274163057,
+    "auc_std": 0.017112345146050846,
+    "balacc_nested_mean": 0.6791307311967266,
+    "balacc_nested_std": 0.01698770185273742,
+    "flagged_nested_mean": 0.32871879507843077,
+    "flagged_nested_std": 0.041005666047024956,
+    "balacc_prior_mean": 0.6840773087053658,
+    "balacc_prior_std": 0.01542242869598303,
+    "flagged_prior_mean": 0.32101538023991844,
+    "flagged_prior_std": 0.012749400306285507
+  }
+}

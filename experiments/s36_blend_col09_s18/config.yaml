@@ -1,0 +1,6 @@
+name: s36_blend_col09_s18
+members:
+- s31_full_r2_col09
+- s18_full_sh_rhythm
+weights: equal
+git_commit: 006546d
