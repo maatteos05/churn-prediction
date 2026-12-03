@@ -164,7 +164,7 @@ versions:
   - {tag: s33_r2_rhythm3, tier: screen, idea: "Shallow + rhythm + rhythm2 + rhythm3", base: s20_sh_rhythm2, verdict: "screen failed (1/4): adds nothing on top of rhythm + rhythm2"}
   - {tag: s33_r3_no_rhythm, tier: screen, idea: "Shallow + rhythm2 + rhythm3 (no rhythm)", base: s20_sh_rhythm2, verdict: "screen failed (1/4): rhythm3 does not replace rhythm"}
   # --- round 21: test-selection hypothesis on the LB leader ---
-  - {tag: s34_full_sh_rhythm_active, tier: full, idea: "s18 trained on churners + active stayers only", base: s18_full_sh_rhythm, verdict: "offline worse on all users (Oct-31 AUC -0.0057, 2/30); flags 41.1% vs 44.5%, 174 users differ from s18 -> LB is the real test of the test-selection hypothesis"}
+  - {tag: s34_full_sh_rhythm_active, tier: full, idea: "s18 trained on churners + active stayers only", base: s18_full_sh_rhythm, verdict: "public LB 0.70120 vs s18 0.70456 (174 users differ): worse offline and on the LB -> test-selection hypothesis not supported; dropped"}
   # --- round 22: column sampling around 0.9 (laptop screens; vs s29_r2_col09) ---
   - {tag: s35_r2_col080, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 80", base: s29_r2_col09, verdict: "screen failed vs col 0.9 (1/4)"}
   - {tag: s35_r2_col085, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 85", base: s29_r2_col09, verdict: "screen failed vs col 0.9 (2/4)"}
@@ -217,3 +217,4 @@ notes:
   - "Screening rule, fixed before batch 1: an idea goes to the full tier if its Nov-10 AUC change vs s9_screen_ref is > 0 and at least 3 of the 4 mean changes are > 0."
   - "Dec 3, public LB: every file with linear trees scored below its shallow-tree counterpart (s19_full_lin_rhythm_oct6 0.69010, s16_lin_rhythm_oct6 0.69593, blend with linear 0.68932) while s18_full_sh_rhythm reached 0.70456, the best so far. Linear trees are the best offline, so this is either LB noise (~90 differing users) or linear leaves transferring worse to test users; shallow trees + rhythm are the leading final candidate."
   - "Dec 3, offline vs public LB over 41 uploaded files (Spearman): Nov-10 AUC 0.59, Nov-10 BalAcc 0.60, Oct-31 AUC 0.41, Oct-31 BalAcc 0.51. Nov 10 is the snapshot closest to test, so Nov-10 changes deserve more weight; the Oct 6 snapshot (mostly an Oct-31 gain) did not help on the LB (s16_full_sh_rhythm_oct6 0.69373 vs s18 0.70456). Files share model families, so these correlations are rough."
+  - "Dec 3, test-selection hypothesis (test = churners + stayers active after the cutoff): training s18 only on that population scored 0.70120 on the public LB vs 0.70456 for s18 (174 users differ), and it was worse offline on all users. Not supported; filtering on PRE-cutoff activity (s48) is the version that helped."
