@@ -121,3 +121,16 @@ def test_drop_features_removes_named_features_and_refuses_typos():
     for bad in (["typo"], ["userId"]):
         with pytest.raises(ValueError, match="unknown features"):
             drop_features(df, {"drop_features": bad})
+
+
+def test_rhythm_matches_a_hand_computed_example():
+    # session starts 10 h and 4 h before... in days: 3.0, 2.0, 0.5 -> gaps 24 h and 36 h; last event 0.5 d ago
+    ev = events([(1, 3.0, "NextSong", 1), (1, 2.0, "NextSong", 2), (1, 0.5, "NextSong", 3), (2, 1.0, "NextSong", 4)])
+    out = build_features(ev, CUTOFF, ["rhythm"])
+    u = out.loc[1]
+    assert u["gap_mean_hr"] == pytest.approx(30) and u["gap_median_hr"] == pytest.approx(30)
+    assert u["gap_last_hr"] == pytest.approx(36)
+    assert u["gap_last_vs_mean"] == pytest.approx(36 / 31)
+    assert u["absence_vs_mean_gap"] == pytest.approx(12 / 31)
+    assert u["absence_vs_max_gap"] == pytest.approx(12 / 37)
+    assert np.isnan(out.loc[2, "gap_mean_hr"])  # one session: no gap

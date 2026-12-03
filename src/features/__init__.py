@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.features import (
-    decayed, event_recency, exposure_risk, history_rates, last_moments, listening, plan_switches, profile, short_windows, trends, window_20d,
+    decayed, event_recency, exposure_risk, history_rates, last_moments, listening, plan_switches, profile, rhythm, short_windows, trends, window_20d,
 )
 from src.features.context import Context
 
@@ -18,6 +18,7 @@ BLOCKS = {
     "listening": listening.build,
     "last_moments": last_moments.build,
     "decayed": decayed.build,
+    "rhythm": rhythm.build,
 }
 
 
