@@ -64,6 +64,7 @@ def load_dataset(cfg: dict):
     train = train[is_real_user(train["userId"])].reset_index(drop=True)
     day = str(C.TEST_CUTOFF.date())
     test = feature_matrices("test", [day], cfg["blocks"], name, labels=False, cap_days=cap)[day]
+    train, test = drop_features(train, cfg), drop_features(test, cfg)
     for col in [c for c in C.CATEGORICALS if c in train]:
         levels = sorted(set(train[col].dropna()) | set(test[col].dropna()))
         train[col] = pd.Categorical(train[col], categories=levels)
@@ -79,10 +80,20 @@ def load_train_at_test_cutoff(cfg: dict, like: pd.DataFrame) -> pd.DataFrame:
     day = str(C.TEST_CUTOFF.date())
     out = feature_matrices("train", [day], cfg["blocks"], cfg["feature_set"], labels=False,
                            cap_days=cfg.get("history_cap_days"))[day]
-    out = out[is_real_user(out["userId"])].reset_index(drop=True)
+    out = drop_features(out[is_real_user(out["userId"])].reset_index(drop=True), cfg)
     for col in like.select_dtypes("category"):
         out[col] = pd.Categorical(out[col], categories=like[col].cat.categories)
     return out
+
+
+def drop_features(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Remove single features named in the config (`drop_features`). Unknown names raise, so a typo can't
+    silently keep a feature."""
+    names = cfg.get("drop_features") or []
+    unknown = [n for n in names if n not in df.columns or n in META]
+    if unknown:
+        raise ValueError(f"cannot drop unknown features: {unknown}")
+    return df.drop(columns=names)
 
 
 def feature_columns(df: pd.DataFrame) -> list:

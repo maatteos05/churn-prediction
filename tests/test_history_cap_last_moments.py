@@ -101,3 +101,23 @@ def test_history_cap_is_part_of_the_cache_name(project):
     feature_matrices("train", ["2018-10-21"], ["profile"], "t", labels=True, cap_days=15)
     names = sorted(p.name for p in C.PROCESSED.glob("*.parquet"))
     assert len(names) == 2 and sum("__cap15__" in n for n in names) == 1
+
+
+def test_decayed_features_match_a_hand_computed_example():
+    ev = events([(1, 3.0, "NextSong", 1), (1, 0.0, "NextSong", 1), (1, 0.0, "Thumbs Down", 1), (1, 6.0, "Home", 1)])
+    out = build_features(ev, CUTOFF, ["decayed"]).loc[1]
+    assert out["dec3_songs"] == pytest.approx(1 + 0.5)
+    assert out["dec3_events"] == pytest.approx(1 + 0.5 + 1 + 0.25)
+    assert out["dec3_thumbs_down_per_song"] == pytest.approx(1 / 2.5)
+    assert out["dec10_songs"] == pytest.approx(1 + 0.5 ** 0.3)
+    assert out["dec_momentum_songs"] == pytest.approx(1.5 / (1 + 0.5 ** 0.3 + 1))
+
+
+def test_drop_features_removes_named_features_and_refuses_typos():
+    from src.matrix import drop_features
+    df = pd.DataFrame({"userId": ["1"], "a": [1], "b": [2]})
+    assert list(drop_features(df, {"drop_features": ["a"]}).columns) == ["userId", "b"]
+    assert list(drop_features(df, {}).columns) == ["userId", "a", "b"]
+    for bad in (["typo"], ["userId"]):
+        with pytest.raises(ValueError, match="unknown features"):
+            drop_features(df, {"drop_features": bad})
