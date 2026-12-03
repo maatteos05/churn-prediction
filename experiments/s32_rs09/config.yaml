@@ -1,0 +1,46 @@
+name: s32_rs09
+feature_set: v3
+drop_blocks:
+- short_windows
+- trends
+- event_recency
+- plan_switches
+cutoffs:
+  '2018-10-11': 0.6
+  '2018-10-16': 0.6
+  '2018-10-21': 0.6
+  '2018-10-26': 0.7
+  '2018-10-31': 0.8
+  '2018-11-05': 0.9
+  '2018-11-10': 1.0
+model: lgbm
+params:
+  learning_rate: 0.02
+  num_leaves: 6
+  min_child_samples: 60
+  colsample_bytree: 0.7
+  subsample: 1.0
+  reg_alpha: 2.0
+  reg_lambda: 1.0
+seed: 42
+split_seeds:
+- 42
+- 142
+- 242
+n_splits: 5
+n_bags: 1
+notes: 'Shallow + rhythm + rhythm2, {''num_leaves'': 6, ''min_child_samples'': 60,
+  ''learning_rate'': 0.02, ''colsample_bytree'': 0.7, ''subsample'': 1.0, ''reg_lambda'':
+  1.0, ''reg_alpha'': 2.0}. Random search screen, rule fixed before the runs: among
+  s32_rs01-16 with >= 3 of 4 mean changes > 0 vs s20_sh_rhythm2, the 2 with the highest
+  mean of the 4 changes go to the full tier.'
+add_blocks:
+- rhythm
+- rhythm2
+blocks:
+- profile
+- history_rates
+- window_20d
+- rhythm
+- rhythm2
+git_commit: 7ba2446

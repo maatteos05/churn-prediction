@@ -164,7 +164,7 @@ versions:
   - {tag: s33_r2_rhythm3, tier: screen, idea: "Shallow + rhythm + rhythm2 + rhythm3", base: s20_sh_rhythm2, verdict: "screen failed (1/4): adds nothing on top of rhythm + rhythm2"}
   - {tag: s33_r3_no_rhythm, tier: screen, idea: "Shallow + rhythm2 + rhythm3 (no rhythm)", base: s20_sh_rhythm2, verdict: "screen failed (1/4): rhythm3 does not replace rhythm"}
   # --- round 21: test-selection hypothesis on the LB leader ---
-  - {tag: s34_full_sh_rhythm_active, tier: full, idea: "s18 trained on churners + active stayers only", base: s18_full_sh_rhythm}
+  - {tag: s34_full_sh_rhythm_active, tier: full, idea: "s18 trained on churners + active stayers only", base: s18_full_sh_rhythm, verdict: "offline worse on all users (Oct-31 AUC -0.0057, 2/30); flags 41.1% vs 44.5%, 174 users differ from s18 -> LB is the real test of the test-selection hypothesis"}
   # --- round 22: column sampling around 0.9 (laptop screens; vs s29_r2_col09) ---
   - {tag: s35_r2_col080, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 80", base: s29_r2_col09}
   - {tag: s35_r2_col085, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample 85", base: s29_r2_col09}

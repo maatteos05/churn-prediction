@@ -126,3 +126,4 @@ versions/s32_rs07_raw.csv,s32_rs07,0.7622 ± 0.0157,0.6995 ± 0.0153,0.4616,
 versions/s32_rs08_raw.csv,s32_rs08,0.7637 ± 0.0158,0.7047 ± 0.0160,0.4457,
 versions/s28_r2_lr01_raw.csv,s28_r2_lr01,0.7645 ± 0.0150,0.7041 ± 0.0123,0.4444,
 versions/s36_blend_col09_s18_raw.csv,s36_blend_col09_s18,0.7643 ± 0.0159,0.7030 ± 0.0159,0.4464,0.70413
+versions/s34_full_sh_rhythm_active_raw.csv,s34_full_sh_rhythm_active,0.7616 ± 0.0172,0.7004 ± 0.0183,0.4113,
