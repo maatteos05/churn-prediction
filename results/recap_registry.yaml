@@ -58,6 +58,10 @@ versions:
   - {tag: s13_xgb_d4, tier: screen, idea: "XGBoost max_depth=4", base: s9_screen_ref}
   # --- new feature ideas, round 4 (cluster screens; vs s9_screen_ref) ---
   - {tag: s14_plan_events, tier: screen, idea: "+ plan-change timing (hours since upgrade/downgrade/level change)", base: s9_screen_ref}
+  # --- new model ideas, round 4 (cluster screens; vs s9_screen_ref) ---
+  - {tag: s14_weights_steep, tier: screen, idea: "Steeper snapshot weights: 0.3 (Oct 11) to 1.0 (Nov 10).", base: s9_screen_ref}
+  - {tag: s14_linear_tree, tier: screen, idea: "LightGBM linear trees (a linear model in each leaf), 7 leaves.", base: s9_screen_ref}
+  - {tag: s14_path_smooth, tier: screen, idea: "LightGBM path_smooth 20 (leaf values shrunk toward their parent).", base: s9_screen_ref}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
