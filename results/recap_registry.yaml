@@ -208,9 +208,9 @@ versions:
   # --- round 36: denser snapshots with rhythm2b (laptop screen; vs s37_c9_rhythm2b) ---
   - {tag: s50_r2b_dense, tier: screen, idea: "colsample 0.9 + rhythm2b, 15 snapshots (two per 5 days)", base: s37_c9_rhythm2b, verdict: "screen failed (2/4: Oct-31 AUC +0.0031, both BalAcc down), same pattern as s17_sh_dense"}
   # --- round 37: steadier final candidate ---
-  - {tag: s51_full_c9_rhythm2b_bag15, tier: full, idea: "colsample 0.9 + rhythm2b, 15 bags", base: s40_full_c9_rhythm2b, verdict: "full: same as s40 within noise (Nov-10 BalAcc -0.0003; robust failed); 22 users differ"}
+  - {tag: s51_full_c9_rhythm2b_bag15, tier: full, idea: "colsample 0.9 + rhythm2b, 15 bags", base: s40_full_c9_rhythm2b, verdict: "full: same as s40 offline; public LB 0.70328"}
   # --- round 38: activity filter on the LB leader ---
-  - {tag: s52_full_r2_col09_active20d, tier: full, idea: "s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days", base: s31_full_r2_col09, verdict: "full: PASSED robust vs s31 (Nov-10 AUC +0.0010, BalAcc +0.0014, 18/30 each; Oct-31 unchanged by construction); 71 users differ from s31 -> top candidate for the next LB check"}
+  - {tag: s52_full_r2_col09_active20d, tier: full, idea: "s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days", base: s31_full_r2_col09, verdict: "full: PASSED robust vs s31 offline; public LB 0.70849 vs s31 0.70904 (71 users differ) -> equal within noise"}
   # --- round 39: down-weight instead of drop inactive users (laptop screens; vs s37_c9_rhythm2b) ---
   - {tag: s53_r2b_inactive_w03, tier: screen, idea: "colsample 0.9 + rhythm2b, inactive rows weighted x0.3", base: s37_c9_rhythm2b, verdict: "screen failed (Nov-10 AUC -0.0001, BalAcc -0.0014): down-weighting to 0.3 loses the gain of dropping"}
   - {tag: s53_r2b_inactive_w01, tier: screen, idea: "colsample 0.9 + rhythm2b, inactive rows weighted x0.1", base: s37_c9_rhythm2b, verdict: "screen failed (Nov-10 AUC +0.0003, BalAcc -0.0009): dropping inactive rows (s47/s48) works better than down-weighting"}
