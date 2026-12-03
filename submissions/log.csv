@@ -153,3 +153,8 @@ versions/s43_c9_r2b_prune10_raw.csv,s43_c9_r2b_prune10,0.7654 ± 0.0163,0.7022 �
 versions/s40_full_c9_rhythm2b_raw.csv,s40_full_c9_rhythm2b,0.7653 ± 0.0161,0.7052 ± 0.0158,0.4526,
 versions/s44_r2b_patience200_raw.csv,s44_r2b_patience200,0.7650 ± 0.0153,0.7050 ± 0.0099,0.4513,
 versions/s44_r2b_patience400_raw.csv,s44_r2b_patience400,0.7650 ± 0.0153,0.7050 ± 0.0099,0.4513,
+versions/s45_r2b_extra_trees_raw.csv,s45_r2b_extra_trees,0.7630 ± 0.0150,0.7004 ± 0.0116,0.4554,
+versions/s45_xgb_d3_r2b_raw.csv,s45_xgb_d3_r2b,0.7630 ± 0.0179,0.7044 ± 0.0142,0.4654,
+versions/s46_r2b_rhythm4_raw.csv,s46_r2b_rhythm4,0.7651 ± 0.0161,0.7057 ± 0.0147,0.4544,
+versions/s47_r2b_active20d_raw.csv,s47_r2b_active20d,0.7661 ± 0.0152,0.7071 ± 0.0112,0.4409,
+versions/s48_full_r2b_active20d_raw.csv,s48_full_r2b_active20d,0.7660 ± 0.0159,0.7051 ± 0.0138,0.4361,
