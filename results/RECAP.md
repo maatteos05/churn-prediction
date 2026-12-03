@@ -11,13 +11,13 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | Rank | Version | Idea | Mean AUC | Mean BalAcc | Test flagged | Submission | Public LB |
 |---|---|---|---|---|---|---|---|
 | 1 | `s5_two_stage` | Final + two-stage visit-forecast model, averaged | 0.7562 | 0.6908 | 44.2% | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
-| 2 | `s11_decayed` | Final + time-decayed counts | 0.7539 | 0.6885 | 43.5% | [versions/s11_decayed_raw.csv](../submissions/versions/s11_decayed_raw.csv) |  |
-| 3 | `s11_rhythm` | Final + session rhythm features | 0.7539 | 0.6911 | 43.3% | [versions/s11_rhythm_raw.csv](../submissions/versions/s11_rhythm_raw.csv) |  |
-| 4 | `s11_extra_trees` | Final with LightGBM extra_trees | 0.7539 | 0.6911 | 44.0% | [versions/s11_extra_trees_raw.csv](../submissions/versions/s11_extra_trees_raw.csv) |  |
-| 5 | `s11_drop_drift` | Final - 2 top drifting features | 0.7534 | 0.6905 | 43.0% | [versions/s11_drop_drift_raw.csv](../submissions/versions/s11_drop_drift_raw.csv) |  |
-| 6 | `s4_lean_bag5_more_cutoffs` | Lean + bagging + Oct 11/16 cutoffs (current final submission) | 0.7533 | 0.6893 | 43.4% | [2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv](../submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv) | 0.69419 |
-| 7 | `s8_ref_windows` | Final model re-run on this Windows machine (reference) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_windows_raw.csv](../submissions/versions/s8_ref_windows_raw.csv) |  |
-| 8 | `s8_ref_cluster` | Final model re-run on the school cluster (must match s8_ref_windows) | 0.7533 | 0.6893 | 43.4% | [versions/s8_ref_cluster_raw.csv](../submissions/versions/s8_ref_cluster_raw.csv) |  |
+| 2 | `s16_full_linear` | Linear trees, 7 leaves | 0.7560 | 0.6904 | 44.3% | [versions/s16_full_linear_raw.csv](../submissions/versions/s16_full_linear_raw.csv) |  |
+| 3 | `s16_full_hp13` | 11 leaves, min_child 150, colsample 0.55 | 0.7555 | 0.6902 | 45.0% | [versions/s16_full_hp13_raw.csv](../submissions/versions/s16_full_hp13_raw.csv) |  |
+| 4 | `s16_full_hp06` | 7 leaves, lr 0.01, min_child 30 | 0.7554 | 0.6897 | 45.0% | [versions/s16_full_hp06_raw.csv](../submissions/versions/s16_full_hp06_raw.csv) |  |
+| 5 | `s11_decayed` | Final + time-decayed counts | 0.7539 | 0.6885 | 43.5% | [versions/s11_decayed_raw.csv](../submissions/versions/s11_decayed_raw.csv) |  |
+| 6 | `s11_rhythm` | Final + session rhythm features | 0.7539 | 0.6911 | 43.3% | [versions/s11_rhythm_raw.csv](../submissions/versions/s11_rhythm_raw.csv) |  |
+| 7 | `s11_extra_trees` | Final with LightGBM extra_trees | 0.7539 | 0.6911 | 44.0% | [versions/s11_extra_trees_raw.csv](../submissions/versions/s11_extra_trees_raw.csv) |  |
+| 8 | `s11_drop_drift` | Final - 2 top drifting features | 0.7534 | 0.6905 | 43.0% | [versions/s11_drop_drift_raw.csv](../submissions/versions/s11_drop_drift_raw.csv) |  |
 
 ## Uploaded files ranked by public LB
 
@@ -107,9 +107,9 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 57 | `s15_sh_combo` | screen | Shallow + rhythm + decayed + drop drift + extra_trees | 0.7619 / 0.6996 | 0.7500 / 0.6816 | -0.0006 (8/15); +0.0006 (10/15); +0.0024 (11/15); -0.0006 (7/15) | s10_shallow | 44.0% | [versions/s15_sh_combo_raw.csv](../submissions/versions/s15_sh_combo_raw.csv) |  | screen failed (no gain on top of shallow trees) |
 | 58 | `s15_sh_oct6` | screen | Shallow + Oct 6 snapshot | 0.7627 / 0.6974 | 0.7508 / 0.6834 | +0.0002 (7/15); -0.0016 (6/15); +0.0032 (12/15); +0.0012 (9/15) | s10_shallow | 43.2% | [versions/s15_sh_oct6_raw.csv](../submissions/versions/s15_sh_oct6_raw.csv) |  | screen passed (3/4) |
 | 59 | `s16_full_shallow` | full | Shallow trees, 7 leaves | running / not run | | | s8_ref_windows | |  |  | pending |
-| 60 | `s16_full_linear` | full | Linear trees, 7 leaves | running / not run | | | s8_ref_windows | |  |  | pending |
-| 61 | `s16_full_hp13` | full | 11 leaves, min_child 150, colsample 0.55 | running / not run | | | s8_ref_windows | |  |  | pending |
-| 62 | `s16_full_hp06` | full | 7 leaves, lr 0.01, min_child 30 | running / not run | | | s8_ref_windows | |  |  | pending |
+| 60 | `s16_full_linear` | full | Linear trees, 7 leaves | 0.7630 / 0.6996 | 0.7490 / 0.6813 | +0.0033 (28/30); +0.0013 (20/30); +0.0022 (24/30); +0.0008 (19/30) | s8_ref_windows | 44.3% | [versions/s16_full_linear_raw.csv](../submissions/versions/s16_full_linear_raw.csv) |  | full: PASSED robust vs final model (all 4 up) |
+| 61 | `s16_full_hp13` | full | 11 leaves, min_child 150, colsample 0.55 | 0.7624 / 0.6985 | 0.7487 / 0.6818 | +0.0026 (26/30); +0.0003 (17/30); +0.0018 (22/30); +0.0013 (15/30) | s8_ref_windows | 45.0% | [versions/s16_full_hp13_raw.csv](../submissions/versions/s16_full_hp13_raw.csv) |  | full: PASSED robust vs final model (all 4 up) |
+| 62 | `s16_full_hp06` | full | 7 leaves, lr 0.01, min_child 30 | 0.7620 / 0.6986 | 0.7488 / 0.6807 | +0.0023 (25/30); +0.0004 (17/30); +0.0019 (24/30); +0.0003 (17/30) | s8_ref_windows | 45.0% | [versions/s16_full_hp06_raw.csv](../submissions/versions/s16_full_hp06_raw.csv) |  | full: PASSED robust vs final model (all 4 up) |
 | 63 | `s16_full_sh_rhythm_oct6` | full | Shallow + rhythm + Oct 6 snapshot | running / not run | | | s16_full_shallow | |  |  | pending |
 | 64 | `s16_sh_rhythm_oct6` | screen | Shallow + rhythm + Oct 6 | 0.7638 / 0.7042 | 0.7511 / 0.6839 | +0.0013 (9/15); +0.0052 (14/15); +0.0035 (10/15); +0.0017 (8/15) | s10_shallow | 43.2% | [versions/s16_sh_rhythm_oct6_raw.csv](../submissions/versions/s16_sh_rhythm_oct6_raw.csv) | 0.69954 | screen passed |
 | 65 | `s16_lin_rhythm_oct6` | screen | Linear trees + rhythm + Oct 6 | 0.7635 / 0.7007 | 0.7519 / 0.6805 | +0.0011 (9/15); +0.0017 (11/15); +0.0043 (11/15); -0.0016 (5/15) | s10_shallow | 43.0% | [versions/s16_lin_rhythm_oct6_raw.csv](../submissions/versions/s16_lin_rhythm_oct6_raw.csv) | 0.69593 | screen passed |
@@ -128,17 +128,22 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | 0.7624 / 0.6993 | 0.7476 / 0.6807 | -0.0001 (7/15); +0.0003 (6/15); +0.0000 (8/15); -0.0015 (7/15) | s10_shallow | 44.8% | [versions/s19_hp06_rhythm_raw.csv](../submissions/versions/s19_hp06_rhythm_raw.csv) | 0.68799 | screen failed (2/4) |
 | 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | 0.7621 / 0.6995 | 0.7487 / 0.6819 | -0.0003 (5/15); +0.0005 (7/15); +0.0011 (8/15); -0.0003 (7/15) | s10_shallow | 44.4% | [versions/s19_hp15_rhythm_raw.csv](../submissions/versions/s19_hp15_rhythm_raw.csv) | 0.69962 | screen failed (2/4) |
 | 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | 0.7620 / 0.7028 | 0.7486 / 0.6857 | -0.0005 (6/15); +0.0039 (11/15); +0.0010 (6/15); +0.0035 (9/15) | s10_shallow | 44.3% | [versions/s19_hp13_rhythm_raw.csv](../submissions/versions/s19_hp13_rhythm_raw.csv) | 0.69693 | screen failed (Nov-10 AUC -0.0005) |
-| 81 | `s20_sh_rhythm2` | screen | Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares) | running / not run | | | s10_shallow | |  |  | pending |
-| 82 | `s20_sh_rhythm2_only` | screen | Shallow + rhythm2 only | running / not run | | | s10_shallow | |  |  | pending |
-| 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
+| 81 | `s20_sh_rhythm2` | screen | Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares) | 0.7643 / 0.7030 | 0.7509 / 0.6852 | +0.0018 (11/15); +0.0040 (10/15); +0.0033 (12/15); +0.0031 (10/15) | s10_shallow | 44.6% | [versions/s20_sh_rhythm2_raw.csv](../submissions/versions/s20_sh_rhythm2_raw.csv) |  | screen PASSED (4/4 up) |
+| 82 | `s20_sh_rhythm2_only` | screen | Shallow + rhythm2 only | 0.7639 / 0.7029 | 0.7496 / 0.6842 | +0.0014 (9/15); +0.0039 (10/15); +0.0020 (12/15); +0.0020 (10/15) | s10_shallow | 44.5% | [versions/s20_sh_rhythm2_only_raw.csv](../submissions/versions/s20_sh_rhythm2_only_raw.csv) |  | screen PASSED (4/4 up) |
+| 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | 0.7645 / 0.7044 | 0.7527 / 0.6841 | +0.0020 (10/15); +0.0054 (12/15); +0.0051 (12/15); +0.0020 (8/15) | s10_shallow | 43.7% | [versions/s20_sh_rhythm2_oct6_raw.csv](../submissions/versions/s20_sh_rhythm2_oct6_raw.csv) |  | screen PASSED (4/4 up) |
 | 84 | `s21_full_sh_rhythm_bag15` | full | Shallow + rhythm, 15 bags | running / not run | | | s18_full_sh_rhythm | |  |  | pending |
-| 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
+| 85 | `s21_xgb_d2_rhythm` | screen | XGBoost depth 2 + rhythm | 0.7604 / 0.6994 | 0.7480 / 0.6813 | -0.0021 (5/15); +0.0004 (10/15); +0.0004 (7/15); -0.0009 (7/15) | s10_shallow | 46.1% | [versions/s21_xgb_d2_rhythm_raw.csv](../submissions/versions/s21_xgb_d2_rhythm_raw.csv) |  | screen failed (Nov-10 AUC -0.0021) |
 | 86 | `s22_full_hp15_rhythm` | full | 5 leaves, min_child 300 + rhythm | running / not run | | | s8_ref_windows | |  |  | pending |
 | 87 | `s23_rh_user_balance` | screen | Shallow + rhythm, one unit of weight per user | running / not run | | | s15_sh_rhythm | |  |  | pending |
 | 88 | `s23_rh_cat_onehot` | screen | Shallow + rhythm, one-vs-rest category splits | running / not run | | | s15_sh_rhythm | |  |  | pending |
 | 89 | `s23_rh_cat_smooth` | screen | Shallow + rhythm, smoothed category splits | running / not run | | | s15_sh_rhythm | |  |  | pending |
 | 90 | `s23_rh_no_last_page` | screen | Shallow + rhythm without last_page | running / not run | | | s15_sh_rhythm | |  |  | pending |
 | 91 | `s23_cat_d4_rhythm` | screen | CatBoost depth 4 + rhythm | running / not run | | | s15_sh_rhythm | |  |  | pending |
+| 92 | `s24_full_sh_rhythm2_oct6` | full | Shallow + rhythm + rhythm2 + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
+| 93 | `s24_full_sh_rhythm2` | full | Shallow + rhythm + rhythm2 | running / not run | | | s8_ref_windows | |  |  | pending |
+| 94 | `s24_lin_rhythm2_oct6` | screen | Linear trees + rhythm + rhythm2 + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
+| 95 | `s24_hp15_rhythm2` | screen | 5 leaves + rhythm + rhythm2 | running / not run | | | s10_shallow | |  |  | pending |
+| 96 | `s24_hp13_rhythm2_oct6` | screen | 11 leaves + rhythm + rhythm2 + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
 
 ## Notes
 
