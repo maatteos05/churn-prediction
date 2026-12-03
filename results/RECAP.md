@@ -243,7 +243,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 161 | `s51_full_c9_rhythm2b_bag15` | full | colsample 0.9 + rhythm2b, 15 bags | running / not run | | | s40_full_c9_rhythm2b | |  |  | pending |
 | 162 | `s52_full_r2_col09_active20d` | full | s31 (colsample 0.9 + rhythm2) trained on users with >= 1 session in the last 20 days | running / not run | | | s31_full_r2_col09 | |  |  | pending |
 | 163 | `s53_r2b_inactive_w03` | screen | colsample 0.9 + rhythm2b, inactive rows weighted x0.3 | 0.7650 / 0.7046 | 0.7510 / 0.6861 | -0.0001 (7/15); -0.0014 (6/15); +0.0000 (0/15); +0.0000 (0/15) | s37_c9_rhythm2b | 44.9% |  |  | screen failed (Nov-10 AUC -0.0001, BalAcc -0.0014): down-weighting to 0.3 loses the gain of dropping |
-| 164 | `s53_r2b_inactive_w01` | screen | colsample 0.9 + rhythm2b, inactive rows weighted x0.1 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 164 | `s53_r2b_inactive_w01` | screen | colsample 0.9 + rhythm2b, inactive rows weighted x0.1 | 0.7654 / 0.7051 | 0.7510 / 0.6861 | +0.0003 (10/15); -0.0009 (8/15); +0.0000 (0/15); +0.0000 (0/15) | s37_c9_rhythm2b | 44.1% |  |  | screen failed (Nov-10 AUC +0.0003, BalAcc -0.0009): dropping inactive rows (s47/s48) works better than down-weighting |
 
 ## Notes
 
