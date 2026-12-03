@@ -139,8 +139,8 @@ versions:
   - {tag: s29_r2_sub10, tier: screen, idea: "Shallow + rhythm + rhythm2, subsample=1.0", base: s20_sh_rhythm2}
   # --- round 15 (full tier) ---
   # --- round 18: per-snapshot rank normalization (idea: feature meaning is relative to the population at each date; screens vs s20_sh_rhythm2) ---
-  - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2, verdict: "screen failed (1/4); LB untested"}
-  - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
+  - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2, verdict: "screen failed (1/4); public LB 0.69650 -> dropped"}
+  - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2, verdict: "screen failed (0/4); public LB 0.69603 -> dropped"}
   # --- round 19: full tier of the col09 LB leader ---
   - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2}
   # --- round 19: random search of 16 settings around shallow + rhythm + rhythm2 (screens; vs s20_sh_rhythm2) ---
