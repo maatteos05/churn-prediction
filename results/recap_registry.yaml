@@ -174,7 +174,7 @@ versions:
   - {tag: s36_blend_col09_s18, tier: full, idea: "Equal blend: s31_full_r2_col09 + s18_full_sh_rhythm", base: s31_full_r2_col09, verdict: "offline slightly below s31 alone; public LB 0.70413 (below s31 0.70904)"}
   # --- round 24: on top of colsample 0.9 (laptop screens; vs s29_r2_col09) ---
   - {tag: s37_c9_rhythm2b, tier: screen, idea: "colsample 0.9 + rhythm2b (last 5 sessions / 14 days trends)", base: s29_r2_col09, verdict: "screen PASSED vs col 0.9 (4/4; Nov-10 AUC +0.0008 11/15, BalAcc +0.0059) -> full tier s40_full_c9_rhythm2b"}
-  - {tag: s37_c9_bynode08, tier: screen, idea: "colsample 0.9 + feature_fraction_bynode 0.8", base: s29_r2_col09}
+  - {tag: s37_c9_bynode08, tier: screen, idea: "colsample 0.9 + feature_fraction_bynode 0.8", base: s29_r2_col09, verdict: "screen failed (Nov-10 AUC -0.0004, 4/15; other 3 up)"}
   # --- round 25: fewer short-history snapshots (laptop screens; vs s29_r2_col09) ---
   - {tag: s38_c9_no_oct11, tier: screen, idea: "colsample 0.9 without Oct 11", base: s29_r2_col09}
   - {tag: s38_c9_no_oct11_16, tier: screen, idea: "colsample 0.9 without Oct 11 and Oct 16", base: s29_r2_col09}
