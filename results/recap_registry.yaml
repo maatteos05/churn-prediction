@@ -28,9 +28,10 @@ versions:
   # --- full tier for ideas that passed a screen (vs s8_ref_windows) ---
   - {tag: s11_decayed, tier: full, idea: "Final + time-decayed counts", base: s8_ref_windows}
   - {tag: s11_drop_drift, tier: full, idea: "Final - 2 top drifting features", base: s8_ref_windows}
+  - {tag: s11_rhythm, tier: full, idea: "Final + session rhythm features", base: s8_ref_windows}
   - {tag: s11_extra_trees, tier: full, idea: "Final with LightGBM extra_trees", base: s8_ref_windows}
   # --- screening batch 3 (cluster; ideas from the second web search; vs s9_screen_ref) ---
-  - {tag: s12_rhythm, tier: screen, idea: "+ session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies)", base: s9_screen_ref}
+  - {tag: s12_rhythm, tier: screen, idea: "+ session rhythm: gaps between sessions, absence vs own usual gap (game-churn studies)", base: s9_screen_ref, verdict: "screen PASSED (4/4 up) -> full tier s11_rhythm"}
   - {tag: s12_nullimp, tier: screen, idea: "Every feature block, then null-importance selection (Kaggle technique)", base: s9_screen_ref}
   - {tag: s12_blend_lgb_cat, tier: screen, idea: "Equal blend of LightGBM + CatBoost screens", base: s9_screen_ref, verdict: "screen FAILED (AUC up at both dates, BalAcc down at both)"}
   - {tag: s12_blend_lgb_xgb, tier: screen, idea: "Equal blend of LightGBM + XGBoost screens (KKBox winner's final ensemble)", base: s9_screen_ref}
