@@ -217,10 +217,10 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 139 | `s37_c9_rhythm2b` | screen | colsample 0.9 + rhythm2b (last 5 sessions / 14 days trends) | 0.7651 / 0.7059 | 0.7510 / 0.6861 | +0.0008 (11/15); +0.0059 (11/15); +0.0003 (9/15); +0.0017 (9/15) | s29_r2_col09 | 44.8% |  |  | screen PASSED vs col 0.9 (4/4; Nov-10 AUC +0.0008 11/15, BalAcc +0.0059) -> full tier s40_full_c9_rhythm2b |
 | 140 | `s37_c9_bynode08` | screen | colsample 0.9 + feature_fraction_bynode 0.8 | 0.7640 / 0.7018 | 0.7519 / 0.6878 | -0.0004 (4/15); +0.0018 (9/15); +0.0012 (11/15); +0.0033 (9/15) | s29_r2_col09 | 44.1% |  |  | screen failed (Nov-10 AUC -0.0004, 4/15; other 3 up) |
 | 141 | `s38_c9_no_oct11` | screen | colsample 0.9 without Oct 11 | 0.7635 / 0.7039 | 0.7466 / 0.6808 | -0.0009 (4/15); +0.0039 (9/15); -0.0041 (3/15); -0.0037 (8/15) | s29_r2_col09 | 45.9% |  |  | screen failed (1/4): the Oct 11 snapshot helps |
-| 142 | `s38_c9_no_oct11_16` | screen | colsample 0.9 without Oct 11 and Oct 16 | running / not run | | | s29_r2_col09 | |  |  | pending |
+| 142 | `s38_c9_no_oct11_16` | screen | colsample 0.9 without Oct 11 and Oct 16 | 0.7626 / 0.7037 | 0.7381 / 0.6758 | -0.0017 (4/15); +0.0037 (11/15); -0.0126 (0/15); -0.0087 (4/15) | s29_r2_col09 | 47.4% |  |  | screen failed (Oct-31 AUC -0.0126): early snapshots help |
 | 143 | `s39_full_r2_col095` | full | Shallow + rhythm + rhythm2, colsample 0.95 | running / not run | | | s31_full_r2_col09 | |  |  | pending |
 | 144 | `s40_full_c9_rhythm2b` | full | colsample 0.9 + rhythm + rhythm2 + rhythm2b | running / not run | | | s31_full_r2_col09 | |  |  | pending |
-| 145 | `s41_r2b_col095` | screen | colsample 0.9 + rhythm2b, colsample_bytree=0.95 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 145 | `s41_r2b_col095` | screen | colsample 0.9 + rhythm2b, colsample_bytree=0.95 | 0.7648 / 0.7038 | 0.7504 / 0.6834 | -0.0004 (5/15); -0.0021 (5/15); -0.0006 (5/15); -0.0027 (3/15) | s37_c9_rhythm2b | 45.2% |  |  | screen failed vs rhythm2b col 0.9 (0/4) |
 | 146 | `s41_r2b_col100` | screen | colsample 0.9 + rhythm2b, colsample_bytree=1.0 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 147 | `s41_r2b_leaves6` | screen | colsample 0.9 + rhythm2b, num_leaves=6 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 | 148 | `s41_r2b_leaves8` | screen | colsample 0.9 + rhythm2b, num_leaves=8 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
