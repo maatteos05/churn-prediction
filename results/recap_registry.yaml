@@ -185,7 +185,7 @@ versions:
   - {tag: s41_r2b_col095, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=0.95", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
   - {tag: s41_r2b_col100, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=1.0", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
   - {tag: s41_r2b_leaves6, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=6", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b 7 leaves (0/4)"}
-  - {tag: s41_r2b_leaves8, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=8", base: s37_c9_rhythm2b}
+  - {tag: s41_r2b_leaves8, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=8", base: s37_c9_rhythm2b, verdict: "screen failed vs 7 leaves (2/4)"}
   # --- round 28: a third rhythm horizon (laptop screen; vs s37_c9_rhythm2b) ---
   - {tag: s42_c9_r2bc, tier: screen, idea: "colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days)", base: s37_c9_rhythm2b}
 notes:

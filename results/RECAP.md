@@ -223,7 +223,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 145 | `s41_r2b_col095` | screen | colsample 0.9 + rhythm2b, colsample_bytree=0.95 | 0.7648 / 0.7038 | 0.7504 / 0.6834 | -0.0004 (5/15); -0.0021 (5/15); -0.0006 (5/15); -0.0027 (3/15) | s37_c9_rhythm2b | 45.2% |  |  | screen failed vs rhythm2b col 0.9 (0/4) |
 | 146 | `s41_r2b_col100` | screen | colsample 0.9 + rhythm2b, colsample_bytree=1.0 | 0.7649 / 0.7046 | 0.7501 / 0.6834 | -0.0002 (6/15); -0.0013 (6/15); -0.0009 (5/15); -0.0027 (8/15) | s37_c9_rhythm2b | 44.7% |  |  | screen failed vs rhythm2b col 0.9 (0/4) |
 | 147 | `s41_r2b_leaves6` | screen | colsample 0.9 + rhythm2b, num_leaves=6 | 0.7644 / 0.7011 | 0.7507 / 0.6843 | -0.0007 (6/15); -0.0049 (3/15); -0.0003 (7/15); -0.0018 (5/15) | s37_c9_rhythm2b | 45.6% |  |  | screen failed vs rhythm2b 7 leaves (0/4) |
-| 148 | `s41_r2b_leaves8` | screen | colsample 0.9 + rhythm2b, num_leaves=8 | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
+| 148 | `s41_r2b_leaves8` | screen | colsample 0.9 + rhythm2b, num_leaves=8 | 0.7653 / 0.7071 | 0.7504 / 0.6842 | +0.0001 (7/15); +0.0011 (8/15); -0.0006 (6/15); -0.0020 (3/15) | s37_c9_rhythm2b | 45.0% |  |  | screen failed vs 7 leaves (2/4) |
 | 149 | `s42_c9_r2bc` | screen | colsample 0.9 + rhythm2b + rhythm2c (last 10 sessions / 21 days) | running / not run | | | s37_c9_rhythm2b | |  |  | pending |
 
 ## Notes
