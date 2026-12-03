@@ -135,12 +135,31 @@ versions:
   - {tag: s29_r2_col09, tier: screen, idea: "Shallow + rhythm + rhythm2, colsample_bytree=0.9", base: s20_sh_rhythm2, verdict: "screen failed (1/4)"}
   - {tag: s29_r2_lambda20, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_lambda=20.0", base: s20_sh_rhythm2, verdict: "screen failed (2/4)"}
   - {tag: s29_r2_alpha0, tier: screen, idea: "Shallow + rhythm + rhythm2, reg_alpha=0.0", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
-  - {tag: s29_r2_mcs30, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child_samples=30", base: s20_sh_rhythm2}
+  - {tag: s29_r2_mcs30, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child_samples=30", base: s20_sh_rhythm2, verdict: "screen passed marginally (all 4 changes ~0)"}
   - {tag: s29_r2_sub10, tier: screen, idea: "Shallow + rhythm + rhythm2, subsample=1.0", base: s20_sh_rhythm2}
   # --- round 15 (full tier) ---
   # --- round 18: per-snapshot rank normalization (idea: feature meaning is relative to the population at each date; screens vs s20_sh_rhythm2) ---
-  - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2}
-  - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2}
+  - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2, verdict: "screen failed (1/4); LB untested"}
+  - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
+  # --- round 19: full tier of the col09 LB leader ---
+  - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2}
+  # --- round 19: random search of 16 settings around shallow + rhythm + rhythm2 (screens; vs s20_sh_rhythm2) ---
+  - {tag: s32_rs01, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=30, learning_rate=0.01, colsample=0.9, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs02, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=60, learning_rate=0.02, colsample=1.0, subsample=1.0, reg_lambda=10.0, reg_alpha=2.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs03, tier: screen, idea: "rhythm2 search: num_leaves=8, mcs=30, learning_rate=0.03, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=0.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs04, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=100, learning_rate=0.03, colsample=0.7, subsample=0.9, reg_lambda=5.0, reg_alpha=2.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs05, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=60, learning_rate=0.02, colsample=1.0, subsample=0.9, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs06, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=30, learning_rate=0.01, colsample=0.6, subsample=0.7, reg_lambda=10.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs07, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=60, learning_rate=0.01, colsample=0.9, subsample=1.0, reg_lambda=1.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs08, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=0.6, subsample=0.7, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs09, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=60, learning_rate=0.02, colsample=0.7, subsample=1.0, reg_lambda=1.0, reg_alpha=2.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs10, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=100, learning_rate=0.03, colsample=0.8, subsample=0.9, reg_lambda=1.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs11, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.03, colsample=0.8, subsample=0.9, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs12, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=30, learning_rate=0.01, colsample=0.8, subsample=0.9, reg_lambda=5.0, reg_alpha=0.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs13, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=30, learning_rate=0.01, colsample=0.9, subsample=0.8, reg_lambda=1.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs14, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=2.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs15, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=60, learning_rate=0.02, colsample=0.9, subsample=0.7, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs16, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=1.0, subsample=0.8, reg_lambda=1.0, reg_alpha=2.0", base: s20_sh_rhythm2}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
