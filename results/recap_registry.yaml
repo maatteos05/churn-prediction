@@ -12,7 +12,7 @@ versions:
   - {tag: s8_last_moments, tier: full, idea: "Final + last_moments block (last session, last 20 events, last-3 triggers)", base: s8_ref_windows}
   # --- screening batch 1 (3 seeds, 1 bag; vs s9_screen_ref) ---
   - {tag: s9_screen_ref, tier: screen, idea: "Screen reference: final model, 3 seeds, 1 bag", verdict: "reference"}
-  - {tag: s9_decayed, tier: screen, idea: "+ time-decayed counts (half-lives 3/10 d; KKBox-winner style)", base: s9_screen_ref}
+  - {tag: s9_decayed, tier: screen, idea: "+ time-decayed counts (half-lives 3/10 d; KKBox-winner style)", base: s9_screen_ref, verdict: "screen PASSED (3/4 up) -> full tier s11_decayed"}
   - {tag: s9_drop_drift, tier: screen, idea: "- 2 top drifting features (full_span_vs_obs_ratio, tenure_days)", base: s9_screen_ref}
   - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref}
   - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref}
@@ -25,6 +25,8 @@ versions:
   - {tag: s10_colsample04, tier: screen, idea: "LightGBM sampling 40% of features per tree (was 70%).", base: s9_screen_ref}
   - {tag: s10_lr01, tier: screen, idea: "LightGBM learning rate 0.01 (was 0.02).", base: s9_screen_ref}
   - {tag: s10_oct6, tier: screen, idea: "One more early snapshot: Oct 6 (5 days of history), weight 0.6.", base: s9_screen_ref}
+  # --- full tier for ideas that passed a screen (vs s8_ref_windows) ---
+  - {tag: s11_decayed, tier: full, idea: "Final + time-decayed counts", base: s8_ref_windows}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
