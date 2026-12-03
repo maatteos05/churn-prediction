@@ -187,3 +187,15 @@ def test_self_trend_matches_a_hand_computed_example():
     assert u["td_per_song_last3_minus_hist"] == pytest.approx((3 + hist * 10) / (3 + 10) - hist)
     assert u["sentiment_flip_hr"] == pytest.approx(9 * 24 - 0.99 * 24)
     assert np.isnan(out.loc[2, "sentiment_flip_hr"]) and out.loc[2, "td_per_song_last3_minus_hist"] == 0
+
+
+def test_rank_features_ranks_within_each_snapshot():
+    from src.matrix import rank_features
+    df = pd.DataFrame({"userId": ["1", "2", "3", "4"], "cutoff": ["a", "a", "b", "b"],
+                       "x": [10.0, 20.0, 1.0, np.nan], "y": [1, 2, 3, 4]})
+    out = rank_features(df, {"rank_features": ["x"]}, by="cutoff")
+    assert out["x"].tolist()[:3] == [0.5, 1.0, 1.0] and np.isnan(out["x"].iloc[3])
+    assert out["y"].tolist() == [1, 2, 3, 4]  # not listed: untouched
+    assert rank_features(df, {}) is df
+    with pytest.raises(ValueError, match="cannot rank"):
+        rank_features(df, {"rank_features": ["typo"]})

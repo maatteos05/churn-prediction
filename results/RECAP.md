@@ -11,13 +11,13 @@ Upload from the top. Differences under ~0.002 are within noise, and the best of 
 | Rank | Version | Idea | Mean AUC | Mean BalAcc | Test flagged | Submission | Public LB |
 |---|---|---|---|---|---|---|---|
 | 1 | `s24_full_sh_rhythm2_oct6` | Shallow + rhythm + rhythm2 + Oct 6 | 0.7596 | 0.6936 | 43.3% | [versions/s24_full_sh_rhythm2_oct6_raw.csv](../submissions/versions/s24_full_sh_rhythm2_oct6_raw.csv) |  |
-| 2 | `s19_full_lin_rhythm_oct6` | Linear trees + rhythm + Oct 6 | 0.7587 | 0.6928 | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) | 0.69010 |
-| 3 | `s24_full_sh_rhythm2` | Shallow + rhythm + rhythm2 | 0.7583 | 0.6941 | 44.9% | [versions/s24_full_sh_rhythm2_raw.csv](../submissions/versions/s24_full_sh_rhythm2_raw.csv) | 0.70100 |
-| 4 | `s27_blend_shallow_rhythm` | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7574 | 0.6929 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 |
-| 5 | `s18_full_sh_rhythm` | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7567 | 0.6920 | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) | 0.70456 |
-| 6 | `s25_blend_rhythm_lin_hp13` | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7566 | 0.6913 | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 |
-| 7 | `s22_full_hp15_rhythm` | 5 leaves, min_child 300 + rhythm | 0.7563 | 0.6903 | 44.6% | [versions/s22_full_hp15_rhythm_raw.csv](../submissions/versions/s22_full_hp15_rhythm_raw.csv) | 0.69828 |
-| 8 | `s5_two_stage` | Final + two-stage visit-forecast model, averaged | 0.7562 | 0.6908 | 44.2% | [2026-12-02_s5_two_stage_raw.csv](../submissions/2026-12-02_s5_two_stage_raw.csv) | 0.68749 |
+| 2 | `s26_full_hp13_rhythm2_oct6` | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7590 | 0.6931 | 44.1% | [versions/s26_full_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s26_full_hp13_rhythm2_oct6_raw.csv) |  |
+| 3 | `s19_full_lin_rhythm_oct6` | Linear trees + rhythm + Oct 6 | 0.7587 | 0.6928 | 43.1% | [versions/s19_full_lin_rhythm_oct6_raw.csv](../submissions/versions/s19_full_lin_rhythm_oct6_raw.csv) | 0.69010 |
+| 4 | `s24_full_sh_rhythm2` | Shallow + rhythm + rhythm2 | 0.7583 | 0.6941 | 44.9% | [versions/s24_full_sh_rhythm2_raw.csv](../submissions/versions/s24_full_sh_rhythm2_raw.csv) | 0.70100 |
+| 5 | `s27_blend_shallow_rhythm` | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7574 | 0.6929 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 |
+| 6 | `s18_full_sh_rhythm` | Shallow trees + rhythm (full tier of s15_sh_rhythm) | 0.7567 | 0.6920 | 44.5% | [versions/s18_full_sh_rhythm_raw.csv](../submissions/versions/s18_full_sh_rhythm_raw.csv) | 0.70456 |
+| 7 | `s25_blend_rhythm_lin_hp13` | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7566 | 0.6913 | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 |
+| 8 | `s22_full_hp15_rhythm` | 5 leaves, min_child 300 + rhythm | 0.7563 | 0.6903 | 44.6% | [versions/s22_full_hp15_rhythm_raw.csv](../submissions/versions/s22_full_hp15_rhythm_raw.csv) | 0.69828 |
 
 ## Uploaded files ranked by public LB
 
@@ -156,7 +156,7 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 96 | `s24_hp13_rhythm2_oct6` | screen | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7640 / 0.7004 | 0.7535 / 0.6852 | +0.0016 (9/15); +0.0014 (9/15); +0.0059 (14/15); +0.0031 (10/15) | s10_shallow | 44.3% | [versions/s24_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s24_hp13_rhythm2_oct6_raw.csv) | 0.69425 | screen PASSED (4/4 up) |
 | 97 | `s25_blend_rhythm_lin_hp13` | full | Equal blend: shallow+rhythm, linear trees, 11 leaves | 0.7633 / 0.7007 | 0.7498 / 0.6819 | +0.0001 (15/30); -0.0012 (14/30); -0.0004 (13/30); -0.0002 (13/30) | s18_full_sh_rhythm | 44.9% | [versions/s25_blend_rhythm_lin_hp13_raw.csv](../submissions/versions/s25_blend_rhythm_lin_hp13_raw.csv) | 0.68932 | not better than s18 offline; public LB 0.68932 |
 | 98 | `s26_full_lin_rhythm2_oct6` | full | Linear trees + rhythm + rhythm2 + Oct 6 | running / not run | | | s19_full_lin_rhythm_oct6 | |  |  | cancelled (cluster load cap; low priority) |
-| 99 | `s26_full_hp13_rhythm2_oct6` | full | 11 leaves + rhythm + rhythm2 + Oct 6 | running / not run | | | s8_ref_windows | |  |  | pending |
+| 99 | `s26_full_hp13_rhythm2_oct6` | full | 11 leaves + rhythm + rhythm2 + Oct 6 | 0.7641 / 0.7040 | 0.7539 / 0.6821 | +0.0044 (25/30); +0.0058 (21/30); +0.0070 (28/30); +0.0017 (16/30) | s8_ref_windows | 44.1% | [versions/s26_full_hp13_rhythm2_oct6_raw.csv](../submissions/versions/s26_full_hp13_rhythm2_oct6_raw.csv) |  | full: PASSED robust vs final (+0.0044/+0.0058/+0.0070/+0.0017); slightly below 7-leaf version |
 | 100 | `s27_blend_shallow_rhythm` | full | Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm | 0.7638 / 0.7023 | 0.7510 / 0.6836 | -0.0005 (6/30); -0.0020 (14/30); -0.0012 (3/30); -0.0004 (15/30) | s24_full_sh_rhythm2 | 44.5% | [versions/s27_blend_shallow_rhythm_raw.csv](../submissions/versions/s27_blend_shallow_rhythm_raw.csv) | 0.70412 | public LB 0.70412 (2nd best); 24 users differ from s18 -> safest hedge |
 | 101 | `s28_r2_self_trend` | screen | Shallow + rhythm + rhythm2 + self_trend | 0.7634 / 0.7026 | 0.7478 / 0.6827 | -0.0008 (6/15); -0.0003 (5/15); -0.0031 (5/15); -0.0026 (5/15) | s20_sh_rhythm2 | 44.7% | [versions/s28_r2_self_trend_raw.csv](../submissions/versions/s28_r2_self_trend_raw.csv) |  | screen failed (0/4: page-mix trends add noise) |
 | 102 | `s28_r2_leaves5` | screen | Shallow + rhythm + rhythm2, 5 leaves | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
@@ -164,11 +164,13 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 104 | `s28_r2_mcs120` | screen | Shallow + rhythm + rhythm2, min_child 120 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 105 | `s28_r2_lr01` | screen | Shallow + rhythm + rhythm2, lr 0.01 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 106 | `s29_r2_col05` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.5 | 0.7631 / 0.7012 | 0.7506 / 0.6838 | -0.0012 (4/15); -0.0017 (6/15); -0.0004 (5/15); -0.0014 (7/15) | s20_sh_rhythm2 | 44.7% | [versions/s29_r2_col05_raw.csv](../submissions/versions/s29_r2_col05_raw.csv) |  | screen failed (0/4) |
-| 107 | `s29_r2_col09` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.9 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 107 | `s29_r2_col09` | screen | Shallow + rhythm + rhythm2, colsample_bytree=0.9 | 0.7644 / 0.7000 | 0.7507 / 0.6845 | +0.0001 (9/15); -0.0029 (3/15); -0.0003 (6/15); -0.0008 (6/15) | s20_sh_rhythm2 | 44.0% | [versions/s29_r2_col09_raw.csv](../submissions/versions/s29_r2_col09_raw.csv) |  | screen failed (1/4) |
 | 108 | `s29_r2_lambda20` | screen | Shallow + rhythm + rhythm2, reg_lambda=20.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 109 | `s29_r2_alpha0` | screen | Shallow + rhythm + rhythm2, reg_alpha=0.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 110 | `s29_r2_mcs30` | screen | Shallow + rhythm + rhythm2, min_child_samples=30 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 | 111 | `s29_r2_sub10` | screen | Shallow + rhythm + rhythm2, subsample=1.0 | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 112 | `s30_r2_rank_all` | screen | Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
+| 113 | `s30_r2_rank_drift` | screen | Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles | running / not run | | | s20_sh_rhythm2 | |  |  | pending |
 
 ## Notes
 

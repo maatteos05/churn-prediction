@@ -1,0 +1,47 @@
+{
+  "new": "s26_full_hp13_rhythm2_oct6",
+  "base": "s8_ref_windows",
+  "eval": "all",
+  "rule": "robust",
+  "passed": true,
+  "checks": {
+    "nov10_auc_not_negative": true,
+    "nov10_balacc_not_negative": true,
+    "oct31_auc_not_negative": true,
+    "oct31_balacc_not_negative": true
+  },
+  "differences": {
+    "nov10": {
+      "auc": {
+        "mean_diff": 0.004355954087435961,
+        "std_diff": 0.004291165714471669,
+        "folds_better": 25,
+        "n_folds": 30,
+        "beats_noise": true
+      },
+      "balacc": {
+        "mean_diff": 0.00579537867714612,
+        "std_diff": 0.008741541419208567,
+        "folds_better": 21,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    },
+    "oct31": {
+      "auc": {
+        "mean_diff": 0.007004139342843297,
+        "std_diff": 0.004392952466188355,
+        "folds_better": 28,
+        "n_folds": 30,
+        "beats_noise": true
+      },
+      "balacc": {
+        "mean_diff": 0.0016579149890772582,
+        "std_diff": 0.008485503677675208,
+        "folds_better": 16,
+        "n_folds": 30,
+        "beats_noise": false
+      }
+    }
+  }
+}

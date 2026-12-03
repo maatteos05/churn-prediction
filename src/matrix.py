@@ -85,6 +85,7 @@ def load_dataset(cfg: dict):
     day = str(C.TEST_CUTOFF.date())
     test = feature_matrices("test", [day], cfg["blocks"], name, labels=False, cap_days=cap)[day]
     train, test = drop_features(train, cfg), drop_features(test, cfg)
+    train, test = rank_features(train, cfg, by="cutoff"), rank_features(test, cfg)
     for col in [c for c in C.CATEGORICALS if c in train]:
         levels = sorted(set(train[col].dropna()) | set(test[col].dropna()))
         train[col] = pd.Categorical(train[col], categories=levels)
@@ -101,9 +102,33 @@ def load_train_at_test_cutoff(cfg: dict, like: pd.DataFrame) -> pd.DataFrame:
     out = feature_matrices("train", [day], cfg["blocks"], cfg["feature_set"], labels=False,
                            cap_days=cfg.get("history_cap_days"))[day]
     out = drop_features(out[is_real_user(out["userId"])].reset_index(drop=True), cfg)
+    out = rank_features(out, cfg)
     for col in like.select_dtypes("category"):
         out[col] = pd.Categorical(out[col], categories=like[col].cat.categories)
     return out
+
+
+def rank_features(df: pd.DataFrame, cfg: dict, by=None) -> pd.DataFrame:
+    """Optional (`rank_features`: "all" or a list of names): replace features by their percentile rank among
+    the real users of the same snapshot (train: each cutoff; test and the Nov-20 placebo: their one date).
+    Idea: a feature's meaning is often relative to the population at that date (history length grows from
+    20 to 50 days between snapshots and test). NaN stays NaN; the logged-out pseudo-user is not ranked."""
+    names = cfg.get("rank_features")
+    if not names:
+        return df
+    numeric = [c for c in df.columns if c not in META and c not in C.CATEGORICALS and pd.api.types.is_numeric_dtype(df[c])]
+    cols = numeric if names == "all" else list(names)
+    unknown = [c for c in cols if c not in numeric]
+    if unknown:
+        raise ValueError(f"cannot rank unknown or non-numeric features: {unknown}")
+    df = df.copy()
+    real = is_real_user(df["userId"])
+    part = df.loc[real, cols]
+    ranked = part.groupby(df.loc[real, by]).rank(pct=True) if by else part.rank(pct=True)
+    df[cols] = df[cols].astype(float)
+    df.loc[real, cols] = ranked
+    df.loc[~real, cols] = np.nan
+    return df
 
 
 def drop_features(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:

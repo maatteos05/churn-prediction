@@ -32,7 +32,7 @@ KEY_PAGES = [
 ]
 
 REQUIRED_KEYS = {"name", "feature_set", "cutoffs", "model", "seed", "split_seeds", "n_splits"}
-OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "n_bags", "stayers", "notes", "drop_features", "user_balance"}
+OPTIONAL_KEYS = {"add_blocks", "drop_blocks", "params", "history_cap_days", "n_bags", "stayers", "notes", "drop_features", "user_balance", "rank_features"}
 STAYERS = ("all", "active")  # active: train only on churners + stayers with an event in their label window
 
 
