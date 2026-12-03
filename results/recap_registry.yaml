@@ -17,6 +17,14 @@ versions:
   - {tag: s9_extra_trees, tier: screen, idea: "LightGBM extra_trees (random split thresholds)", base: s9_screen_ref}
   - {tag: s9_equal_weights, tier: screen, idea: "Equal snapshot weights instead of 0.6 -> 1.0", base: s9_screen_ref}
   - {tag: s9_catboost, tier: screen, idea: "CatBoost instead of LightGBM (for blending)", base: s9_screen_ref}
+  - {tag: s8_ref_cluster, tier: full, idea: "Final model re-run on the school cluster (must match s8_ref_windows)", base: s8_ref_windows, verdict: "reproduction check"}
+  # --- screening batch 2 (cluster; vs s9_screen_ref) ---
+  - {tag: s10_xgb, tier: screen, idea: "XGBoost on the final model's features and snapshots (diversity for blending).", base: s9_screen_ref}
+  - {tag: s10_shallow, tier: screen, idea: "LightGBM with 7 leaves (simpler trees, more rounds).", base: s9_screen_ref}
+  - {tag: s10_deep, tier: screen, idea: "LightGBM with 63 leaves, min_child_samples 100.", base: s9_screen_ref}
+  - {tag: s10_colsample04, tier: screen, idea: "LightGBM sampling 40% of features per tree (was 70%).", base: s9_screen_ref}
+  - {tag: s10_lr01, tier: screen, idea: "LightGBM learning rate 0.01 (was 0.02).", base: s9_screen_ref}
+  - {tag: s10_oct6, tier: screen, idea: "One more early snapshot: Oct 6 (5 days of history), weight 0.6.", base: s9_screen_ref}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
