@@ -112,7 +112,7 @@ versions:
   - {tag: s23_rh_no_last_page, tier: screen, idea: "Shallow + rhythm without last_page", base: s15_sh_rhythm, verdict: "screen failed (0/4)"}
   - {tag: s23_cat_d4_rhythm, tier: screen, idea: "CatBoost depth 4 + rhythm", base: s15_sh_rhythm, verdict: "screen failed (0/4)"}
   # --- round 13: rhythm2 at full tier and on other trees ---
-  - {tag: s24_full_sh_rhythm2_oct6, tier: full, idea: "Shallow + rhythm + rhythm2 + Oct 6", base: s8_ref_windows}
+  - {tag: s24_full_sh_rhythm2_oct6, tier: full, idea: "Shallow + rhythm + rhythm2 + Oct 6", base: s8_ref_windows, verdict: "full: PASSED robust vs final (+0.0049/+0.0057/+0.0076/+0.0028); vs s24_full_sh_rhythm2: BalAcc slightly down (robust failed)"}
   - {tag: s24_full_sh_rhythm2, tier: full, idea: "Shallow + rhythm + rhythm2", base: s8_ref_windows, verdict: "full: PASSED robust vs final (+0.0046/+0.0060/+0.0053/+0.0036); all 4 up vs s18 (promote: Nov-10 AUC gain < std)"}
   - {tag: s24_lin_rhythm2_oct6, tier: screen, idea: "Linear trees + rhythm + rhythm2 + Oct 6", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
   - {tag: s24_hp15_rhythm2, tier: screen, idea: "5 leaves + rhythm + rhythm2", base: s10_shallow, verdict: "screen PASSED (4/4 up)"}
@@ -123,12 +123,13 @@ versions:
   - {tag: s26_full_lin_rhythm2_oct6, tier: full, idea: "Linear trees + rhythm + rhythm2 + Oct 6", base: s19_full_lin_rhythm_oct6, verdict: "cancelled (cluster load cap; low priority)"}
   - {tag: s26_full_hp13_rhythm2_oct6, tier: full, idea: "11 leaves + rhythm + rhythm2 + Oct 6", base: s8_ref_windows}
   # --- round 16: blends and rhythm2 follow-ups ---
-  - {tag: s27_blend_shallow_rhythm, tier: full, idea: "Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm", base: s24_full_sh_rhythm2, verdict: "not better than s24_full_sh_rhythm2 alone (OOF corr 0.995)"}
+  - {tag: s27_blend_shallow_rhythm, tier: full, idea: "Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm", base: s24_full_sh_rhythm2, verdict: "public LB 0.70412 (2nd best); 24 users differ from s18 -> safest hedge"}
   - {tag: s28_r2_self_trend, tier: screen, idea: "Shallow + rhythm + rhythm2 + self_trend", base: s20_sh_rhythm2}
   - {tag: s28_r2_leaves5, tier: screen, idea: "Shallow + rhythm + rhythm2, 5 leaves", base: s20_sh_rhythm2}
   - {tag: s28_r2_leaves10, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 leaves", base: s20_sh_rhythm2}
   - {tag: s28_r2_mcs120, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child 120", base: s20_sh_rhythm2}
   - {tag: s28_r2_lr01, tier: screen, idea: "Shallow + rhythm + rhythm2, lr 0.01", base: s20_sh_rhythm2}
+  # --- round 13 (full tier, rhythm2 + Oct 6) ---
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
