@@ -96,6 +96,10 @@ versions:
   - {tag: s19_hp06_rhythm, tier: screen, idea: "7 leaves, lr 0.01 + rhythm", base: s10_shallow}
   - {tag: s19_hp15_rhythm, tier: screen, idea: "5 leaves, min_child 300 + rhythm", base: s10_shallow}
   - {tag: s19_hp13_rhythm, tier: screen, idea: "11 leaves, min_child 150 + rhythm", base: s10_shallow}
+  # --- round 9: rhythm2 block (screens; vs s10_shallow) ---
+  - {tag: s20_sh_rhythm2, tier: screen, idea: "Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares)", base: s10_shallow}
+  - {tag: s20_sh_rhythm2_only, tier: screen, idea: "Shallow + rhythm2 only", base: s10_shallow}
+  - {tag: s20_sh_rhythm2_oct6, tier: screen, idea: "Shallow + rhythm + rhythm2 + Oct 6", base: s10_shallow}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."

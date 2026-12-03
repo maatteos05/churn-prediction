@@ -123,6 +123,9 @@ A 1-bag screen file and the 5-bag final model differ by up to ~0.008 on the LB f
 | 78 | `s19_hp06_rhythm` | screen | 7 leaves, lr 0.01 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
 | 79 | `s19_hp15_rhythm` | screen | 5 leaves, min_child 300 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
 | 80 | `s19_hp13_rhythm` | screen | 11 leaves, min_child 150 + rhythm | running / not run | | | s10_shallow | |  |  | pending |
+| 81 | `s20_sh_rhythm2` | screen | Shallow + rhythm + rhythm2 (session length/songs/gap trends, active-day and active-week shares) | running / not run | | | s10_shallow | |  |  | pending |
+| 82 | `s20_sh_rhythm2_only` | screen | Shallow + rhythm2 only | running / not run | | | s10_shallow | |  |  | pending |
+| 83 | `s20_sh_rhythm2_oct6` | screen | Shallow + rhythm + rhythm2 + Oct 6 | running / not run | | | s10_shallow | |  |  | pending |
 
 ## Notes
 

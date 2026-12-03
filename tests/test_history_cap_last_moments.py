@@ -147,3 +147,18 @@ def test_plan_events_match_a_hand_computed_example():
     assert u["paid_and_recent_upgrade_hr"] == pytest.approx(48)
     assert np.isnan(u["hours_since_submit_downgrade"])
     assert out.loc[2, "level_changes_20d"] == 0 and np.isnan(out.loc[2, "hours_since_level_change"])
+
+
+def test_rhythm2_matches_a_hand_computed_example():
+    # user 1: sessions at 20, 13, 6, 3 and 1 days ago (one event each, so 0-hour sessions); gaps 168, 168, 72, 48 h
+    rows = [(1, d, "NextSong", i) for i, d in enumerate([20.0, 13.0, 6.0, 3.0, 1.0], 1)] + [(2, 1.0, "Home", 9)]
+    out = build_features(events(rows), CUTOFF, ["rhythm2"])
+    u = out.loc[1]
+    assert u["gap_last3_vs_mean"] == pytest.approx(((168 + 72 + 48) / 3) / (456 / 4 + 1))
+    assert u["songs_last3_vs_mean"] == pytest.approx(1 / 2)
+    assert u["sess_dur_last_vs_mean"] == pytest.approx(0)
+    # active days: 5 of ceil(20) observed days; last 7 days: 2 active (6 and 3... and 1 days ago -> 3 days)
+    assert u["active_days_7d_vs_usual"] == pytest.approx((3 / 7) / (5 / 20 + 0.05))
+    # weeks ago: 20d -> 2, 13d -> 1, 6/3/1d -> 0: 3 active weeks of ceil(20/7) = 3
+    assert u["active_week_share"] == pytest.approx(1.0)
+    assert np.isnan(out.loc[2, "gap_last3_vs_mean"]) and out.loc[2, "songs_last3_vs_mean"] == 0
