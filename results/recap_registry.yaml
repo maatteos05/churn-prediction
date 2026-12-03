@@ -181,7 +181,7 @@ versions:
   # --- round 26: full tier of colsample 0.95 ---
   - {tag: s39_full_r2_col095, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.95", base: s31_full_r2_col09, verdict: "full: same as s31 within noise (changes +0.0002/-0.0001/-0.0002/+0.0004; robust failed); PASSED vs final"}
   # --- round 27: rhythm2b at full tier + tuning around it ---
-  - {tag: s40_full_c9_rhythm2b, tier: full, idea: "colsample 0.9 + rhythm + rhythm2 + rhythm2b", base: s31_full_r2_col09}
+  - {tag: s40_full_c9_rhythm2b, tier: full, idea: "colsample 0.9 + rhythm + rhythm2 + rhythm2b", base: s31_full_r2_col09, verdict: "full: vs s31 Nov-10 up (AUC +0.0005, BalAcc +0.0016), Oct-31 AUC -0.0003 (promote failed); BEST Nov-10 of all full-tier models (0.7653 / 0.7052) and largest gains vs final -> worth an LB check"}
   - {tag: s41_r2b_col095, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=0.95", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
   - {tag: s41_r2b_col100, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=1.0", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
   - {tag: s41_r2b_leaves6, tier: screen, idea: "colsample 0.9 + rhythm2b, num_leaves=6", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b 7 leaves (0/4)"}

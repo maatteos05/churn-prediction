@@ -150,3 +150,6 @@ versions/s41_r2b_leaves6_raw.csv,s41_r2b_leaves6,0.7644 ± 0.0161,0.7011 ± 0.01
 versions/s41_r2b_leaves8_raw.csv,s41_r2b_leaves8,0.7653 ± 0.0156,0.7071 ± 0.0110,0.4499,
 versions/s42_c9_r2bc_raw.csv,s42_c9_r2bc,0.7652 ± 0.0162,0.7047 ± 0.0145,0.4571,
 versions/s43_c9_r2b_prune10_raw.csv,s43_c9_r2b_prune10,0.7654 ± 0.0163,0.7022 ± 0.0134,0.4471,
+versions/s40_full_c9_rhythm2b_raw.csv,s40_full_c9_rhythm2b,0.7653 ± 0.0161,0.7052 ± 0.0158,0.4526,
+versions/s44_r2b_patience200_raw.csv,s44_r2b_patience200,0.7650 ± 0.0153,0.7050 ± 0.0099,0.4513,
+versions/s44_r2b_patience400_raw.csv,s44_r2b_patience400,0.7650 ± 0.0153,0.7050 ± 0.0099,0.4513,
