@@ -1,6 +1,7 @@
 """Build, cache and stack feature matrices."""
 import hashlib
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -47,7 +48,7 @@ def feature_matrices(split: str, cutoffs, blocks, set_name: str, labels: bool, c
                 m["exposure"] = window_exposure(events, m.index, cutoff)
                 m["active_in_window"] = active_in_window(events, m.index, cutoff)
             m.index = m.index.astype(str)
-            tmp = path.with_suffix(".tmp")
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")  # jobs building the same file can't collide
             m.reset_index(names="userId").to_parquet(tmp)
             tmp.replace(path)  # replace overwrites on every OS (rename fails on Windows)
         out[cutoff] = pd.read_parquet(path)

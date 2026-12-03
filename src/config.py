@@ -1,4 +1,5 @@
 """Paths, competition constants, and config loading."""
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -9,7 +10,9 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 EXPERIMENTS = ROOT / "experiments"
 SUBMISSIONS = ROOT / "submissions"
-SCOREBOARD = ROOT / "results" / "scoreboard.csv"
+# Cluster jobs run side by side, so each writes its own one-row file (CHURN_SCOREBOARD) instead of
+# rewriting the shared scoreboard; scripts/cluster.py merges them into results/scoreboard.csv.
+SCOREBOARD = Path(os.environ.get("CHURN_SCOREBOARD") or ROOT / "results" / "scoreboard.csv")
 FEATURE_SETS = ROOT / "configs" / "feature_sets.yaml"
 
 CHURN_PAGE = "Cancellation Confirmation"
