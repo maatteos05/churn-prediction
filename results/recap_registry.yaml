@@ -84,6 +84,10 @@ versions:
   - {tag: s16_sh_last_moments, tier: screen, idea: "Shallow + last-moments block", base: s10_shallow}
   - {tag: s16_sh_mcs150, tier: screen, idea: "Shallow, min_child_samples 150", base: s10_shallow}
   - {tag: s16_sh_sub06, tier: screen, idea: "Shallow, subsample 0.6, colsample 0.5", base: s10_shallow}
+  # --- round 7: more training snapshots with simple trees (screens; vs s10_shallow) ---
+  - {tag: s17_sh_daily, tier: screen, idea: "Shallow trees + 35 daily cutoffs", base: s10_shallow}
+  - {tag: s17_lin_daily, tier: screen, idea: "Linear trees + 35 daily cutoffs", base: s10_shallow}
+  - {tag: s17_sh_dense, tier: screen, idea: "Shallow trees + 15 cutoffs (two per 5 days)", base: s10_shallow}
 notes:
   - "Rules fixed before each run: robustness changes need all 4 mean changes >= 0 (`robust`); new features need the Nov-10 AUC gain to beat its std plus 3 positive changes (`promote`). Applied with scripts/compare_experiments.py."
   - "Many versions are tested on the same users and labels, so the best one is likely to look a bit better offline than it really is. The public LB (2,904 users) is noisy: about +/-0.013-0.04."
