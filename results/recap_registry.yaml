@@ -179,7 +179,7 @@ versions:
   - {tag: s38_c9_no_oct11, tier: screen, idea: "colsample 0.9 without Oct 11", base: s29_r2_col09, verdict: "screen failed (1/4): the Oct 11 snapshot helps"}
   - {tag: s38_c9_no_oct11_16, tier: screen, idea: "colsample 0.9 without Oct 11 and Oct 16", base: s29_r2_col09, verdict: "screen failed (Oct-31 AUC -0.0126): early snapshots help"}
   # --- round 26: full tier of colsample 0.95 ---
-  - {tag: s39_full_r2_col095, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.95", base: s31_full_r2_col09}
+  - {tag: s39_full_r2_col095, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.95", base: s31_full_r2_col09, verdict: "full: same as s31 within noise (changes +0.0002/-0.0001/-0.0002/+0.0004; robust failed); PASSED vs final"}
   # --- round 27: rhythm2b at full tier + tuning around it ---
   - {tag: s40_full_c9_rhythm2b, tier: full, idea: "colsample 0.9 + rhythm + rhythm2 + rhythm2b", base: s31_full_r2_col09}
   - {tag: s41_r2b_col095, tier: screen, idea: "colsample 0.9 + rhythm2b, colsample_bytree=0.95", base: s37_c9_rhythm2b, verdict: "screen failed vs rhythm2b col 0.9 (0/4)"}
