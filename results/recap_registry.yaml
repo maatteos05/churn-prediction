@@ -125,8 +125,8 @@ versions:
   # --- round 16: blends and rhythm2 follow-ups ---
   - {tag: s27_blend_shallow_rhythm, tier: full, idea: "Equal blend: shallow+rhythm2, shallow+rhythm, 5 leaves+rhythm", base: s24_full_sh_rhythm2, verdict: "public LB 0.70412 (2nd best); 24 users differ from s18 -> safest hedge"}
   - {tag: s28_r2_self_trend, tier: screen, idea: "Shallow + rhythm + rhythm2 + self_trend", base: s20_sh_rhythm2, verdict: "screen failed (0/4: page-mix trends add noise)"}
-  - {tag: s28_r2_leaves5, tier: screen, idea: "Shallow + rhythm + rhythm2, 5 leaves", base: s20_sh_rhythm2}
-  - {tag: s28_r2_leaves10, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 leaves", base: s20_sh_rhythm2}
+  - {tag: s28_r2_leaves5, tier: screen, idea: "Shallow + rhythm + rhythm2, 5 leaves", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
+  - {tag: s28_r2_leaves10, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 leaves", base: s20_sh_rhythm2, verdict: "screen failed (1/4)"}
   - {tag: s28_r2_mcs120, tier: screen, idea: "Shallow + rhythm + rhythm2, min_child 120", base: s20_sh_rhythm2}
   - {tag: s28_r2_lr01, tier: screen, idea: "Shallow + rhythm + rhythm2, lr 0.01", base: s20_sh_rhythm2}
   # --- round 13 (full tier, rhythm2 + Oct 6) ---
@@ -142,13 +142,13 @@ versions:
   - {tag: s30_r2_rank_all, tier: screen, idea: "Shallow + rhythm + rhythm2, every numeric feature as a within-snapshot percentile", base: s20_sh_rhythm2, verdict: "screen failed (1/4); public LB 0.69650 -> dropped"}
   - {tag: s30_r2_rank_drift, tier: screen, idea: "Shallow + rhythm + rhythm2, 10 history-length-dependent features as within-snapshot percentiles", base: s20_sh_rhythm2, verdict: "screen failed (0/4); public LB 0.69603 -> dropped"}
   # --- round 19: full tier of the col09 LB leader ---
-  - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2}
+  - {tag: s31_full_r2_col09, tier: full, idea: "Shallow + rhythm + rhythm2, colsample 0.9", base: s24_full_sh_rhythm2, verdict: "full: PASSED robust vs final; vs s24_full_sh_rhythm2 essentially equal (Nov-10 AUC +0.0005, others -0.0002..-0.0007); best Nov-10 AUC of all full-tier models (0.7648)"}
   # --- round 19: random search of 16 settings around shallow + rhythm + rhythm2 (screens; vs s20_sh_rhythm2) ---
-  - {tag: s32_rs01, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=30, learning_rate=0.01, colsample=0.9, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s20_sh_rhythm2}
-  - {tag: s32_rs02, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=60, learning_rate=0.02, colsample=1.0, subsample=1.0, reg_lambda=10.0, reg_alpha=2.0", base: s20_sh_rhythm2}
-  - {tag: s32_rs03, tier: screen, idea: "rhythm2 search: num_leaves=8, mcs=30, learning_rate=0.03, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=0.0", base: s20_sh_rhythm2}
-  - {tag: s32_rs04, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=100, learning_rate=0.03, colsample=0.7, subsample=0.9, reg_lambda=5.0, reg_alpha=2.0", base: s20_sh_rhythm2}
-  - {tag: s32_rs05, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=60, learning_rate=0.02, colsample=1.0, subsample=0.9, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
+  - {tag: s32_rs01, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=30, learning_rate=0.01, colsample=0.9, subsample=0.8, reg_lambda=5.0, reg_alpha=0.0", base: s20_sh_rhythm2, verdict: "screen failed"}
+  - {tag: s32_rs02, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=60, learning_rate=0.02, colsample=1.0, subsample=1.0, reg_lambda=10.0, reg_alpha=2.0", base: s20_sh_rhythm2, verdict: "screen failed"}
+  - {tag: s32_rs03, tier: screen, idea: "rhythm2 search: num_leaves=8, mcs=30, learning_rate=0.03, colsample=0.9, subsample=0.7, reg_lambda=1.0, reg_alpha=0.0", base: s20_sh_rhythm2, verdict: "screen failed"}
+  - {tag: s32_rs04, tier: screen, idea: "rhythm2 search: num_leaves=10, mcs=100, learning_rate=0.03, colsample=0.7, subsample=0.9, reg_lambda=5.0, reg_alpha=2.0", base: s20_sh_rhythm2, verdict: "screen failed"}
+  - {tag: s32_rs05, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=60, learning_rate=0.02, colsample=1.0, subsample=0.9, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2, verdict: "screen failed (0/4)"}
   - {tag: s32_rs06, tier: screen, idea: "rhythm2 search: num_leaves=6, mcs=30, learning_rate=0.01, colsample=0.6, subsample=0.7, reg_lambda=10.0, reg_alpha=1.0", base: s20_sh_rhythm2}
   - {tag: s32_rs07, tier: screen, idea: "rhythm2 search: num_leaves=5, mcs=60, learning_rate=0.01, colsample=0.9, subsample=1.0, reg_lambda=1.0, reg_alpha=1.0", base: s20_sh_rhythm2}
   - {tag: s32_rs08, tier: screen, idea: "rhythm2 search: num_leaves=7, mcs=100, learning_rate=0.02, colsample=0.6, subsample=0.7, reg_lambda=5.0, reg_alpha=1.0", base: s20_sh_rhythm2}
