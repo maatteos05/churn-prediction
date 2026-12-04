@@ -2,7 +2,13 @@
 
 The goal is to predict which users of a music-streaming service cancel in the 10 days after **Nov 20, 2018** (`page == "Cancellation Confirmation"`), from their event logs up to that date. The metric is **Balanced Accuracy**, and the leaderboard that counts is the private one, so the work favours checks of generalization over the public score.
 
-**Final submission:** `s4_lean_bag5_more_cutoffs`, a LightGBM model on lean V3 features, trained on 7 snapshot dates and averaged over 5 seeds, using a raw probability threshold. Public LB **0.69419**. The hedge is `s5_two_stage` (public LB 0.68749).
+**Final Kaggle selection:**
+- **`s31_full_r2_col09`** (teammate): LightGBM with 7 leaves on lean V3 features + `rhythm` + `rhythm2`, public LB **0.70904**.
+- **`s4_lean_bag5_more_cutoffs`** (ours) as the hedge: LightGBM with 31 leaves on the lean V3 features, public LB 0.69419.
+
+Both use the same 7 training snapshots, 5-seed bagging and a raw probability threshold.
+
+**Presentation notebook:** [`notebooks/presentation.ipynb`](notebooks/presentation.ipynb) explains the data engineering and EDA step by step, with every number computed in the notebook. Its figures are in `notebooks/figures/`.
 
 ---
 
@@ -36,6 +42,7 @@ The goal is to predict which users of a music-streaming service cancel in the 10
 - The V3 features are scale-invariant full-history rates, plus 20-day window counts and ratios, a profile block and recency weights per snapshot (0.6 → 1.0).
 - The final model uses the **lean** set of 56 features (blocks `profile`, `history_rates`, `window_20d`).
 - State/location was removed: it overfit repeated users.
+- The teammate's final model adds **`rhythm`** (gaps between sessions, absence vs the user's usual gap) and **`rhythm2`** (recent sessions, gaps and active days vs the user's own habits): 71 features.
 
 ### 5. Experiments (mean change vs the current best; forward split, 30 folds unless noted)
 
@@ -49,9 +56,10 @@ The goal is to predict which users of a music-streaming service cancel in the 10
 | — | **Lean + bagging + E2 cutoffs (final)** | vs V3: Nov 10 AUC +0.0051, BalAcc +0.0039; Oct 31 AUC +0.0182, BalAcc +0.0140. |
 | 4 | S0: more regularized LightGBM | Safe, but Nov-10 BalAcc −0.0001, so not adopted. |
 | 4 | S1: 35 daily cutoffs | Passed safety; BalAcc ≈ 0 (+0.0003 on average). |
-| 4 | **S2: two-stage + direct (hedge)** | Passed: all four changes positive (Nov-10 BalAcc +0.0023). Lost on the public LB. |
+| 4 | **S2: two-stage + direct (earlier hedge)** | Passed: all four changes positive (Nov-10 BalAcc +0.0023). Lost on the public LB. |
 | 4 | Feature audit: 8 groups, unused columns, partial label windows | Nothing beat a shuffled placebo; adding everything hurt. |
 | 4 | s7: train only on churners + active stayers | Failed: Oct-31 AUC −0.0003 on the test-like users, and worse on all users. |
+| Teammate | 7-leaf trees (`s16`); + rhythm, rhythm2 (`s24`); colsample 0.9 (**`s31`**) | Beat our combination on the same folds at both dates; about half the gain from the trees. About 174 versions; see `results/RECAP.md`. |
 
 **S2** averages the direct model with a two-stage model: a forecast of each user's exposure to the four pages that precede cancellation (Downgrade, Roll Advert, Settings, Thumbs Down), times a learned per-visit risk.
 
@@ -59,21 +67,28 @@ The goal is to predict which users of a music-streaming service cancel in the 10
 
 | Submission | Nov 10 AUC / BalAcc | Oct 31 AUC / BalAcc | Test flagged | Public LB |
 |---|---|---|---|---|
-| **Combination (final)** | 0.7598 / 0.6983 | 0.7469 / 0.6804 | 43.4% | **0.69419** |
-| S2 (hedge) | 0.7619 / 0.7006 | 0.7505 / 0.6811 | 44.2% | 0.68749 |
+| **`s31` (final, teammate)** | 0.7648 / 0.7036 | 0.7515 / 0.6838 | 44.3% | **0.70904** |
+| **Combination (hedge, ours)** | 0.7598 / 0.6983 | 0.7469 / 0.6804 | 43.4% | 0.69419 |
+| S2 (our earlier hedge) | 0.7619 / 0.7006 | 0.7505 / 0.6811 | 44.2% | 0.68749 |
 | Lean + bagging | 0.7563 / 0.6945 | 0.7363 / 0.6713 | 45.0% | 0.69332 |
 | V3 baseline | 0.7546 / 0.6943 | 0.7287 / 0.6665 | 45.1% | 0.68660 |
 
-The final choice followed a rule fixed before S2's LB score: start from the best offline model (S2), and switch only if another finalist beats it by more than 0.005. The combination did (+0.0067), although the two files differ on only 103 users.
+**How the selection changed:**
+- **Dec 2:** an LB rule fixed in advance picked our combination over S2.
+- **Dec 4:** after a read-only review of the teammate's work, the final selection became `s31` + our combination.
+  - `s31` beats the combination on the same 30 folds: Nov 10 AUC +0.0050, BalAcc +0.0053; Oct 31 AUC +0.0046, BalAcc +0.0034.
+  - The review found no leak.
+  - Its scores are somewhat optimistic: many versions were tuned on the same folds, and some choices used LB scores.
+  - The two files differ on 140 of 2,903 real test users.
 
 ---
 
-## Reproduce the final submission
-These steps use the conda `base` environment (pandas, pyarrow, LightGBM, scikit-learn; see `requirements.txt`).
+## Reproduce the submissions
+Our combination (the hedge) is reproduced below; the teammate's `s31` uses the same commands with its own config. These steps use the conda `base` environment (pandas, pyarrow, LightGBM, scikit-learn; see `requirements.txt`).
 
 ```bash
 export TMPDIR="$PWD/.tmp"   # logs and temp files stay inside the repo
-python -m pytest -q          # 77 tests, about 40 s
+python -m pytest -q          # 115 tests, about 45 s
 
 # about 20 min on a MacBook Air; the tag must be new, because existing tags are refused
 python run.py --config configs/s4_lean_bag5_more_cutoffs.yaml --tag final_repro
@@ -83,7 +98,8 @@ python scripts/make_submission.py --tag final_repro
 ```
 
 - **Expected result:** the new file is identical to `submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv` (SHA-256 `6fda26a0910db0ebdc22263a859e2d7b4d5d2564b43997471764583630f70156`). It flags 1,261 of 2,903 real test users. A refit on Dec 2 reproduced the test predictions exactly.
-- **The hedge:** use `configs/s5_two_stage.yaml`. It takes about 6.6 hours.
+- **The teammate's `s31`:** `python run.py --config configs/s31_full_r2_col09.yaml --tag s31_repro`, then `python scripts/make_submission.py --tag s31_repro`. That took about 17 minutes on the teammate's machine. The recorded file is `submissions/versions/s31_full_r2_col09_raw.csv` (SHA-256 `db3f66ac7ab67596203949468456674a53ca74d1afb37caf66e96ff8ef535403`). We have not re-run `s31` itself. A seed-42 rerun of `s52`, which uses the same code, matched the teammate's recorded folds exactly.
+- **Our earlier hedge (S2):** use `configs/s5_two_stage.yaml`. It takes about 6.6 hours.
 - **Platform:** LightGBM and XGBoost must not train in the same process on this Mac (`libomp` deadlock). `run.py` trains one family per call.
 
 ## Repository layout
@@ -94,4 +110,6 @@ python scripts/make_submission.py --tag final_repro
 - `submissions/`: every submission file and `log.csv` with public-LB scores.
 - `scripts/`: comparisons, submissions, rescoring and diagnostics.
 - `tests/`: unit, leakage and end-to-end tests.
+- `notebooks/presentation.ipynb` and `notebooks/figures/`: the presentation notebook and its figures.
+- `results/RECAP.md`: the teammate's table of every version and its LB score.
 - `CLAUDE.md`: the full working log, with every decision, rule and result.

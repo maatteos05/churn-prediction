@@ -26,10 +26,30 @@ Finish **#1 on the PRIVATE leaderboard**. Generalization beats public-LB score: 
 | V2 | 5 stacked snapshots, strict 20d window, recency clipped at 20d, added `state`, StratifiedGroupKFold | 0.7312 | — | `state` became #1 feature and overfit repeated users → **permanently removed**. Clipping recency at 20d erased real signal. |
 | V3 | No `state`; scale-invariant full-history rates; 20d/7d/3d/1d windows; `last_page`; event recencies; recency sample weights (0.6 → 1.0) | **0.7636** (verified in notebook output) | **0.68404** | +0.028 AUC. Claimed OOF BalAcc 0.705 (in-sample threshold 0.0462) is **not verified**. 46.8% of test flagged as 1. |
 
-**V3 LightGBM (`s2_v3_lgbm`, rerun as `s3_ref_lgbm`) is the baseline.** It stays the comparison base for offline experiments. **The combination (`s4_lean_bag5_more_cutoffs`) is the current best submission**: public LB 0.69419, vs 0.69332 for lean + bagging (`s3_e5_bag5`) and 0.68660 for V3. Its +0.00087 over lean + bagging comes from 102 different users, so it's within noise.
+**V3 LightGBM (`s2_v3_lgbm`, rerun as `s3_ref_lgbm`) is the baseline.** It stays the comparison base for offline experiments. **Final Kaggle selection (Dec 4): the teammate's `s31_full_r2_col09` + our combination as the hedge** (see Final selection). Our combination (`s4_lean_bag5_more_cutoffs`) was our best submission: public LB 0.69419, vs 0.69332 for lean + bagging (`s3_e5_bag5`) and 0.68660 for V3. Its +0.00087 over lean + bagging comes from 102 different users, so it's within noise.
 
-## Final status (Dec 2): experiments are finished
-**Final submission: the combination `s4_lean_bag5_more_cutoffs`** (lean V3 features + Oct 11/16 cutoffs + 5-seed bagging, raw threshold). **Hedge: S2 `s5_two_stage`.** `submissions/submission.csv` and `latest.csv` hold the combination's file (SHA-256 `6fda26a0…0156`). On Dec 2, a refit with the current code reproduced its test predictions and file exactly.
+## Final selection (Dec 4)
+**Selected on Kaggle: `s31_full_r2_col09` (teammate) + `s4_lean_bag5_more_cutoffs` (ours) as the hedge.** This replaces the Dec-2 choice below (combination + S2).
+- **`s31`:** lean V3 features + `rhythm` + `rhythm2` (71 features), LightGBM with 7 leaves and colsample 0.9, 5 bags. Same 7 cutoffs, weights, training rows, threshold rule and folds as our combination. Public LB **0.70904**. File: `submissions/versions/s31_full_r2_col09_raw.csv` (SHA-256 `db3f66ac…5403`), flagging 44.3% of real test users.
+- **Evidence:** on the same 30 folds, `s31` vs the combination: Nov 10 AUC +0.0050 (25/30), BalAcc +0.0053; Oct 31 AUC +0.0046 (27/30), BalAcc +0.0034. About half of that comes from the shallower trees alone (`s16_full_shallow`: +0.0029 / +0.0023 AUC). The teammate's rerun of our combination (`s8_ref_windows`) reproduced our fold scores exactly.
+- **Review of the teammate's work (Dec 3, read-only):**
+  - 116 commits on `main`, about 174 versions. Labels, cutoffs, eligibility and the user split are unchanged.
+  - No leak found: the new blocks only read events up to the cutoff, nothing uses the stored row index, and nothing is fitted on test.
+  - Caveats: settings were tuned on the same folds, and `s31` and the activity filter were chosen partly by LB, so both its offline and public scores are optimistic.
+  - The two selected files differ on 140 of 2,903 real test users.
+- **Not re-run by us:** `s31` itself. `experiments/s52_seed42_presentation/` reruns `s52` (`s31` + the pre-cutoff activity filter) with split seed 42 only. Its folds match the teammate's recorded seed-42 folds exactly. It was used for one illustration, and its scoreboard row was not added to `results/scoreboard.csv`.
+- **`submissions/submission.csv` still holds our combination's file.** The `s31` file is uploaded from `submissions/versions/`.
+- **Presentation notebook:** `notebooks/presentation.ipynb`, with figures in `notebooks/figures/`.
+  - Part A: raw data, the target, rows to exclude, the stored row index.
+  - Part B: cutoffs, a worked example, stacking, splitting by user.
+  - Part C: churn mechanics, features, train vs test, training rows, validation, threshold.
+  - Part D: final pipeline, limits, decision log, key takeaways.
+  - Appendix: secondary figures.
+  - Every number is computed in the notebook. Static tables are labelled with their `CLAUDE.md` source. The optional permutation fit runs only with `RUN_SLOW = True`.
+  - The stored Parquet row index (`__index_level_0__`) numbers a larger original log: 25.66 M rows, 3.77 M of them in neither file. It could leak removed events, so it is never used.
+
+## Status on Dec 2 (superseded by the final selection above)
+**Final submission as of Dec 2: the combination `s4_lean_bag5_more_cutoffs`** (lean V3 features + Oct 11/16 cutoffs + 5-seed bagging, raw threshold). **Hedge: S2 `s5_two_stage`.** `submissions/submission.csv` and `latest.csv` hold the combination's file (SHA-256 `6fda26a0…0156`). On Dec 2, a refit with the current code reproduced its test predictions and file exactly.
 
 Mean forward scores over 6 split seeds × 5 folds (AUC / BalAcc at the training-churn-rate threshold):
 
@@ -245,6 +265,7 @@ AUC change vs lean (folds better out of 15), with drift at Nov 20:
 3. **Stage 2, first real runs**: V3 baseline under the new validation, LGBM first, then the other families. Report: scoreboard (mean ± std), top-20 gain, top drift features for both checks, OOF vs test flagged rates, correlation between models' OOF predictions.
 4. **Stage 3 (done; V3 kept, see Stage 3 results). Fixed list, in order; no variants or retries**: E1 `exposure_risk` block → E2 add the Oct 11 and Oct 16 cutoffs (weight 0.6) → E3 `listening` block (skips) → E4 remove `short_windows`, `trends`, `event_recency` and `plan_switches` together (safety rule) → E5 average 5 model seeds (safety rule). Then check the winning setup against the Stage 3 reference once, on split seeds 342/442/542, and stop. A history cap is considered only if E4 fails. Other ideas need a new plan.
 5. **After Stage 3 (experiment done, combination adopted)**: one fixed experiment (lean + bagging + E2's cutoffs, see the Stage 3 results), then the submissions, then stop.
+7. **Final (Dec 4)**: teammate's work reviewed; final selection `s31` + our combination; presentation notebook built (see Final selection).
 6. **Done (Dec 2)**: experiments finished; see Final status. Stage 4 (experiments done): S0 safe (not the direct model), S1 passed, S2 passed (best), S3 dropped. Finalists: the combination and S2. S2's LB score (0.68749) is in; the LB rule picked the combination as the final choice. The feature and data audit (Dec 2) found nothing worth testing, so no further experiments are planned.
 7. **Later ideas**: sentiment flip (`days_since_thumbs_up − days_since_thumbs_down`); friction streaks; last-3-events triggers (Downgrade/Help/Settings/Thumbs Down); daily activity regularity; recent-vs-personal-baseline ratios (`paid_ratio_20d − h_paid_ratio`, `r10_td_per_song − h_thumbs_down_per_song`); Optuna on the top 1–2 models; MLP for diversity; 3–5 seed bagging.
 

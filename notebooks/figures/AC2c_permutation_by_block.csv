@@ -1,0 +1,6 @@
+block,mean,std
+rhythm,0.0039,0.0049
+rhythm2,0.0041,0.0051
+profile,0.0121,0.0073
+window_20d,0.0633,0.0158
+history_rates,0.0742,0.0124
