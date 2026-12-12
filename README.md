@@ -98,7 +98,7 @@ python scripts/make_submission.py --tag final_repro
 ```
 
 - **Expected result:** the new file is identical to `submissions/2026-12-01_s4_lean_bag5_more_cutoffs_raw.csv` (SHA-256 `6fda26a0910db0ebdc22263a859e2d7b4d5d2564b43997471764583630f70156`). It flags 1,261 of 2,903 real test users. A refit on Dec 2 reproduced the test predictions exactly.
-- **The teammate's `s31`:** `python run.py --config configs/s31_full_r2_col09.yaml --tag s31_repro`, then `python scripts/make_submission.py --tag s31_repro`. That took about 17 minutes on the teammate's machine. The recorded file is `submissions/versions/s31_full_r2_col09_raw.csv` (SHA-256 `db3f66ac7ab67596203949468456674a53ca74d1afb37caf66e96ff8ef535403`). We have not re-run `s31` itself. A seed-42 rerun of `s52`, which uses the same code, matched the teammate's recorded folds exactly.
+- **The teammate's `s31`:** `python run.py --config configs/s31_full_r2_col09.yaml --tag s31_repro`, then `python scripts/make_submission.py --tag s31_repro`. That took about 17 minutes on the teammate's machine. The recorded file is `submissions/versions/s31_full_r2_col09_raw.csv` (SHA-256 `db3f66ac7ab67596203949468456674a53ca74d1afb37caf66e96ff8ef535403`). Our rerun of `s31` with split seed 42 only (`experiments/s31_seed42_check/`) reproduced the teammate's recorded seed-42 fold scores exactly at both dates.
 - **Our earlier hedge (S2):** use `configs/s5_two_stage.yaml`. It takes about 6.6 hours.
 - **Platform:** LightGBM and XGBoost must not train in the same process on this Mac (`libomp` deadlock). `run.py` trains one family per call.
 
